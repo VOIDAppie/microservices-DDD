@@ -29,4 +29,28 @@ public class StageBedrijf {
 
     public StageBedrijf() {
     }
+
+    public void createBedrijf(String name) {
+        this.name = name;
+    }
+
+    public void setAdress(Adress adress) {
+        this.adress = adress;
+    }
+
+    public void setContactPersoon(ContactPersoon contactPersoon) {
+        this.contactPersoon = contactPersoon;
+    }
+
+    public void addStage(Stage stage) {
+        this.stage.add(stage);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
 }

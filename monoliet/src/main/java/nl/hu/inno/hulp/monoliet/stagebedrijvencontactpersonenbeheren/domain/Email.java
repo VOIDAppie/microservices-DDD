@@ -13,7 +13,9 @@ public class Email {
 
     }
 
-    private void verifyEmail() {
+    public void verifyEmail(String email) {
         //TODO
+
+        this.email = email;
     }
 }
