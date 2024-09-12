@@ -1,0 +1,55 @@
+package nl.hu.inno.hulp.monoliet.progressOverview.domain;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+import java.time.LocalDate;
+
+@Entity
+public class ProgressLog {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private LocalDate logDate;
+    private Long intern;
+    private Long internship;
+    private String internLog;
+    private Integer hoursSpent;
+
+    public void updateLog(String newLog){
+        if (newLog != null && !newLog.isEmpty()){
+            this.internLog = newLog;
+        }
+    }
+
+    public void updateHours(Integer updatedHours){
+        if (updatedHours != null){
+            this.hoursSpent = updatedHours;
+        }
+    }
+
+    public LocalDate getLogDate() {
+        return logDate;
+    }
+
+    public Long getIntern() {
+        return intern;
+    }
+
+    public Long getInternship() {
+        return internship;
+    }
+
+    public String getInternLog() {
+        return internLog;
+    }
+
+    public Integer getHoursSpent() {
+        return hoursSpent;
+    }
+
+    public Long getId() {
+        return id;
+    }
+}
