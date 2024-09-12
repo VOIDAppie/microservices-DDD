@@ -11,20 +11,21 @@ public class ProgressLog {
     @Id
     @GeneratedValue
     private Long id;
+
     private LocalDate logDate;
-    private Long intern;
+    private Long internId;
     private Long internship;
     private String internLog;
     private Integer hoursSpent;
 
-    public void updateLog(String newLog){
-        if (newLog != null && !newLog.isEmpty()){
+    public void updateLog(String newLog) {
+        if (newLog != null && !newLog.isEmpty()) {
             this.internLog = newLog;
         }
     }
 
-    public void updateHours(Integer updatedHours){
-        if (updatedHours != null){
+    public void updateHours(Integer updatedHours) {
+        if (updatedHours != null) {
             this.hoursSpent = updatedHours;
         }
     }
@@ -33,8 +34,8 @@ public class ProgressLog {
         return logDate;
     }
 
-    public Long getIntern() {
-        return intern;
+    public Long getInternId() {
+        return internId;
     }
 
     public Long getInternship() {
