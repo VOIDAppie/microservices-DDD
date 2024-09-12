@@ -24,6 +24,15 @@ public class Adress {
 
     }
 
+    public void updateAdress(String streetName, Integer streetNumber, String city, String country, String postcode) {
+        if (streetName != null) this.streetName = streetName;
+        if (streetNumber != null) this.streetNumber = streetNumber;
+        if (city != null) this.city = city;
+        if (country != null) this.country = country;
+        if (postcode != null) this.postcode = postcode;
+    }
+
+
     public String getStreetName() {
         return streetName;
     }

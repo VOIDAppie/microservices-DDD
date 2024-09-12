@@ -16,15 +16,29 @@ public class School {
     private String name;
 
     @Embedded
-    private Adress adres;
+    private Adress adress;
 
-    public School(Long id, String name, Adress adres) {
+    public School(Long id, String name, Adress adress) {
         this.id = id;
         this.name = name;
-        this.adres = adres;
+        this.adress = adress;
+    }
+
+    public School(String name, Adress adress) {
+        this.name = name;
+        this.adress = adress;
     }
 
     protected School() {
+    }
+
+    public void updateSchool(String name, Adress adress) {
+        if (name != null) {
+            this.name = name;
+        }
+        if (adress != null) {
+            this.adress = adress;
+        }
     }
 
     public Long getId() {
@@ -35,7 +49,7 @@ public class School {
         return name;
     }
 
-    public Adress getAdres() {
-        return adres;
+    public Adress getAdress() {
+        return adress;
     }
 }
