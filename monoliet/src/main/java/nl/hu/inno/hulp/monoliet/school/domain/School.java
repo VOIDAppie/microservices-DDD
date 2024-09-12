@@ -24,6 +24,11 @@ public class School {
         this.adres = adres;
     }
 
+    public School(String name, Adress adres) {
+        this.name = name;
+        this.adres = adres;
+    }
+
     protected School() {
     }
 
