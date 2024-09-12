@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.monoliet.Adress;
 import nl.hu.inno.hulp.monoliet.school.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.school.domain.School;
 import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;
+import nl.hu.inno.hulp.monoliet.school.exception.SchoolNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -21,10 +22,33 @@ public class SchoolService {
         this.schoolRepository = schoolRepository;
     }
 
-    public void createSchool(SchoolDTO dto) {
+    public School createSchool(SchoolDTO dto) {
         Adress adress = new Adress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
         School school = new School(dto.name(), adress);
-        this.schoolRepository.save(school);
+        return this.schoolRepository.save(school);
+    }
+
+    public School getSchool(Long id) {
+        return this.schoolRepository.findById(id)
+                .orElseThrow(() -> new SchoolNotFoundException(id));
+    }
+
+    public School updateSchool(Long id, SchoolDTO dto) {
+        School school = this.schoolRepository.findById(id)
+                .orElseThrow(() -> new SchoolNotFoundException(id));
+
+        Adress adress = school.getAdress();
+        adress.updateAdress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
+
+        school.updateSchool(dto.name(), adress);
+        return this.schoolRepository.save(school);
+    }
+
+    public void deleteSchool(Long id) {
+        School school = this.schoolRepository.findById(id)
+                .orElseThrow(() -> new SchoolNotFoundException(id));
+
+        this.schoolRepository.delete(school);
     }
 
 }
