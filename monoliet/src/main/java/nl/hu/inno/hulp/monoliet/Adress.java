@@ -1,0 +1,46 @@
+package nl.hu.inno.hulp.monoliet;
+
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.Embedded;
+import org.springframework.beans.factory.annotation.Value;
+
+@Embeddable
+public class Adress {
+    private String streetName;
+    private int streetNumber;
+    private String city;
+    private String country;
+    private String postcode;
+
+    public Adress(String streetName, int streetNumber, String city, String country, String postcode) {
+        this.streetName = streetName;
+        this.streetNumber = streetNumber;
+        this.city = city;
+        this.country = country;
+        this.postcode = postcode;
+    }
+
+    protected Adress() {
+
+    }
+
+    public String getStreetName() {
+        return streetName;
+    }
+
+    public int getStreetNumber() {
+        return streetNumber;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public String getPostcode() {
+        return postcode;
+    }
+}
