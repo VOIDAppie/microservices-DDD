@@ -1,11 +1,21 @@
-package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren;
+package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
+@Entity
 public class Stage {
+    @Id
+    @GeneratedValue
+    private Long id;
     private String name;
+    @OneToOne
     private StageBedrijf stageBedrijf;
     private String vacancyType;
     private LocalDate startInternship;
@@ -31,6 +41,10 @@ public class Stage {
         this.ICT_major = ICT_major;
         this.academic_year = academic_year;
         this.work_days = work_days;
+    }
+
+    public Stage() {
+
     }
 
     private boolean filterFunction(String vacancyType, LocalDate startInternship, LocalDate finishInternship,

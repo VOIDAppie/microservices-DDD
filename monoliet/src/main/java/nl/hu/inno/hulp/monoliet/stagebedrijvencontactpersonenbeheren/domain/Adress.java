@@ -1,5 +1,8 @@
-package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren;
+package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain;
 
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class Adress {
     private String streetName;
     private int streetNumber;
@@ -16,4 +19,6 @@ public class Adress {
     }
 
 
+    public Adress() {
+    }
 }
