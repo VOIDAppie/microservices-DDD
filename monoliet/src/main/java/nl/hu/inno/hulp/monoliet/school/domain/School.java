@@ -19,7 +19,7 @@ public class School {
     @Embedded
     private Adress adress;
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL)
     private List<Internship> internships = new ArrayList<>();
 
     public School(Long id, String name, Adress adress) {

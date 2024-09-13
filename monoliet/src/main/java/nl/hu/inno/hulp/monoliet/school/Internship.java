@@ -11,5 +11,10 @@ public class Internship {
     @GeneratedValue
     private Long id;
 
+    public Internship() {
+    }
 
+    public Long getId() {
+        return id;
+    }
 }
