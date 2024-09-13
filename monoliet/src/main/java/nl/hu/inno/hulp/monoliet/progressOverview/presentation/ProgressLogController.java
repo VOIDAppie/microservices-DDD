@@ -1,6 +1,6 @@
-package nl.hu.inno.hulp.monoliet.progressOverview.controller;
+package nl.hu.inno.hulp.monoliet.progressOverview.presentation;
 
-import nl.hu.inno.hulp.monoliet.progressOverview.service.ProgressLogService;
+import nl.hu.inno.hulp.monoliet.progressOverview.application.ProgressLogService;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController("/progress")

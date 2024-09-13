@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.progressOverview.service;
+package nl.hu.inno.hulp.monoliet.progressOverview.application;
 
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import org.springframework.stereotype.Service;
