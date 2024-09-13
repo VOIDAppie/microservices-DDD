@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.monoliet.school.application;
 
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.monoliet.Adress;
+import nl.hu.inno.hulp.monoliet.school.Internship;
 import nl.hu.inno.hulp.monoliet.school.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.school.domain.School;
 import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;
@@ -9,6 +10,8 @@ import nl.hu.inno.hulp.monoliet.school.exception.SchoolNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+
+import java.util.List;
 
 @Validated
 @Service
@@ -34,8 +37,7 @@ public class SchoolService {
     }
 
     public School updateSchool(Long id, SchoolDTO dto) {
-        School school = this.schoolRepository.findById(id)
-                .orElseThrow(() -> new SchoolNotFoundException(id));
+        School school = this.getSchool(id);
 
         Adress adress = school.getAdress();
         adress.updateAdress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
@@ -45,17 +47,21 @@ public class SchoolService {
     }
 
     public void deleteSchool(Long id) {
-        School school = this.schoolRepository.findById(id)
-                .orElseThrow(() -> new SchoolNotFoundException(id));
+        School school = this.getSchool(id);
 
         this.schoolRepository.delete(school);
     }
 
     public int countInternships(Long id) {
-        School school = this.schoolRepository.findById(id)
-                .orElseThrow(() -> new SchoolNotFoundException(id));
+        School school = this.getSchool(id);
 
         return school.countInternships();
+    }
+
+    public List<Internship> getInternshipsOfSchool(Long id) {
+        School school = this.getSchool(id);
+
+        return school.getInternships();
     }
 
 }

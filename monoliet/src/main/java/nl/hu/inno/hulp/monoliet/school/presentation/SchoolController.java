@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.school.presentation;
 
 import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.school.Internship;
 import nl.hu.inno.hulp.monoliet.school.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.school.domain.School;
 import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;
@@ -9,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 @Validated
 @RestController
@@ -74,6 +77,18 @@ public class SchoolController {
 
     //
 
+    @GetMapping("{id}/internships")
+    public List<Internship> getInternshipsOfSchool(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.getInternshipsOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
     @GetMapping("{id}/internships/amount")
     public int countInternships(@PathVariable("id") Long id) {
         try {
@@ -85,5 +100,7 @@ public class SchoolController {
             );
         }
     }
+
+
 
 }
