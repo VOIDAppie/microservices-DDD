@@ -1,26 +1,27 @@
 package nl.hu.inno.hulp.monoliet.school.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 public record SchoolDTO(
 
-        @NotNull
+        @NotBlank
         String name,
 
-        @NotNull
+        @NotBlank
         String streetName,
 
         @NotNull
         int streetNumber,
 
-        @NotNull
+        @NotBlank
         String city,
 
-        @NotNull
+        @NotBlank
         String country,
 
-        @NotNull
+        @NotBlank
         String postcode
 
 ) {
