@@ -1,0 +1,15 @@
+package nl.hu.inno.hulp.monoliet.school;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
+public class Internship {
+
+    @Id
+    @GeneratedValue
+    private Long id;
+
+
+}
