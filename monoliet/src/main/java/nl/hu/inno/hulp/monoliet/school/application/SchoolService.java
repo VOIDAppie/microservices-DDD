@@ -51,4 +51,11 @@ public class SchoolService {
         this.schoolRepository.delete(school);
     }
 
+    public int countInternships(Long id) {
+        School school = this.schoolRepository.findById(id)
+                .orElseThrow(() -> new SchoolNotFoundException(id));
+
+        return school.countInternships();
+    }
+
 }
