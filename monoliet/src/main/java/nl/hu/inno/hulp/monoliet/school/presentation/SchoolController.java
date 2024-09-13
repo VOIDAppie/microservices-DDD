@@ -17,6 +17,8 @@ public class SchoolController {
 
     private final SchoolService schoolService;
 
+    // CRUD OPERATIONS
+
     @Autowired
     public SchoolController(SchoolService schoolService) {
         this.schoolService = schoolService;
@@ -62,6 +64,20 @@ public class SchoolController {
     public void deleteSchool(@PathVariable("id") Long id) {
         try {
             this.schoolService.deleteSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    //
+
+    @GetMapping("{id}/internships/amount")
+    public int countInternships(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.countInternships(id);
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,
