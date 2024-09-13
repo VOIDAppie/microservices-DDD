@@ -1,9 +1,9 @@
 package nl.hu.inno.hulp.monoliet.progressOverview.controller;
 
 import nl.hu.inno.hulp.monoliet.progressOverview.service.ProgressLogService;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+@RestController("/progress")
 public class ProgressLogController {
     private ProgressLogService progressLogService;
 
