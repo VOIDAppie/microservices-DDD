@@ -12,9 +12,10 @@ public class ProgressLog {
     @GeneratedValue
     private Long id;
 
-    private LocalDate logDate;
     private Long internId;
     private Long internship;
+
+    private LocalDate logDate;
     private String internLog;
     private Integer hoursSpent;
 
