@@ -1,10 +1,11 @@
 package nl.hu.inno.hulp.monoliet.school.domain;
 
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import nl.hu.inno.hulp.monoliet.Adress;
+import nl.hu.inno.hulp.monoliet.school.Internship;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class School {
@@ -18,6 +19,9 @@ public class School {
     @Embedded
     private Adress adress;
 
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Internship> internships = new ArrayList<>();
+
     public School(Long id, String name, Adress adress) {
         this.id = id;
         this.name = name;
@@ -27,6 +31,12 @@ public class School {
     public School(String name, Adress adress) {
         this.name = name;
         this.adress = adress;
+    }
+
+    public School(String name, Adress adress, List<Internship> internships) {
+        this.name = name;
+        this.adress = adress;
+        this.internships = internships;
     }
 
     protected School() {
@@ -41,6 +51,16 @@ public class School {
         }
     }
 
+    public void addInternship(Internship internship) {
+        if (!this.internships.contains(internship)) {
+            this.internships.add(internship);
+        }
+    }
+
+    public void removeInternship(Internship internship) {
+        this.internships.remove(internship);
+    }
+
     public Long getId() {
         return id;
     }
@@ -51,5 +71,9 @@ public class School {
 
     public Adress getAdress() {
         return adress;
+    }
+
+    public List<Internship> getInternships() {
+        return internships;
     }
 }
