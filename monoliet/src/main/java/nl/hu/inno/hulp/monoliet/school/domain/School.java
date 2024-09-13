@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import nl.hu.inno.hulp.monoliet.Adress;
 import nl.hu.inno.hulp.monoliet.school.Internship;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -19,7 +20,7 @@ public class School {
     private Adress adress;
 
     @OneToMany
-    private List<Internship> internships;
+    private List<Internship> internships = new ArrayList<>();
 
     public School(Long id, String name, Adress adress) {
         this.id = id;
