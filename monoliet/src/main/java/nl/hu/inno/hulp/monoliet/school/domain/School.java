@@ -57,6 +57,10 @@ public class School {
         }
     }
 
+    public int countInternships() {
+        return this.internships.size();
+    }
+
     public void removeInternship(Internship internship) {
         this.internships.remove(internship);
     }
