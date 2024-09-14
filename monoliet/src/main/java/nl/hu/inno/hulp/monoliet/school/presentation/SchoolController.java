@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.monoliet.school.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.monoliet.school.Internship;
+import nl.hu.inno.hulp.monoliet.school.domain.Internship;
 import nl.hu.inno.hulp.monoliet.school.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.school.domain.School;
 import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;

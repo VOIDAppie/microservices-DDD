@@ -1,7 +1,5 @@
 package nl.hu.inno.hulp.monoliet.school.domain;
 
-import nl.hu.inno.hulp.monoliet.Adress;
-import nl.hu.inno.hulp.monoliet.school.Internship;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
