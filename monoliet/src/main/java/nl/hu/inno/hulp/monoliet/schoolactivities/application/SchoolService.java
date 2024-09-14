@@ -1,12 +1,12 @@
-package nl.hu.inno.hulp.monoliet.school.application;
+package nl.hu.inno.hulp.monoliet.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.monoliet.school.domain.Adress;
-import nl.hu.inno.hulp.monoliet.school.domain.Internship;
-import nl.hu.inno.hulp.monoliet.school.data.SchoolRepository;
-import nl.hu.inno.hulp.monoliet.school.domain.School;
-import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;
-import nl.hu.inno.hulp.monoliet.school.exception.SchoolNotFoundException;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
+import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
+import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
+import nl.hu.inno.hulp.monoliet.schoolactivities.exception.SchoolNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;

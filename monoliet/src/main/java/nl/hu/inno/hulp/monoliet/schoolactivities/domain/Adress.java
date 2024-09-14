@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.school.domain;
+package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;

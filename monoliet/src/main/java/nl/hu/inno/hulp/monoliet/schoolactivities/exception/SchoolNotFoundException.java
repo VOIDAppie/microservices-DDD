@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.school.exception;
+package nl.hu.inno.hulp.monoliet.schoolactivities.exception;
 
 public class SchoolNotFoundException extends RuntimeException{
 
