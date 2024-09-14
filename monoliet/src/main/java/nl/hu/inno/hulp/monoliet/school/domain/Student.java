@@ -19,7 +19,7 @@ public class Student {
     @JsonBackReference
     private School school;
 
-    protected Student() {
+    public Student() {
     }
 
     public Student(School school) {
