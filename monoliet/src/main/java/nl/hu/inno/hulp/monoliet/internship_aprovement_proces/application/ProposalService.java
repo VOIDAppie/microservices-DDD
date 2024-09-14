@@ -36,6 +36,16 @@ public class ProposalService {
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
     }
-
+    private ProposalResponse mapToProposalResponse(Proposal proposal) {
+        return new ProposalResponse(
+                proposal.getId(),
+                proposal.getTitle(),
+                proposal.getDescription(),
+                proposal.getStatus().name(),
+                proposal.getStudent().getName(),
+                proposal.getCommiteeMember() != null ? proposal.getCommiteeMember().getName() : null,
+                proposal.getClient() != null ? proposal.getClient().getName() :null
+        );
+    }
 
 }
