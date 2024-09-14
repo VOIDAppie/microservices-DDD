@@ -1,10 +1,10 @@
 package nl.hu.inno.hulp.monoliet;
 
-import nl.hu.inno.hulp.monoliet.school.data.SchoolRepository;
-import nl.hu.inno.hulp.monoliet.school.domain.Adress;
-import nl.hu.inno.hulp.monoliet.school.domain.Internship;
-import nl.hu.inno.hulp.monoliet.school.domain.School;
-import nl.hu.inno.hulp.monoliet.school.domain.Student;
+import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

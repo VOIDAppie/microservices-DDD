@@ -1,10 +1,10 @@
-package nl.hu.inno.hulp.monoliet.school.presentation;
+package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.monoliet.school.domain.Internship;
-import nl.hu.inno.hulp.monoliet.school.application.SchoolService;
-import nl.hu.inno.hulp.monoliet.school.domain.School;
-import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
+import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
