@@ -66,4 +66,16 @@ public class ProgressLog {
     public Long getId() {
         return id;
     }
+
+    public void overwriteDate(LocalDate localDate) {
+        this.logDate = localDate;
+    }
+
+    public void overwriteHoursSpent(Integer hoursSpent) {
+        this.hoursSpent = hoursSpent;
+    }
+
+    public void overwriteLog(String internLog) {
+        this.internLog = internLog;
+    }
 }
