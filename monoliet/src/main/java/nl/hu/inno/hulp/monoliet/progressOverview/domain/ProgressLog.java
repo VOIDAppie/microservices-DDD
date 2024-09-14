@@ -19,6 +19,18 @@ public class ProgressLog {
     private String internLog;
     private Integer hoursSpent;
 
+    public ProgressLog(Long internId, Long internship, LocalDate logDate, String internLog, Integer hoursSpent) {
+        this.internId = internId;
+        this.internship = internship;
+        this.logDate = logDate;
+        this.internLog = internLog;
+        this.hoursSpent = hoursSpent;
+    }
+
+    protected ProgressLog() {
+
+    }
+
     public void updateLog(String newLog) {
         if (newLog != null && !newLog.isEmpty()) {
             this.internLog = newLog;
