@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.school;
+package nl.hu.inno.hulp.monoliet.school.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -1,8 +1,7 @@
 package nl.hu.inno.hulp.monoliet.school.domain;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.monoliet.Adress;
-import nl.hu.inno.hulp.monoliet.school.Internship;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,21 +21,39 @@ public class School {
     @OneToMany(cascade = CascadeType.ALL)
     private List<Internship> internships = new ArrayList<>();
 
+    @OneToMany(cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Student> students = new ArrayList<>();
+
+    @OneToOne(cascade = CascadeType.ALL)
+    private SchoolActivity schoolActivity;
+
     public School(Long id, String name, Adress adress) {
         this.id = id;
         this.name = name;
         this.adress = adress;
+        this.schoolActivity = new SchoolActivity();
     }
 
     public School(String name, Adress adress) {
         this.name = name;
         this.adress = adress;
+        this.schoolActivity = new SchoolActivity();
     }
 
     public School(String name, Adress adress, List<Internship> internships) {
         this.name = name;
         this.adress = adress;
         this.internships = internships;
+        this.schoolActivity = new SchoolActivity();
+    }
+
+    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
+        this.name = name;
+        this.adress = adress;
+        this.internships = internships;
+        this.schoolActivity = new SchoolActivity();
+        this.students = students;
     }
 
     protected School() {
@@ -51,10 +68,21 @@ public class School {
         }
     }
 
+    public void addStudent(Student student) {
+        if (!this.students.contains(student)) {
+            this.students.add(student);
+        }
+    }
+
     public void addInternship(Internship internship) {
         if (!this.internships.contains(internship)) {
             this.internships.add(internship);
         }
+    }
+
+    public void registerActivity(Long studentId, String typeOfAction) {
+        Activity activity = new Activity(this.id, studentId, typeOfAction);
+        this.schoolActivity.addSchoolActivity(activity);
     }
 
     public int countInternships() {
@@ -79,5 +107,13 @@ public class School {
 
     public List<Internship> getInternships() {
         return internships;
+    }
+
+    public List<Student> getStudents() {
+        return students;
+    }
+
+    public SchoolActivity getSchoolActivity() {
+        return schoolActivity;
     }
 }

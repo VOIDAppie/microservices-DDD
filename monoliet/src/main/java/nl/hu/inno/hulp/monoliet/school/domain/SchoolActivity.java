@@ -1,9 +1,9 @@
 package nl.hu.inno.hulp.monoliet.school.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class SchoolActivity {
@@ -12,15 +12,23 @@ public class SchoolActivity {
     @GeneratedValue
     private Long id;
 
-    @OneToOne
-    private School school;
-
-    public SchoolActivity(School school) {
-        this.school = school;
-    }
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Activity> activities = new ArrayList<>();
 
     protected SchoolActivity() {
     }
 
+    public void addSchoolActivity(Activity activity) {
+        if (!this.activities.contains(activity)) {
+            this.activities.add(activity);
+        }
+    }
 
+    public Long getId() {
+        return id;
+    }
+
+    public List<Activity> getActivities() {
+        return activities;
+    }
 }

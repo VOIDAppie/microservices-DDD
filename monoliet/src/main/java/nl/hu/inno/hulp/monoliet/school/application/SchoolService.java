@@ -1,8 +1,8 @@
 package nl.hu.inno.hulp.monoliet.school.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.monoliet.Adress;
-import nl.hu.inno.hulp.monoliet.school.Internship;
+import nl.hu.inno.hulp.monoliet.school.domain.Adress;
+import nl.hu.inno.hulp.monoliet.school.domain.Internship;
 import nl.hu.inno.hulp.monoliet.school.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.school.domain.School;
 import nl.hu.inno.hulp.monoliet.school.dto.SchoolDTO;
