@@ -2,10 +2,7 @@ package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.applicatio
 
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.StageRepository;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.ContactPersoon;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.StageBedrijf;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -52,20 +49,20 @@ public class VacancyService {
         return stageRepository.save(stageBedrijf);
     }
 
-    public StageBedrijf createStage(Long stageBedrijfId, String name, String vacancyType, Date startInternship,
-                                    Date finishInternship, String trainingStructure, String course, String HU_semester,
-                                    String ICT_major, String academic_year, List<String> work_days) {
-
-        Optional<StageBedrijf> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        StageBedrijf stageBedrijf = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        Stage stage = new Stage(name, stageBedrijf, vacancyType, startInternship, finishInternship, trainingStructure,
-                course, HU_semester, ICT_major, academic_year, work_days);
-
-        stageBedrijf.addStage(stage);
-
-        return stageRepository.save(stageBedrijf);
-    }
+//    public StageBedrijf createStage(Long stageBedrijfId, String name, String vacancyType, Date startInternship,
+//                                    Date finishInternship, String trainingStructure, String course, String HU_semester,
+//                                    String ICT_major, String academic_year, List<String> work_days) {
+//
+//        Optional<StageBedrijf> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
+//        StageBedrijf stageBedrijf = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
+//
+//        Stage stage = new Stage(name, vacancyType, startInternship, finishInternship, trainingStructure,
+//                course, HU_semester, ICT_major, academic_year, work_days);
+//
+//        stageBedrijf.addStage(stage);
+//
+//        return stageRepository.save(stageBedrijf);
+//    }
 
     public Optional<StageBedrijf> getStageBedrijfById(Long id) {
         return stageRepository.findById(id);

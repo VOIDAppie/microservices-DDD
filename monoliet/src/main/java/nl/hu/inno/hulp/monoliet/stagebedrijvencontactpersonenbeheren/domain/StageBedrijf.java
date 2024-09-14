@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
 
 import java.util.List;
 
@@ -14,17 +15,14 @@ public class StageBedrijf {
     @Embedded
     private Adress adress;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     private ContactPersoon contactPersoon;
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL)
     private List<Stage> stage;
 
     public StageBedrijf(String name, Adress adress, ContactPersoon contactPersoon, List<Stage> stage) {
         this.name = name;
-        this.adress = adress;
-        this.contactPersoon = contactPersoon;
-        this.stage = stage;
     }
 
     public StageBedrijf() {
@@ -52,5 +50,13 @@ public class StageBedrijf {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setStage(List<Stage> stage) {
+        this.stage = stage;
     }
 }
