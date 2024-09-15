@@ -101,6 +101,17 @@ public class SchoolController {
         }
     }
 
-
+    @PostMapping("{id}/internship")
+    public School addInternshipToStudent(@PathVariable Long id, @RequestBody StageRequest stageRequest) {
+        try {
+            return this.schoolService.addStageToStudent(id, stageRequest.getId());
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.
+                            NOT_FOUND,
+                    exception.getMessage()
+            );
+        }
+    }
 
 }

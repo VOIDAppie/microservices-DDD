@@ -1,10 +1,11 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class StudentSchoolActivities {
@@ -16,7 +17,11 @@ public class StudentSchoolActivities {
     @JsonBackReference
     private School school;
 
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Stage> stages;
+
     public StudentSchoolActivities() {
+        this.stages = new ArrayList<>();
     }
 
     public StudentSchoolActivities(School school) {
@@ -41,5 +46,9 @@ public class StudentSchoolActivities {
 
     public void setSchool(School school) {
         this.school = school;
+    }
+
+    public void addStage(Stage stage) {
+        this.stages.add(stage);
     }
 }
