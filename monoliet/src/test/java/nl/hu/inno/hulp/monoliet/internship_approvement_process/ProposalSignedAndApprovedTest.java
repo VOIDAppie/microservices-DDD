@@ -96,7 +96,7 @@ public class ProposalSignedAndApprovedTest {
         IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
             proposal.signedByClient(client); // Attempt to sign by client before student
         });
-        assertEquals("Proposal must be signed by student first!", exception.getMessage());
+        assertEquals("Proposal must be signed by intern first!", exception.getMessage());
     }
 
     @Test
