@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/company")
+@RequestMapping("/internship")
 public class InternshipController {
 
     private final InternshipService internshipService;
