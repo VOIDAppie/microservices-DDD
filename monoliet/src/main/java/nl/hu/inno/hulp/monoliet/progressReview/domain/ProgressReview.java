@@ -45,4 +45,36 @@ public class ProgressReview {
     protected ProgressReview() {
 
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getReviewerID() {
+        return reviewerID;
+    }
+
+    public Long getInternId() {
+        return internId;
+    }
+
+    public Long getInternship() {
+        return internship;
+    }
+
+    public LocalDate getReviewDate() {
+        return reviewDate;
+    }
+
+    public ProgressStatus getProgressStatus() {
+        return progressStatus;
+    }
+
+    public String getReviewDescription() {
+        return reviewDescription;
+    }
+
+    public Long getProgressLog() {
+        return ProgressLog;
+    }
 }

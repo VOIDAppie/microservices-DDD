@@ -46,7 +46,7 @@ public class ProposalService {
         Intern intern = internRepository.findById(proposalRequest.internId())
                 .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
 
-        String action = "Sumbit_proposal";
+        String action = "Submit_proposal";
         activityService.createActivity(proposalRequest.internId(),action);
 
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
@@ -59,7 +59,7 @@ public class ProposalService {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
 
-        String action = "Aprove_proposal";
+        String action = "Approve_proposal";
         activityService.createActivity(proposal.getIntern().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
@@ -76,8 +76,8 @@ public class ProposalService {
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
         //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
         switch (signatureRequest.signerType()) {
-            case "STUDENT":
-                proposal.signedByStudent();
+            case "INTERN":
+                proposal.signedByIntern();
                 break;
             case "COMMITTEE":
                 proposal.signedByCommittee();
@@ -105,7 +105,7 @@ public class ProposalService {
 
     //https://medium.com/@issa.khodadadi88/creating-custom-annotations-for-logging-in-spring-boot-b5d5bfbfc17b
     // tutorial for creating a logger.
-        private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
+    private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
         ProposalForm logger = new ProposalForm(proposal.getId(), chosenOutcome, performedBy, LocalDateTime.now());
         proposalFormRepository.save(logger);
     }

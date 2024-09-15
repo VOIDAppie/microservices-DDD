@@ -25,13 +25,13 @@ public class ProgressLogService {
     }
 
     public List<ProgressLog> getProgressWithInternshipId(Long intershipId) {
-        String action = "viewed_progress";
+        String action = "viewed_progress_overview";
         this.activityService.createActivity(intershipId, action);
         return progressLogRepository.findProgressLogsByInternship(intershipId);
     }
 
     public ProgressLog createNewProgressLog(@Valid NewProgressLog newProgressLog) {
-        String action = "created_progress";
+        String action = "created_progress_overview";
         this.activityService.createActivity(newProgressLog.internId(), action);
         if(true){//TODO check with other service if internship is valid
             ProgressLog progressLog = new ProgressLog(
@@ -66,7 +66,7 @@ public class ProgressLogService {
             if (updatedProgressLog.hoursSpent() != null){
                 oldProgressLog.overwriteHoursSpent(updatedProgressLog.hoursSpent());
             }
-            String action = "updated_progress";
+            String action = "updated_progress_overview";
             this.activityService.createActivity(progressLogOptional.get().getInternId(), action);
             return progressLogRepository.save(oldProgressLog);
         } else {

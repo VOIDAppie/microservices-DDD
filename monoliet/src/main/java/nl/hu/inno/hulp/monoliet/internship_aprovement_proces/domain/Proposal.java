@@ -53,8 +53,8 @@ public class Proposal {
         this.status = ProposalStatus.REJECTED;
         this.committeeMember = committeeMember;
     }
-    //ondertekenen van proposal STUDENT
-    public void signedByStudent() {
+    //ondertekenen van proposal INTERN
+    public void signedByIntern() {
         if (this.status != ProposalStatus.APPROVED) {
             throw new IllegalStateException("Proposal must be APPROVED to be signed");
         }
@@ -64,7 +64,7 @@ public class Proposal {
     //ondertekenen van proposal CLIENT
     public void signedByClient(Client client) {
         if (this.status != ProposalStatus.SIGNED_BY_INTERN) {
-            throw new IllegalStateException("Proposal must be signed by student first!");
+            throw new IllegalStateException("Proposal must be signed by intern first!");
         }
         this.clientSignedDate = LocalDateTime.now();
         this.client = client;

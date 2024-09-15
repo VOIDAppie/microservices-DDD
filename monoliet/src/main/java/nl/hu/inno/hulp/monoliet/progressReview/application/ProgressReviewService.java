@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.monoliet.progressOverview.application.ProgressLogService;
 import nl.hu.inno.hulp.monoliet.progressReview.application.dto.NewProgressReview;
 import nl.hu.inno.hulp.monoliet.progressReview.data.ProgressReviewRepository;
 import nl.hu.inno.hulp.monoliet.progressReview.domain.ProgressReview;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.MultiValueMap;
@@ -18,13 +19,18 @@ import java.util.stream.Stream;
 public class ProgressReviewService {
     private ProgressReviewRepository progressReviewRepository;
     private ProgressLogService progressLogService;
+    private final ActivityService activityService;
 
-    public ProgressReviewService(ProgressReviewRepository progressReviewRepository, ProgressLogService progressLogService) {
+    public ProgressReviewService(ProgressReviewRepository progressReviewRepository, ProgressLogService progressLogService, ActivityService activityService) {
         this.progressReviewRepository = progressReviewRepository;
         this.progressLogService = progressLogService;
+        this.activityService = activityService;
     }
 
     public ProgressReview createNewProgressReview(@Valid NewProgressReview newProgressReview) {
+        String action = "created_progress_review";
+        this.activityService.createActivity(newProgressReview.internId(), action);
+      
         if (newProgressReview.ProgressLog()!= null){
             if (progressLogService.doesLogMatchIntern(newProgressReview.ProgressLog(), newProgressReview.internId())){
                 ProgressReview progressReview = new ProgressReview(
@@ -56,6 +62,9 @@ public class ProgressReviewService {
     public ProgressReview getProgressReviewById(Long id) {
         Optional<ProgressReview> progressReviewOptional = this.progressReviewRepository.findById(id);
         if(progressReviewOptional.isPresent()){
+            Long internId = progressReviewOptional.get().getInternId();
+            String action = "get_progress_review";
+            this.activityService.createActivity(internId, action);
             return progressReviewOptional.get();
         } else {
             throw new RuntimeException("not found");//TODO : better exceptions

@@ -23,8 +23,9 @@ public class Activity {
 
     private LocalTime time;
 
-//    @Enumerated(EnumType.STRING)
     private String typeOfAction;
+
+    private double price;
 
 
     public Activity(Student student, String typeOfAction) {
@@ -32,12 +33,35 @@ public class Activity {
         this.date = LocalDate.now();
         this.time = LocalTime.now();
         this.typeOfAction = typeOfAction;
-
+        this.price = this.setPriceBasedOnAction(typeOfAction);
     }
 
     protected Activity() {
 
     }
+
+    public double setPriceBasedOnAction(String action) {
+        switch (action) {
+            case "viewed_progress":
+                return 5.0;
+            case "created_progress":
+            case "Sign_proposal":
+                return 10.0;
+            case "updated_progress":
+                return 7.0;
+            case "Submit_proposal":
+                return 15.0;
+            case "Approve_proposal":
+                return 20.0;
+            case "created_progress_review":
+                return 12.0;
+            case "get_progress_review":
+                return 8.0;
+            default:
+                return 0.0;
+        }
+    }
+
 
     public Long getId() {
         return id;
@@ -58,4 +82,10 @@ public class Activity {
     public String getTypeOfAction() {
         return typeOfAction;
     }
+
+    public double getPrice() {
+        return price;
+    }
+
+
 }
