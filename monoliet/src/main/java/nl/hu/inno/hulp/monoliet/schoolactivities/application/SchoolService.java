@@ -1,11 +1,8 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.exception.SchoolNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +53,11 @@ public class SchoolService {
     public List<Activity> getActivitiesOfSchool(Long schoolId) {
         School school = this.getSchool(schoolId);
         return school.getActivities();
+    }
+
+    public Bill totalBillOfSchool(Long schoolId) {
+        School school = this.getSchool(schoolId);
+        return new Bill(school);
     }
 
     public int countInternships(Long id) {

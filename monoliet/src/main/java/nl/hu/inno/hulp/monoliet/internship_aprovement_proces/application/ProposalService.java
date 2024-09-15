@@ -46,7 +46,7 @@ public class ProposalService {
         Intern intern = internRepository.findById(proposalRequest.internId())
                 .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
 
-        String action = "Sumbit_proposal";
+        String action = "Submit_proposal";
         activityService.createActivity(proposalRequest.internId(),action);
 
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
@@ -59,7 +59,7 @@ public class ProposalService {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
 
-        String action = "Aprove_proposal";
+        String action = "Approve_proposal";
         activityService.createActivity(proposal.getIntern().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
