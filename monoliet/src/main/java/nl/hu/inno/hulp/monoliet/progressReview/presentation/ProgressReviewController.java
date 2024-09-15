@@ -3,13 +3,12 @@ package nl.hu.inno.hulp.monoliet.progressReview.presentation;
 import nl.hu.inno.hulp.monoliet.progressReview.application.ProgressReviewService;
 import nl.hu.inno.hulp.monoliet.progressReview.application.dto.NewProgressReview;
 import nl.hu.inno.hulp.monoliet.progressReview.domain.ProgressReview;
-import org.springframework.stereotype.Controller;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
 @RequestMapping("progress-review")
 public class ProgressReviewController {
     private ProgressReviewService progressReviewService;
