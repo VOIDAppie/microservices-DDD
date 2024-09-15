@@ -12,8 +12,9 @@ public class InternshipTask {
     private Long id;
     private String naam;
     private String description;
-
-
+    private String flowDescriptionStudent;
+    private String flowDescriptionAssessor;
+    private InternshipProgress internshipProgress;
 
     public InternshipTask(String naam, String description) {
         this.naam = naam;
@@ -24,5 +25,8 @@ public class InternshipTask {
 
     }
 
+    public String getNaam() {
+        return naam;
+    }
 
 }

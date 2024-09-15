@@ -11,8 +11,8 @@ public class Stage {
     @GeneratedValue
     private Long id;
     private String name;
-    @OneToOne(cascade = CascadeType.ALL)
-    private InternshipCompany internshipCompany;
+
+    private String internshipCompanyName;
     @OneToOne(cascade = CascadeType.ALL)
     private InternshipTask internshipTask;
     private String vacancyType;
@@ -60,5 +60,61 @@ public class Stage {
         this.ICT_major = ICT_major;
         this.academic_year = academic_year;
         this.work_days = work_days;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getInternshipCompany() {
+        return internshipCompanyName;
+    }
+
+    public void setInternshipCompany(String internshipCompany) {
+        this.internshipCompanyName = internshipCompany;
+    }
+
+    public InternshipTask getInternshipTask() {
+        return internshipTask;
+    }
+
+    public String getVacancyType() {
+        return vacancyType;
+    }
+
+    public Date getStartInternship() {
+        return startInternship;
+    }
+
+    public Date getFinishInternship() {
+        return finishInternship;
+    }
+
+    public String getTrainingStructure() {
+        return trainingStructure;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public String getHU_semester() {
+        return HU_semester;
+    }
+
+    public String getICT_major() {
+        return ICT_major;
+    }
+
+    public String getAcademic_year() {
+        return academic_year;
+    }
+
+    public List<String> getWork_days() {
+        return work_days;
     }
 }
