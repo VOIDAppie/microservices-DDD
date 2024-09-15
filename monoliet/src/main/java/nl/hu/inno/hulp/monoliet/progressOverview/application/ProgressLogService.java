@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp.monoliet.progressOverview.application;
 
+import jakarta.validation.Valid;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.NewProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.UpdatedProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
@@ -29,7 +30,7 @@ public class ProgressLogService {
         return progressLogRepository.findProgressLogsByInternship(intershipId);
     }
 
-    public ProgressLog createNewProgressLog(NewProgressLog newProgressLog) {
+    public ProgressLog createNewProgressLog(@Valid NewProgressLog newProgressLog) {
         String action = "created_progress_overview";
         this.activityService.createActivity(newProgressLog.internId(), action);
         if(true){//TODO check with other service if internship is valid
@@ -51,7 +52,7 @@ public class ProgressLogService {
         return progressLogRepository.findById(id);
     }
 
-    public ProgressLog updateProgressLogWithId(Long id, UpdatedProgressLog updatedProgressLog) {//TODO: add more checks
+    public ProgressLog updateProgressLogWithId(Long id, @Valid UpdatedProgressLog updatedProgressLog) {
         Optional<ProgressLog> progressLogOptional = findProgressLogById(id);
 
         if (progressLogOptional.isPresent()){
@@ -70,6 +71,16 @@ public class ProgressLogService {
             return progressLogRepository.save(oldProgressLog);
         } else {
             throw new RuntimeException("log not found");//TODO: make more specific exceptions
+        }
+    }
+
+    public boolean doesLogMatchIntern(Long progressLogId, Long internId) {
+        Optional<ProgressLog> optionalProgressLog = this.progressLogRepository.findById(progressLogId);
+        if (optionalProgressLog.isPresent()){
+            ProgressLog progressLog = optionalProgressLog.get();
+            return internId.equals(progressLog.getInternId());
+        } else {
+            return false;
         }
     }
 }

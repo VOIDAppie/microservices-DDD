@@ -1,5 +1,7 @@
 package nl.hu.inno.hulp.monoliet.progressReview.application;
 
+import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.progressOverview.application.ProgressLogService;
 import nl.hu.inno.hulp.monoliet.progressReview.application.dto.NewProgressReview;
 import nl.hu.inno.hulp.monoliet.progressReview.data.ProgressReviewRepository;
 import nl.hu.inno.hulp.monoliet.progressReview.domain.ProgressReview;
@@ -16,31 +18,34 @@ import java.util.stream.Stream;
 @Transactional
 public class ProgressReviewService {
     private ProgressReviewRepository progressReviewRepository;
-
+    private ProgressLogService progressLogService;
     private final ActivityService activityService;
 
-    public ProgressReviewService(ProgressReviewRepository progressReviewRepository, ActivityService activityService) {
+    public ProgressReviewService(ProgressReviewRepository progressReviewRepository, ProgressLogService progressLogService, ActivityService activityService) {
         this.progressReviewRepository = progressReviewRepository;
+        this.progressLogService = progressLogService;
         this.activityService = activityService;
     }
 
-    public ProgressReview createNewProgressReview(NewProgressReview newProgressReview) {
+    public ProgressReview createNewProgressReview(@Valid NewProgressReview newProgressReview) {
         String action = "created_progress_review";
         this.activityService.createActivity(newProgressReview.internId(), action);
-        // TODO: check validity
+      
         if (newProgressReview.ProgressLog()!= null){
-            //TODO : add check for progressLog
-            ProgressReview progressReview = new ProgressReview(
-                    newProgressReview.reviewerID(),
-                    newProgressReview.internId(),
-                    newProgressReview.internship(),
-                    newProgressReview.reviewDate(),
-                    newProgressReview.progressStatus(),
-                    newProgressReview.reviewDescription(),
-                    newProgressReview.ProgressLog()
-            );
-            return this.progressReviewRepository.save(progressReview);
-
+            if (progressLogService.doesLogMatchIntern(newProgressReview.ProgressLog(), newProgressReview.internId())){
+                ProgressReview progressReview = new ProgressReview(
+                        newProgressReview.reviewerID(),
+                        newProgressReview.internId(),
+                        newProgressReview.internship(),
+                        newProgressReview.reviewDate(),
+                        newProgressReview.progressStatus(),
+                        newProgressReview.reviewDescription(),
+                        newProgressReview.ProgressLog()
+                );
+                return this.progressReviewRepository.save(progressReview);
+            } else {
+                throw new RuntimeException("inturn doesn't match with Log");
+            }
         } else {
             ProgressReview progressReview = new ProgressReview(
                     newProgressReview.reviewerID(),

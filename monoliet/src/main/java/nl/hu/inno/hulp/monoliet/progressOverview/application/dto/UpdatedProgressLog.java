@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.progressOverview.application.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
@@ -10,7 +11,9 @@ public record UpdatedProgressLog(
         @JsonFormat(pattern = "dd-MM-yyyy")
         @DateTimeFormat(pattern = "dd-MM-yyyy")
         LocalDate logDate,
+        @NotNull
         String internLog,
+        @NotNull
         Integer hoursSpent
 ){
 }
