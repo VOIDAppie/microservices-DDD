@@ -5,10 +5,7 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 import org.springframework.stereotype.Service;
 
@@ -21,14 +18,16 @@ public class ProposalService {
     private final InternRepository internRepository;
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
+    private final ClientRepository clientRepository;
 
     public ProposalService(ProposalRepository proposalRepository, InternRepository internRepository,
                            CommitteeMemberRepository committeeMemberRepository,
-                           ProposalFormRepository proposalFormRepository) {
+                           ProposalFormRepository proposalFormRepository, ClientRepository clientRepository) {
         this.proposalRepository = proposalRepository;
         this.internRepository = internRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
+        this.clientRepository = clientRepository;
     }
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
@@ -44,9 +43,9 @@ public class ProposalService {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
 
-        CommiteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+        CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
                 .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
-        proposal.approve(commiteeMember);
+        proposal.approve(committeeMember);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
@@ -64,7 +63,10 @@ public class ProposalService {
                 proposal.signedByCommittee();
                 break;
             case "CLIENT":
-                proposal.signedByClient();
+                // Fetch the client based on the ID provided in the signatureRequest
+                Client client = clientRepository.findById(signatureRequest.signerId())
+                        .orElseThrow(() -> new EntityNotFoundException("Client not found"));
+                proposal.signedByClient(client); // Pass the client object
                 break;
             default:
                 throw new IllegalArgumentException("Signature Type not supported");
@@ -90,7 +92,7 @@ public class ProposalService {
                 proposal.getDescription(),
                 proposal.getStatus().name(),
                 proposal.getIntern().getName(),
-                proposal.getCommiteeMember() != null ? proposal.getCommiteeMember().getName() : null,
+                proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
                 proposal.getClient() != null ? proposal.getClient().getName() :null
         );
     }
