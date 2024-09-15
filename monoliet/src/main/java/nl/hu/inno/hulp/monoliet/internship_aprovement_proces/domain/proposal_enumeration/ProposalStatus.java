@@ -8,4 +8,5 @@ public enum ProposalStatus {
     SIGNED_BY_CLIENT,
     SIGNED_BY_COMMITTEE_MEMBER,
     FINALIZED
+
 }

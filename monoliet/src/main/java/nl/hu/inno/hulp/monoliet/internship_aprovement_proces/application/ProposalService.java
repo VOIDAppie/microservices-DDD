@@ -5,12 +5,14 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
+
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 //import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
@@ -26,18 +28,19 @@ public class ProposalService {
     private final  StudentRepository studentRepository;
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
-
+    private final ClientRepository clientRepository;
     private final ActivityService activityService;
-
     private final InternRepository internRepository;
 
-    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, ActivityService activityService, InternRepository internRepository) {
+    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, ActivityService activityService, InternRepository internRepository, ClientRepository clientRepository) {
+
         this.proposalRepository = proposalRepository;
         this.studentRepository = studentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
         this.activityService = activityService;
         this.internRepository = internRepository;
+        this.clientRepository = clientRepository;
     }
 
     //submitting a proposal
@@ -61,9 +64,10 @@ public class ProposalService {
         String action = "Aprove_proposal";
         activityService.createActivity(proposal.getStudent().getId(),action);
 
-        CommiteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+        CommitteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+
                 .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
-        proposal.approve(commiteeMember);
+        proposal.approve(committeeMember);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
@@ -81,7 +85,10 @@ public class ProposalService {
                 proposal.signedByCommittee();
                 break;
             case "CLIENT":
-                proposal.signedByClient();
+                // Fetch the client based on the ID provided in the signatureRequest
+                Client client = clientRepository.findById(signatureRequest.signerId())
+                        .orElseThrow(() -> new EntityNotFoundException("Client not found"));
+                proposal.signedByClient(client); // Pass the client object
                 break;
             default:
                 throw new IllegalArgumentException("Signature Type not supported");
@@ -99,7 +106,7 @@ public class ProposalService {
     }
 
     //https://medium.com/@issa.khodadadi88/creating-custom-annotations-for-logging-in-spring-boot-b5d5bfbfc17b
-    // tutorial for creating a logger
+    // tutorial for creating a logger.
         private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
         ProposalForm logger = new ProposalForm(proposal.getId(), chosenOutcome, performedBy, LocalDateTime.now());
         proposalFormRepository.save(logger);
@@ -110,8 +117,8 @@ public class ProposalService {
                 proposal.getTitle(),
                 proposal.getDescription(),
                 proposal.getStatus().name(),
-                proposal.getStudent().getName(),
-                proposal.getCommiteeMember() != null ? proposal.getCommiteeMember().getName() : null,
+                proposal.getIntern().getName(),
+                proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
                 proposal.getClient() != null ? proposal.getClient().getName() :null
         );
     }

@@ -3,17 +3,17 @@ package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain;
 import jakarta.persistence.*;
 
 @Entity
-public class CommiteeMember {
+public class CommitteeMember {
     @Id
     @GeneratedValue
     private Long id;
     private String name;
     private String email;
 
-    protected CommiteeMember() {
+    protected CommitteeMember() {
     }
 
-    public CommiteeMember(String name, String email) {
+    public CommitteeMember(String name, String email) {
         this.name = name;
         this.email = email;
     }
