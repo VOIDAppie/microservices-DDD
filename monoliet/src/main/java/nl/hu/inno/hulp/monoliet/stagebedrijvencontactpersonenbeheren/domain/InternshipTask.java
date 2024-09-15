@@ -40,4 +40,20 @@ public class InternshipTask {
     public void setInternshipProgress(InternshipProgress internshipProgress) {
         this.internshipProgress = internshipProgress;
     }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getFlowDescriptionStudent() {
+        return flowDescriptionStudent;
+    }
+
+    public String getFlowDescriptionAssessor() {
+        return flowDescriptionAssessor;
+    }
+
+    public InternshipProgress getInternshipProgress() {
+        return internshipProgress;
+    }
 }

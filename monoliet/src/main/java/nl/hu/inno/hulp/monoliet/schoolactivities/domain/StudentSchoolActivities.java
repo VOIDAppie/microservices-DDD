@@ -60,4 +60,8 @@ public class StudentSchoolActivities {
 
         return correctStage.get(0);
     }
+
+    public List<Stage> getStages() {
+        return stages;
+    }
 }

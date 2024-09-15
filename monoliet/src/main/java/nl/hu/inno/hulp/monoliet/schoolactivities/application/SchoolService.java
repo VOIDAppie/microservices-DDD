@@ -137,4 +137,26 @@ public class SchoolService {
 
         return this.schoolRepository.save(student.getSchool());
     }
+
+    public List<InternshipTask> getAllInternships(Long id) {
+        List<School> allSchools = getAllSchools();
+        List<StudentSchoolActivities> allStudents = new ArrayList<>();
+
+        for (School school : allSchools) {
+            allStudents.addAll(school.getStudents());
+        }
+
+        List<StudentSchoolActivities> students = allStudents.stream()
+                .filter(eachStudent -> (
+                        eachStudent.getId().equals(id)
+                )).toList();
+        StudentSchoolActivities student = students.get(0);
+
+        List<InternshipTask> internshipTasks = new ArrayList<>();
+        for (Stage stage : student.getStages()) {
+            internshipTasks.add(stage.getInternshipTask());
+        }
+
+        return internshipTasks;
+    }
 }
