@@ -1,0 +1,42 @@
+package nl.hu.inno.hulp.monoliet.progressReview.domain;
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+import java.time.LocalDate;
+
+public class ProgressReview {
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    private Long reviewerID;
+
+    private Long internId;
+    private Long internship;
+
+    private LocalDate reviewDate;
+    private ProgressStatus progressStatus;
+    private String reviewDescription;
+
+    private Long ProgressLog = null;
+
+    public ProgressReview(Long reviewerID, Long internId, Long internship, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription, Long progressLog) {
+        this.reviewerID = reviewerID;
+        this.internId = internId;
+        this.internship = internship;
+        this.reviewDate = reviewDate;
+        this.progressStatus = progressStatus;
+        this.reviewDescription = reviewDescription;
+        ProgressLog = progressLog;
+    }
+
+    public ProgressReview(Long reviewerID, Long internId, Long internship, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription) {
+        this.reviewerID = reviewerID;
+        this.internId = internId;
+        this.internship = internship;
+        this.reviewDate = reviewDate;
+        this.progressStatus = progressStatus;
+        this.reviewDescription = reviewDescription;
+    }
+}
