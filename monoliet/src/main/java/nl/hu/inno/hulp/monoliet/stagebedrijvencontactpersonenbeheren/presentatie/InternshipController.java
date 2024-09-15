@@ -1,11 +1,9 @@
 package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.presentatie;
 
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.AdressRequest;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.CompanyRequest;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.ContactPersonRequest;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.StageBedrijfResponse;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.*;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -74,12 +72,41 @@ public class InternshipController {
         }
     }
 
-    @GetMapping
-    public List<StageBedrijfResponse> getAllGames() {
+    @GetMapping("/company")
+    public List<StageBedrijfResponse> getAllInternships() {
         try {
             return this.internshipService.getAllStageBedrijf().stream()
                     .map(internshipCompany -> new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName()))
                     .collect(Collectors.toList());
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.
+                            NOT_FOUND,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping
+    public List<InternshipResponse> getFilteredInternships(
+            @RequestBody InternshipFilterRequest internshipFilterRequest
+    ) {
+        try {
+            return this.internshipService.getFileterdInternships(internshipFilterRequest).stream()
+                    .map(internship -> new InternshipResponse(
+                            internship.getId(),
+                            internship.getName(),
+                            internship.getInternshipCompany(),
+                            internship.getInternshipTask().getNaam(),
+                            internship.getVacancyType(),
+                            internship.getStartInternship(),
+                            internship.getFinishInternship(),
+                            internship.getTrainingStructure(),
+                            internship.getCourse(),
+                            internship.getHU_semester(),
+                            internship.getICT_major(),
+                            internship.getAcademic_year()
+                    )).collect(Collectors.toList());
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
                     HttpStatus.
