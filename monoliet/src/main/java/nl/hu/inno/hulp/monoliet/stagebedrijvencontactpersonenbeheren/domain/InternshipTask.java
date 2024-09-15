@@ -29,4 +29,15 @@ public class InternshipTask {
         return naam;
     }
 
+    public void setFlowDescriptionStudent(String flowDescriptionStudent) {
+        this.flowDescriptionStudent = flowDescriptionStudent;
+    }
+
+    public void setFlowDescriptionAssessor(String flowDescriptionAssessor) {
+        this.flowDescriptionAssessor = flowDescriptionAssessor;
+    }
+
+    public void setInternshipProgress(InternshipProgress internshipProgress) {
+        this.internshipProgress = internshipProgress;
+    }
 }

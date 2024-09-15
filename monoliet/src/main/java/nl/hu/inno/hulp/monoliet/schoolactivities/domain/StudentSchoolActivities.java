@@ -51,4 +51,13 @@ public class StudentSchoolActivities {
     public void addStage(Stage stage) {
         this.stages.add(stage);
     }
+
+    public Stage getStage(Long stageId) {
+        List<Stage> correctStage = this.stages.stream()
+                .filter(stage -> (
+                        stage.getId().equals(stageId)
+                        )).toList();
+
+        return correctStage.get(0);
+    }
 }

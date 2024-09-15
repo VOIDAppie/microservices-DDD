@@ -114,4 +114,22 @@ public class SchoolController {
         }
     }
 
+    @PutMapping("{id}/internship")
+    public School updateFlowDescriptionStudent(@PathVariable Long id, @RequestBody InternshipTaskRequest internshipTaskRequest) {
+        try {
+            return this.schoolService.updateFlowDescriptionStudent(
+                    id,
+                    internshipTaskRequest.getInternshipId(),
+                    internshipTaskRequest.getFlowDescriptionStudent(),
+                    internshipTaskRequest.getFlowDescriptionAssessor(),
+                    internshipTaskRequest.getInternshipProgress()
+            );
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.
+                            NOT_FOUND,
+                    exception.getMessage()
+            );
+        }
+    }
 }

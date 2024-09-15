@@ -10,6 +10,8 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.exception.SchoolNotFoundException;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipProgress;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipTask;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -106,4 +108,33 @@ public class SchoolService {
         return this.schoolRepository.findAll();
     }
 
+    public School updateFlowDescriptionStudent(
+            Long studentId,
+            Long stageId,
+            String flowDescriptionStudent,
+            String flowDescriptionAssessor,
+            InternshipProgress internshipProgress
+    ) {
+        List<School> allSchools = getAllSchools();
+        List<StudentSchoolActivities> allStudents = new ArrayList<>();
+
+        for (School school : allSchools) {
+            allStudents.addAll(school.getStudents());
+        }
+
+        List<StudentSchoolActivities> students = allStudents.stream()
+                .filter(eachStudent -> (
+                        eachStudent.getId().equals(studentId)
+                )).toList();
+        StudentSchoolActivities student = students.get(0);
+
+        Stage stage = student.getStage(stageId);
+        InternshipTask internshipTask = stage.getInternshipTask();
+
+        internshipTask.setFlowDescriptionStudent(flowDescriptionStudent);
+        internshipTask.setFlowDescriptionAssessor(flowDescriptionAssessor);
+        internshipTask.setInternshipProgress(internshipProgress);
+
+        return this.schoolRepository.save(student.getSchool());
+    }
 }
