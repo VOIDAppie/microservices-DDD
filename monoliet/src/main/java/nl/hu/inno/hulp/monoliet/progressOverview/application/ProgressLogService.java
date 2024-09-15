@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp.monoliet.progressOverview.application;
 
+import jakarta.validation.Valid;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.NewProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.UpdatedProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
@@ -29,7 +30,7 @@ public class ProgressLogService {
         return progressLogRepository.findProgressLogsByInternship(intershipId);
     }
 
-    public ProgressLog createNewProgressLog(NewProgressLog newProgressLog) {
+    public ProgressLog createNewProgressLog(@Valid NewProgressLog newProgressLog) {
         String action = "created_progress";
         this.activityService.createActivity(newProgressLog.internId(), action);
         if(true){//TODO check with other service if internship is valid
@@ -51,7 +52,7 @@ public class ProgressLogService {
         return progressLogRepository.findById(id);
     }
 
-    public ProgressLog updateProgressLogWithId(Long id, UpdatedProgressLog updatedProgressLog) {//TODO: add more checks
+    public ProgressLog updateProgressLogWithId(Long id, @Valid UpdatedProgressLog updatedProgressLog) {//TODO: add more checks
         Optional<ProgressLog> progressLogOptional = findProgressLogById(id);
 
         if (progressLogOptional.isPresent()){
