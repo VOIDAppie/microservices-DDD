@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application;
 
 import jakarta.persistence.EntityNotFoundException;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ApprovalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
@@ -35,6 +36,18 @@ public class ProposalService {
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), student);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
+    }
+    // approving a proposal, done with the committee-member
+    //todo adding a logger for who approved the proposal
+    public ProposalResponse approveProposal(Long proposalId, ApprovalRequest approvalRequest) {
+        Proposal proposal = proposalRepository.findById(proposalId)
+                .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
+
+        CommiteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+                .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
+        proposal.approve(commiteeMember);
+        proposalRepository.save(proposal);
+        return mapToProposalResponse(proposal);
     }
     private ProposalResponse mapToProposalResponse(Proposal proposal) {
         return new ProposalResponse(
