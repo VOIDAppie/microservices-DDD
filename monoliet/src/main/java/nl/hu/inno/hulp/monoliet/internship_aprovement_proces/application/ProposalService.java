@@ -76,7 +76,7 @@ public class ProposalService {
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
         //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
         switch (signatureRequest.signerType()) {
-            case "STUDENT":
+            case "INTERN":
                 proposal.signedByIntern();
                 break;
             case "COMMITTEE":

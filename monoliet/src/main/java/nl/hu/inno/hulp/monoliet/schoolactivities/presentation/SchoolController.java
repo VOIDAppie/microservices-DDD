@@ -10,6 +10,7 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
+import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -120,7 +121,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/totalbill")
-    public Bill totalBillOfSchool(@PathVariable("id") Long id) {
+    public BillResponse totalBillOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.totalBillOfSchool(id);
         } catch (Exception exception) {
