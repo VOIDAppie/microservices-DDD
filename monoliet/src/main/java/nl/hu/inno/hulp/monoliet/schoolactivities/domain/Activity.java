@@ -7,6 +7,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+// Toont alleen activiteit met typeOfAction (Wat is er gebeurd) maar niet perse door wie de actie is gedaan. Laat alleen zien dat het de Student betreft
+
 @Entity
 public class Activity {
 
