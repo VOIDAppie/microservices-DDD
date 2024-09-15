@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class InternshipService {
-    private InternshipRepository internshipRepository;
+    private static InternshipRepository internshipRepository;
 
     public InternshipService(InternshipRepository internshipRepository) {
         this.internshipRepository = internshipRepository;
@@ -96,7 +96,7 @@ public class InternshipService {
         return internshipRepository.findById(id);
     }
 
-    public List<InternshipCompany> getAllStageBedrijf() {
+    public static List<InternshipCompany> getAllStageBedrijf() {
         return internshipRepository.findAll();
     }
 }
