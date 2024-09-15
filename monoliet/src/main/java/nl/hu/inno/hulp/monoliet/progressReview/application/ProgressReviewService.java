@@ -23,6 +23,7 @@ public class ProgressReviewService {
     public ProgressReview createNewProgressReview(NewProgressReview newProgressReview) {
         // TODO: check validity
         if (newProgressReview.ProgressLog()!= null){
+            //TODO : add check for progressLog
             ProgressReview progressReview = new ProgressReview(
                     newProgressReview.reviewerID(),
                     newProgressReview.internId(),
