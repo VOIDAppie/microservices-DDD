@@ -5,20 +5,23 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
 @Entity
-public class StageOpdracht {
+public class InternshipTask {
 
     @Id
     @GeneratedValue
     private Long id;
     private String naam;
     private String description;
+    private String flowDescriptionStudent;
+    private String flowDescriptionAssessor;
+    private InternshipProgress internshipProgress;
 
-    public StageOpdracht(String naam, String description) {
+    public InternshipTask(String naam, String description) {
         this.naam = naam;
         this.description = description;
     }
 
-    public StageOpdracht() {
+    public InternshipTask() {
 
     }
 

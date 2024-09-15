@@ -1,12 +1,11 @@
 package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Cascade;
 
 import java.util.List;
 
 @Entity
-public class StageBedrijf {
+public class InternshipCompany {
 
     @Id
     @GeneratedValue
@@ -21,11 +20,11 @@ public class StageBedrijf {
     @OneToMany(cascade = CascadeType.ALL)
     private List<Stage> stage;
 
-    public StageBedrijf(String name, Adress adress, ContactPersoon contactPersoon, List<Stage> stage) {
+    public InternshipCompany(String name, Adress adress, ContactPersoon contactPersoon, List<Stage> stage) {
         this.name = name;
     }
 
-    public StageBedrijf() {
+    public InternshipCompany() {
     }
 
     public void createBedrijf(String name) {

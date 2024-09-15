@@ -5,7 +5,7 @@ import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.ContactPersonRequest;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.StageBedrijfResponse;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.VacancyService;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.StageBedrijf;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -28,8 +28,8 @@ public class VacancyController {
     @PostMapping
     public StageBedrijfResponse createStageBedrijf(@RequestBody CompanyRequest companyRequest) {
         try {
-            StageBedrijf stageBedrijf = this.vacancyService.createStageBedrijf(companyRequest.getName());
-            return new StageBedrijfResponse(stageBedrijf.getId(), stageBedrijf.getName());
+            InternshipCompany internshipCompany = this.vacancyService.createStageBedrijf(companyRequest.getName());
+            return new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName());
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
@@ -38,7 +38,7 @@ public class VacancyController {
     }
 
     @PostMapping("{id}/adress")
-    public StageBedrijf createAdress(@PathVariable Long id, @RequestBody AdressRequest adressRequest) {
+    public InternshipCompany createAdress(@PathVariable Long id, @RequestBody AdressRequest adressRequest) {
         try {
             return this.vacancyService.createAdress(adressRequest.getStreetName(), adressRequest.getStreetNumber(),
                     adressRequest.getCity(), adressRequest.getCountry(), adressRequest.getPostcode(),
@@ -51,7 +51,7 @@ public class VacancyController {
     }
 
     @PostMapping("{id}/contactperson")
-    public StageBedrijf createContactPerson(@PathVariable Long id, @RequestBody ContactPersonRequest contactPersonRequest) {
+    public InternshipCompany createContactPerson(@PathVariable Long id, @RequestBody ContactPersonRequest contactPersonRequest) {
         try {
             return this.vacancyService.createContactPersoon(contactPersonRequest.getName(),
                     contactPersonRequest.getEmail(), id);
@@ -63,9 +63,9 @@ public class VacancyController {
     }
 
     @GetMapping("/{id}")
-    public StageBedrijf findStageBedrijfById(@PathVariable Long id) {
+    public InternshipCompany findStageBedrijfById(@PathVariable Long id) {
         try {
-            Optional<StageBedrijf> stageBedrijfOptional = this.vacancyService.getStageBedrijfById(id);
+            Optional<InternshipCompany> stageBedrijfOptional = this.vacancyService.getStageBedrijfById(id);
             return stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
@@ -78,7 +78,7 @@ public class VacancyController {
     public List<StageBedrijfResponse> getAllGames() {
         try {
             return this.vacancyService.getAllStageBedrijf().stream()
-                    .map(stageBedrijf -> new StageBedrijfResponse(stageBedrijf.getId(), stageBedrijf.getName()))
+                    .map(internshipCompany -> new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName()))
                     .collect(Collectors.toList());
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
