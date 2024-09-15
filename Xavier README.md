@@ -14,12 +14,12 @@ De volgende module is gebouwd:
       - Minpunten: De activiteiten zijn onduidelijk. Toont alleen activiteit met typeOfAction (Wat is er gebeurd) maar niet perse door wie de actie is gedaan. Laat alleen zien dat het de Student betreft en de type actie.
       
 
-- Vanwege dat sommige elementen in de use-cases met elkaar schuren en tijdsnood is er in de service en controller functionaliteit toegevoegd door anderen. (staat met een comment aangegeven)
+- Vanwege dat sommige elementen in de use-cases met elkaar schuren en tijdsnood is er in de service en controller functionaliteit toegevoegd door anderen. (staat met een comment aangegeven wat)
 
 ## Waar heb ik de aandacht aan besteedt
 - Communicatie met modules
 - CRUD functies herhalen
 
-## Waar heb ik geen aandacht aan besteedt:
+## Waar heb ik geen/weinig aandacht aan besteedt:
 - In verband met tijd is niet alles netjes kunnen lopen
 - Mooie responses
