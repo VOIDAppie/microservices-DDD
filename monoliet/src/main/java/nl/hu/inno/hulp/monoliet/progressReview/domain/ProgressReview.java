@@ -1,10 +1,12 @@
 package nl.hu.inno.hulp.monoliet.progressReview.domain;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
 import java.time.LocalDate;
 
+@Entity
 public class ProgressReview {
     @Id
     @GeneratedValue
@@ -38,5 +40,9 @@ public class ProgressReview {
         this.reviewDate = reviewDate;
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
+    }
+
+    protected ProgressReview() {
+
     }
 }
