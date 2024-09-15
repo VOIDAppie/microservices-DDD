@@ -53,8 +53,8 @@ public class Proposal {
         this.status = ProposalStatus.REJECTED;
         this.committeeMember = committeeMember;
     }
-    //ondertekenen van proposal STUDENT
-    public void signedByStudent() {
+    //ondertekenen van proposal INTERN
+    public void signedByIntern() {
         if (this.status != ProposalStatus.APPROVED) {
             throw new IllegalStateException("Proposal must be APPROVED to be signed");
         }
