@@ -44,7 +44,8 @@ public class Activity {
         switch (action) {
             case "viewed_progress":
                 return 5.0;
-            case "created_progress", "Sign_proposal":
+            case "created_progress":
+            case "Sign_proposal":
                 return 10.0;
             case "updated_progress":
                 return 7.0;
@@ -52,10 +53,15 @@ public class Activity {
                 return 15.0;
             case "Approve_proposal":
                 return 20.0;
+            case "created_progress_review":
+                return 12.0;
+            case "get_progress_review":
+                return 8.0;
             default:
                 return 0.0;
         }
     }
+
 
     public Long getId() {
         return id;
