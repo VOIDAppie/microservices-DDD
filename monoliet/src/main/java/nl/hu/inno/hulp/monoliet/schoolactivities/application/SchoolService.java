@@ -83,17 +83,17 @@ public class SchoolService {
     //Pawel User Story
     public School addStageToStudent(Long studentId, Long stageId) {
         List<School> allSchools = getAllSchools();
-        List<StudentSchoolActivities> allStudents = new ArrayList<>();
+        List<Student> allStudents = new ArrayList<>();
 
         for (School school : allSchools) {
             allStudents.addAll(school.getStudents());
         }
 
-        List<StudentSchoolActivities> students = allStudents.stream()
+        List<Student> students = allStudents.stream()
                 .filter(eachStudent -> (
                         eachStudent.getId().equals(studentId)
                         )).toList();
-        StudentSchoolActivities student = students.get(0);
+        Student student = students.get(0);
 
         List<InternshipCompany> allCompanies = InternshipService.getAllStageBedrijf();
         List<Stage> allInternships = new ArrayList<>();
@@ -125,17 +125,17 @@ public class SchoolService {
             InternshipProgress internshipProgress
     ) {
         List<School> allSchools = getAllSchools();
-        List<StudentSchoolActivities> allStudents = new ArrayList<>();
+        List<Student> allStudents = new ArrayList<>();
 
         for (School school : allSchools) {
             allStudents.addAll(school.getStudents());
         }
 
-        List<StudentSchoolActivities> students = allStudents.stream()
+        List<Student> students = allStudents.stream()
                 .filter(eachStudent -> (
                         eachStudent.getId().equals(studentId)
                 )).toList();
-        StudentSchoolActivities student = students.get(0);
+        Student student = students.get(0);
 
         Stage stage = student.getStage(stageId);
         InternshipTask internshipTask = stage.getInternshipTask();
@@ -149,17 +149,17 @@ public class SchoolService {
 
     public List<InternshipTask> getAllInternships(Long id) {
         List<School> allSchools = getAllSchools();
-        List<StudentSchoolActivities> allStudents = new ArrayList<>();
+        List<Student> allStudents = new ArrayList<>();
 
         for (School school : allSchools) {
             allStudents.addAll(school.getStudents());
         }
 
-        List<StudentSchoolActivities> students = allStudents.stream()
+        List<Student> students = allStudents.stream()
                 .filter(eachStudent -> (
                         eachStudent.getId().equals(id)
                 )).toList();
-        StudentSchoolActivities student = students.get(0);
+        Student student = students.get(0);
 
         List<InternshipTask> internshipTasks = new ArrayList<>();
         for (Stage stage : student.getStages()) {

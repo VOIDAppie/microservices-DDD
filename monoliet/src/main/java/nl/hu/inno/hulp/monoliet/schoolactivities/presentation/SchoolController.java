@@ -1,14 +1,15 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskRequest;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskResponse;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.StageRequest;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Bill;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.InternshipResponse;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;

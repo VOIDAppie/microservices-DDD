@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
+package nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO;
 
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipProgress;
 

@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
+package nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO;
 
 public class StageRequest {
     private Long id;
