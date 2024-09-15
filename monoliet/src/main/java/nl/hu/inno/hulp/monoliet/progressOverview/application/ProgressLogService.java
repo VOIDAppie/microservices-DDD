@@ -52,7 +52,7 @@ public class ProgressLogService {
         return progressLogRepository.findById(id);
     }
 
-    public ProgressLog updateProgressLogWithId(Long id, @Valid UpdatedProgressLog updatedProgressLog) {//TODO: add more checks
+    public ProgressLog updateProgressLogWithId(Long id, @Valid UpdatedProgressLog updatedProgressLog) {
         Optional<ProgressLog> progressLogOptional = findProgressLogById(id);
 
         if (progressLogOptional.isPresent()){
@@ -71,6 +71,16 @@ public class ProgressLogService {
             return progressLogRepository.save(oldProgressLog);
         } else {
             throw new RuntimeException("log not found");//TODO: make more specific exceptions
+        }
+    }
+
+    public boolean doesLogMatchIntern(Long progressLogId, Long internId) {
+        Optional<ProgressLog> optionalProgressLog = this.progressLogRepository.findById(progressLogId);
+        if (optionalProgressLog.isPresent()){
+            ProgressLog progressLog = optionalProgressLog.get();
+            return internId.equals(progressLog.getInternId());
+        } else {
+            return false;
         }
     }
 }
