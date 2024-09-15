@@ -7,10 +7,8 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMembe
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.StudentRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommiteeMember;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Student;
-import org.springframework.beans.factory.annotation.Autowired;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.StudentInternshipApprovalProcess;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -30,9 +28,9 @@ public class ProposalService {
     }
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Student student = studentRepository.findById(proposalRequest.studentId()).orElseThrow(()
+        StudentInternshipApprovalProcess studentInternshipApprovalProcess = studentRepository.findById(proposalRequest.studentId()).orElseThrow(()
                 -> new EntityNotFoundException("Student not found"));
-        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), student);
+        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), studentInternshipApprovalProcess);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
     }

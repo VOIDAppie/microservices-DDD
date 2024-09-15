@@ -5,7 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.proposal_enumeration.Role;
 
 @Entity
-public class Student {
+public class StudentInternshipApprovalProcess {
     @Id
     @GeneratedValue
     private Long Id;
@@ -16,12 +16,12 @@ public class Student {
     private Role role;
 
     // No-arg constructor for JSA (Op internet gevonden)
-    protected Student() {
+    protected StudentInternshipApprovalProcess() {
 
     }
 
 
-    public Student(String name, String email) {
+    public StudentInternshipApprovalProcess(String name, String email) {
         this.name = name;
         this.email = email;
         this.role = Role.STUDENT;

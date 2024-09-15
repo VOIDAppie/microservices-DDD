@@ -1,6 +1,5 @@
 package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren;
 
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.VacancyService;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.StageRepository;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
 import org.springframework.boot.CommandLineRunner;
@@ -9,11 +8,11 @@ import org.springframework.stereotype.Component;
 import java.util.*;
 
 @Component
-public class DummyDataRunner implements CommandLineRunner {
+public class DummyDataRunnerPawel implements CommandLineRunner {
 
     private StageRepository repository;
 
-    public DummyDataRunner(StageRepository repository) {
+    public DummyDataRunnerPawel(StageRepository repository) {
         this.repository = repository;
     }
 
@@ -83,9 +82,9 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        StageOpdracht stageOpdracht1 = new StageOpdracht("opdracht1", "beschrijving");
-        StageOpdracht stageOpdracht2 = new StageOpdracht("opdracht2", "beschrijving");
-        StageOpdracht stageOpdracht3 = new StageOpdracht("opdracht3", "beschrijving");
+        InternshipTask internshipTask1 = new InternshipTask("opdracht1", "beschrijving");
+        InternshipTask internshipTask2 = new InternshipTask("opdracht2", "beschrijving");
+        InternshipTask internshipTask3 = new InternshipTask("opdracht3", "beschrijving");
 
         Calendar calendar = Calendar.getInstance();
         calendar.set(2023, Calendar.SEPTEMBER, 14);
@@ -97,7 +96,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Stage stage1 = new Stage();
         stage1.setData(
                 "stage1",
-                stageOpdracht1,
+                internshipTask1,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -112,7 +111,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Stage stage2 = new Stage();
         stage2.setData(
                 "stage2",
-                stageOpdracht2,
+                internshipTask2,
                 "vacancyType2",
                 startDate,
                 endDate,
@@ -127,7 +126,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Stage stage3 = new Stage();
         stage3.setData(
                 "stage3",
-                stageOpdracht3,
+                internshipTask3,
                 "vacancyType3",
                 startDate,
                 endDate,
@@ -139,36 +138,36 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("friday", "saturday", "sunday")
         );
 
-        StageBedrijf stageBedrijf1 = new StageBedrijf();
-        stageBedrijf1.setAdress(adress1);
-        stageBedrijf1.setContactPersoon(contactPersoon1);
-        stageBedrijf1.setStage(List.of(stage1));
+        InternshipCompany internshipCompany1 = new InternshipCompany();
+        internshipCompany1.setAdress(adress1);
+        internshipCompany1.setContactPersoon(contactPersoon1);
+        internshipCompany1.setStage(List.of(stage1));
 
-        StageBedrijf stageBedrijf2 = new StageBedrijf();
-        stageBedrijf2.setAdress(adress2);
-        stageBedrijf2.setContactPersoon(contactPersoon2);
-        stageBedrijf2.setStage(List.of(stage2));
+        InternshipCompany internshipCompany2 = new InternshipCompany();
+        internshipCompany2.setAdress(adress2);
+        internshipCompany2.setContactPersoon(contactPersoon2);
+        internshipCompany2.setStage(List.of(stage2));
 
-        StageBedrijf stageBedrijf3 = new StageBedrijf();
-        stageBedrijf3.setAdress(adress3);
-        stageBedrijf3.setContactPersoon(contactPersoon3);
-        stageBedrijf3.setStage(List.of(stage3));
+        InternshipCompany internshipCompany3 = new InternshipCompany();
+        internshipCompany3.setAdress(adress3);
+        internshipCompany3.setContactPersoon(contactPersoon3);
+        internshipCompany3.setStage(List.of(stage3));
 
-        StageBedrijf stageBedrijf4 = new StageBedrijf();
-        stageBedrijf4.setAdress(adress4);
-        stageBedrijf4.setContactPersoon(contactPersoon4);
-        stageBedrijf4.setStage(new ArrayList<>());
+        InternshipCompany internshipCompany4 = new InternshipCompany();
+        internshipCompany4.setAdress(adress4);
+        internshipCompany4.setContactPersoon(contactPersoon4);
+        internshipCompany4.setStage(new ArrayList<>());
 
-        StageBedrijf stageBedrijf5 = new StageBedrijf();
-        stageBedrijf5.setAdress(adress5);
-        stageBedrijf5.setContactPersoon(contactPersoon5);
-        stageBedrijf5.setStage(new ArrayList<>());
+        InternshipCompany internshipCompany5 = new InternshipCompany();
+        internshipCompany5.setAdress(adress5);
+        internshipCompany5.setContactPersoon(contactPersoon5);
+        internshipCompany5.setStage(new ArrayList<>());
 
-        this.repository.save(stageBedrijf1);
-        this.repository.save(stageBedrijf2);
-        this.repository.save(stageBedrijf3);
-        this.repository.save(stageBedrijf4);
-        this.repository.save(stageBedrijf5);
+        this.repository.save(internshipCompany1);
+        this.repository.save(internshipCompany2);
+        this.repository.save(internshipCompany3);
+        this.repository.save(internshipCompany4);
+        this.repository.save(internshipCompany5);
         System.out.println("Hai");
     }
 }

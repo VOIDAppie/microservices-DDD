@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-public class Student {
+public class StudentSchoolActivities {
     @Id
     @GeneratedValue
     private Long id;
@@ -16,10 +16,10 @@ public class Student {
     @JsonBackReference
     private School school;
 
-    public Student() {
+    public StudentSchoolActivities() {
     }
 
-    public Student(School school) {
+    public StudentSchoolActivities(School school) {
         this.school = school;
     }
 

@@ -23,7 +23,7 @@ public class School {
 
     @OneToMany(cascade = CascadeType.ALL)
     @JsonManagedReference
-    private List<Student> students = new ArrayList<>();
+    private List<StudentSchoolActivities> studentSchoolActivities = new ArrayList<>();
 
     @OneToOne(cascade = CascadeType.ALL)
     private SchoolActivity schoolActivity;
@@ -48,12 +48,12 @@ public class School {
         this.schoolActivity = new SchoolActivity();
     }
 
-    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
+    public School(String name, Adress adress, List<Internship> internships, List<StudentSchoolActivities> studentSchoolActivities) {
         this.name = name;
         this.adress = adress;
         this.internships = internships;
         this.schoolActivity = new SchoolActivity();
-        this.students = students;
+        this.studentSchoolActivities = studentSchoolActivities;
     }
 
     protected School() {
@@ -68,9 +68,9 @@ public class School {
         }
     }
 
-    public void addStudent(Student student) {
-        if (!this.students.contains(student)) {
-            this.students.add(student);
+    public void addStudent(StudentSchoolActivities studentSchoolActivities) {
+        if (!this.studentSchoolActivities.contains(studentSchoolActivities)) {
+            this.studentSchoolActivities.add(studentSchoolActivities);
         }
     }
 
@@ -109,8 +109,8 @@ public class School {
         return internships;
     }
 
-    public List<Student> getStudents() {
-        return students;
+    public List<StudentSchoolActivities> getStudents() {
+        return studentSchoolActivities;
     }
 
     public SchoolActivity getSchoolActivity() {
