@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data;
+package nl.hu.inno.hulp.monoliet.schoolactivities.data;
 
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Student;
 import org.springframework.data.jpa.repository.JpaRepository;

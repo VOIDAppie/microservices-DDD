@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.activity_types_enumeration.Acti
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.ActivityRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -26,8 +27,8 @@ public class ActivityService {
         this.schoolService = schoolService;
     }
 
-    public void createActivity(School school, Long studentId, ActivityType typeOfAction) {
-        Activity activity = new Activity(school, studentId, typeOfAction);
+    public void createActivity(School school, Student student, ActivityType typeOfAction) {
+        Activity activity = new Activity(student, typeOfAction);
         activityRepository.save(activity);
     }
 

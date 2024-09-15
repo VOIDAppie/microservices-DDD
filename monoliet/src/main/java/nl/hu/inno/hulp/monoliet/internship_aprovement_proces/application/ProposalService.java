@@ -1,6 +1,5 @@
 package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application;
 
-import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import jakarta.persistence.EntityNotFoundException;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ApprovalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
@@ -9,13 +8,15 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.respons
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.StudentRepository;
+import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
-import org.springframework.beans.factory.annotation.Autowired;
+//import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProposalService {
@@ -34,11 +35,12 @@ public class ProposalService {
     }
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Student student = studentRepository.findById(proposalRequest.studentId()).orElseThrow(()
-                -> new EntityNotFoundException("Student not found"));
-        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), student);
-        Proposal savedProposal = proposalRepository.save(proposal);
-        return mapToProposalResponse(savedProposal);
+
+        Student student2 = studentRepository.findById(proposalRequest.studentId())
+                .orElseThrow(() -> new EntityNotFoundException());
+//        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), student);
+//        Proposal savedProposal = proposalRepository.save(proposal);
+//        return mapToProposalResponse(savedProposal);
     }
     // approving a proposal, done with the committee-member
     //todo adding a logger for who approved the proposal

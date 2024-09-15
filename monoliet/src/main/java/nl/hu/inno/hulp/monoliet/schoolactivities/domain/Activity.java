@@ -18,7 +18,8 @@ public class Activity {
     private School school;
 
 
-    private Long studentId;
+    @ManyToOne
+    private Student student;
 
     private LocalDate date;
 
@@ -28,9 +29,8 @@ public class Activity {
     private ActivityType typeOfAction;
 
 
-    public Activity(School school, Long studentId, ActivityType typeOfAction) {
-        this.school = school;
-        this.studentId = studentId;
+    public Activity(Student student, ActivityType typeOfAction) {
+        this.student = student;
         this.date = LocalDate.now();
         this.time = LocalTime.now();
         this.typeOfAction = typeOfAction;
