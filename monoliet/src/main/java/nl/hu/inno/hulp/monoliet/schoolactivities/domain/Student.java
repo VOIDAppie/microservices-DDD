@@ -23,13 +23,6 @@ public class Student {
         this.school = school;
     }
 
-    public void performActivityOne() {
-        school.registerActivity(this.id, "ACTION-1");
-    }
-
-    public void performActivityTwo() {
-        school.registerActivity(this.id, "ACTION-2");
-    }
 
     public Long getId() {
         return id;
