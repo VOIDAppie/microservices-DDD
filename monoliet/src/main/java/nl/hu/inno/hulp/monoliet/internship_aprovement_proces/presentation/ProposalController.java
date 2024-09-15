@@ -5,10 +5,13 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.ProposalForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/proposals")
@@ -35,6 +38,12 @@ public class ProposalController {
                                                          @RequestBody SignatureRequest signatureRequest) {
         ProposalResponse proposalResponse = proposalService.signProposal(id, signatureRequest);
         return ResponseEntity.ok(proposalResponse);
+    }
+
+    @GetMapping("/logs")
+    public ResponseEntity<List<ProposalForm>> getAllProposalLogs() {
+        List<ProposalForm> logs = proposalService.getAllProposalLogs();
+        return ResponseEntity.ok(logs);
     }
 
 }

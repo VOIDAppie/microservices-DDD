@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ProposalService {
@@ -72,6 +73,10 @@ public class ProposalService {
         }
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
+    }
+
+    public List<ProposalForm> getAllProposalLogs() {
+        return proposalFormRepository.findAll();
     }
 
     //https://medium.com/@issa.khodadadi88/creating-custom-annotations-for-logging-in-spring-boot-b5d5bfbfc17b
