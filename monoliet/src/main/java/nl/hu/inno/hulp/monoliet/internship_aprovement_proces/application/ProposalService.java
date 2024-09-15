@@ -76,7 +76,7 @@ public class ProposalService {
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
         //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
         switch (signatureRequest.signerType()) {
-            case "STUDENT":
+            case "INTERN":
                 proposal.signedByIntern();
                 break;
             case "COMMITTEE":
@@ -105,7 +105,7 @@ public class ProposalService {
 
     //https://medium.com/@issa.khodadadi88/creating-custom-annotations-for-logging-in-spring-boot-b5d5bfbfc17b
     // tutorial for creating a logger.
-        private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
+    private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
         ProposalForm logger = new ProposalForm(proposal.getId(), chosenOutcome, performedBy, LocalDateTime.now());
         proposalFormRepository.save(logger);
     }
