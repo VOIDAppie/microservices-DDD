@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.exception.SchoolNotFoundException;
+import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -55,9 +56,10 @@ public class SchoolService {
         return school.getActivities();
     }
 
-    public Bill totalBillOfSchool(Long schoolId) {
+    public BillResponse totalBillOfSchool(Long schoolId) {
         School school = this.getSchool(schoolId);
-        return new Bill(school);
+        return this.mapToBillResponse(new Bill(school));
+
     }
 
     public int countInternships(Long id) {
@@ -70,6 +72,15 @@ public class SchoolService {
         School school = this.getSchool(id);
 
         return school.getInternships();
+    }
+
+
+    // afgekeken van ProposalService
+    public BillResponse mapToBillResponse(Bill bill) {
+        return new BillResponse(
+                bill.getTotalAmount(),
+                bill.getSchool().getId()
+        );
     }
 
 }
