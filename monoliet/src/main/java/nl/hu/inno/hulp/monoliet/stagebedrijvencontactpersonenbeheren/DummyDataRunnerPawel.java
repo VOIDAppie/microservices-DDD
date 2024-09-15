@@ -114,11 +114,13 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
         InternshipTask internshipTask5 = new InternshipTask("opdracht5", "beschrijving");
         InternshipTask internshipTask6 = new InternshipTask("opdracht6", "beschrijving");
 
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(2023, Calendar.SEPTEMBER, 14);
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Amsterdam"));
+        calendar.set(2024, Calendar.SEPTEMBER, 1, 9, 0, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
         Date startDate = calendar.getTime();
 
-        calendar.set(2023, Calendar.DECEMBER, 15);
+        calendar.set(2025, Calendar.FEBRUARY, 2, 0, 0, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
         Date endDate = calendar.getTime();
 
         Stage stage1 = new Stage();
@@ -168,7 +170,7 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
 
         Stage stage4 = new Stage();
         stage4.setData(
-                "stage1",
+                "stage4",
                 internshipTask4,
                 "vacancyType1",
                 startDate,
@@ -183,7 +185,7 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
 
         Stage stage5 = new Stage();
         stage5.setData(
-                "stage2",
+                "stage5",
                 internshipTask5,
                 "vacancyType1",
                 startDate,
@@ -198,7 +200,7 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
 
         Stage stage6 = new Stage();
         stage6.setData(
-                "stage3",
+                "stage6",
                 internshipTask6,
                 "vacancyType3",
                 startDate,

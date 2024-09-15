@@ -11,6 +11,8 @@ public class Stage {
     @GeneratedValue
     private Long id;
     private String name;
+
+    private String internshipCompanyName;
     @OneToOne(cascade = CascadeType.ALL)
     private InternshipTask internshipTask;
     private String vacancyType;
@@ -66,6 +68,14 @@ public class Stage {
 
     public String getName() {
         return name;
+    }
+
+    public String getInternshipCompany() {
+        return internshipCompanyName;
+    }
+
+    public void setInternshipCompany(String internshipCompany) {
+        this.internshipCompanyName = internshipCompany;
     }
 
     public InternshipTask getInternshipTask() {

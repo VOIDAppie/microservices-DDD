@@ -96,6 +96,7 @@ public class InternshipController {
                     .map(internship -> new InternshipResponse(
                             internship.getId(),
                             internship.getName(),
+                            internship.getInternshipCompany(),
                             internship.getInternshipTask().getNaam(),
                             internship.getVacancyType(),
                             internship.getStartInternship(),

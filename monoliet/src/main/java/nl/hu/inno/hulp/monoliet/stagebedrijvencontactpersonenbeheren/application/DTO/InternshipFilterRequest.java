@@ -4,6 +4,7 @@ import java.util.Date;
 
 public class InternshipFilterRequest {
     private String name;
+    private String internshipCompanyName;
     private String internshipTaskName;
     private String vacancyType;
     private Date startInternship;
@@ -21,6 +22,14 @@ public class InternshipFilterRequest {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getInternshipCompanyName() {
+        return internshipCompanyName;
+    }
+
+    public void setInternshipCompanyName(String internshipCompanyName) {
+        this.internshipCompanyName = internshipCompanyName;
     }
 
     public String getInternshipTaskName() {

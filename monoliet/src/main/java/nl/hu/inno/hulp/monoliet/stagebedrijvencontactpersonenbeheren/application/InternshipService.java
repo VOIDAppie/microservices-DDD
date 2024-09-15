@@ -79,6 +79,7 @@ public class InternshipService {
                 .filter(stage ->
                                 (internshipFilterRequest.getName() == null || stage.getName().contains(internshipFilterRequest.getName())) &&
                                 (internshipFilterRequest.getInternshipTaskName() == null || stage.getInternshipTask().getNaam().contains(internshipFilterRequest.getInternshipTaskName())) &&
+                                (internshipFilterRequest.getInternshipCompanyName() == null || stage.getInternshipCompany().contains(internshipFilterRequest.getInternshipCompanyName())) &&
                                 (internshipFilterRequest.getVacancyType() == null || stage.getVacancyType().equals(internshipFilterRequest.getVacancyType())) &&
                                 (internshipFilterRequest.getStartInternship() == null || !stage.getStartInternship().before(internshipFilterRequest.getStartInternship())) &&
                                 (internshipFilterRequest.getFinishInternship() == null || !stage.getFinishInternship().after(internshipFilterRequest.getFinishInternship())) &&

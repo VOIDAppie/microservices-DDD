@@ -5,6 +5,7 @@ import java.util.Date;
 public class InternshipResponse {
     private Long id;
     private String name;
+    private String internshipCompanyName;
     private String internshipTaskName;
     private String vacancyType;
     private Date startInternship;
@@ -15,11 +16,12 @@ public class InternshipResponse {
     private String ICT_major;
     private String academic_year;
 
-    public InternshipResponse(Long id, String name, String internshipTaskName, String vacancyType,
+    public InternshipResponse(Long id, String name, String internshipCompanyName, String internshipTaskName, String vacancyType,
                               Date startInternship, Date finishInternship, String trainingStructure,
                               String course, String HU_semester, String ICT_major, String academic_year) {
         this.id = id;
         this.name = name;
+        this.internshipCompanyName = internshipCompanyName;
         this.internshipTaskName = internshipTaskName;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
@@ -37,6 +39,10 @@ public class InternshipResponse {
 
     public String getName() {
         return name;
+    }
+
+    public String getInternshipCompanyName() {
+        return internshipCompanyName;
     }
 
     public String getInternshipTaskName() {

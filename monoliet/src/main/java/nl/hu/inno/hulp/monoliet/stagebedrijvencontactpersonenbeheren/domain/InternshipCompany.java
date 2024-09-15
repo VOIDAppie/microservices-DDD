@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -58,7 +59,13 @@ public class InternshipCompany {
     public List<Stage> getStages() {
         return stage;
     }
-    public void setStage(List<Stage> stage) {
-        this.stage = stage;
+    public void setStage(List<Stage> stages) {
+        List<Stage> stageList = new ArrayList<>();
+        for (Stage stage :  stages) {
+            stage.setInternshipCompany(name);
+            stageList.add(stage);
+        }
+
+        this.stage = stageList;
     }
 }
