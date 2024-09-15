@@ -17,10 +17,10 @@ public class Proposal {
     private ProposalStatus status;
 
     @ManyToOne
-    private Student student;
+    private Intern intern;
 
     @ManyToOne
-    private CommiteeMember commiteeMember;
+    private CommitteeMember committeeMember;
 
     @ManyToOne
     private Client client;
@@ -31,27 +31,27 @@ public class Proposal {
 
     protected Proposal() {}
 
-    public Proposal(String title, String description, Student student) {
+    public Proposal(String title, String description, Intern intern) {
         this.title = title;
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
-        this.student = student;
+        this.intern = intern;
     }
     // goedkeuren van de proposal
-    public void approve(CommiteeMember commiteeMember) {
+    public void approve(CommitteeMember committeeMember) {
         if (this.status != ProposalStatus.SUBMITTED) {
             throw new IllegalStateException("Proposal must be SUBMITTED to be approved");
         }
         this.status = ProposalStatus.APPROVED;
-        this.commiteeMember = commiteeMember; //toevoegen welke committee-member het heeft approved
+        this.committeeMember = committeeMember; //toevoegen welke committee-member het heeft approved
     }
     // afkeuren van proposal
-    public void reject(CommiteeMember commiteeMember) {
+    public void reject(CommitteeMember committeeMember) {
         if (this.status != ProposalStatus.SUBMITTED) {
             throw new IllegalStateException("Proposal must be SUBMITTED to be rejected");
         }
         this.status = ProposalStatus.REJECTED;
-        this.commiteeMember = commiteeMember;
+        this.committeeMember = committeeMember;
     }
     //ondertekenen van proposal STUDENT
     public void signedByStudent() {
@@ -63,7 +63,7 @@ public class Proposal {
     }
     //ondertekenen van proposal CLIENT
     public void signedByClient(Client client) {
-        if (this.status != ProposalStatus.SIGNED_BY_CLIENT) {
+        if (this.status != ProposalStatus.SIGNED_BY_STUDENT) {
             throw new IllegalStateException("Proposal must be signed by student first!");
         }
         this.clientSignedDate = LocalDateTime.now();
@@ -77,6 +77,13 @@ public class Proposal {
         }
         this.committeeSignedDate = LocalDateTime.now();
         this.status = ProposalStatus.SIGNED_BY_COMMITTEE_MEMBER;
+    }
+
+    public void finalizeProposal() {
+        if (this.status != ProposalStatus.SIGNED_BY_COMMITTEE_MEMBER) {
+            throw new IllegalStateException("Proposal must be signed by the committee member to be finalized!");
+        }
+        this.status = ProposalStatus.FINALIZED;
     }
 
     public Long getId() {
@@ -95,12 +102,12 @@ public class Proposal {
         return status;
     }
 
-    public Student getStudent() {
-        return student;
+    public Intern getIntern() {
+        return intern;
     }
 
-    public CommiteeMember getCommiteeMember() {
-        return commiteeMember;
+    public CommitteeMember getCommitteeMember() {
+        return committeeMember;
     }
 
     public Client getClient() {
