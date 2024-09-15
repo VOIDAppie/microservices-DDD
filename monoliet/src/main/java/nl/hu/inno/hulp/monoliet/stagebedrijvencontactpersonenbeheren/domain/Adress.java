@@ -21,4 +21,12 @@ public class Adress {
 
     public Adress() {
     }
+
+    public void setData(String streetName, int streetNumber, String city, String country, String postcode) {
+        this.streetName = streetName;
+        this.streetNumber = streetNumber;
+        this.city = city;
+        this.country = country;
+        this.postcode = postcode;
+    }
 }

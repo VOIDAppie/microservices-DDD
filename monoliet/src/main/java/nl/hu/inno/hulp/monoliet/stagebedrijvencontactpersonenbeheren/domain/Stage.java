@@ -12,8 +12,9 @@ public class Stage {
     @GeneratedValue
     private Long id;
     private String name;
-    @OneToOne
-    private StageBedrijf stageBedrijf;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    private StageOpdracht stageOpdracht;
     private String vacancyType;
     private Date startInternship;
     private Date finishInternship;
@@ -26,11 +27,11 @@ public class Stage {
     @ElementCollection
     private List<String> work_days;
 
-    public Stage(String name, StageBedrijf stageBedrijf, String vacancyType, Date startInternship,
+    public Stage(String name, StageOpdracht stageOpdracht, String vacancyType, Date startInternship,
                  Date finishInternship, String trainingStructure, String course,
                  String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
         this.name = name;
-        this.stageBedrijf = stageBedrijf;
+        this.stageOpdracht = stageOpdracht;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
         this.finishInternship = finishInternship;
@@ -44,5 +45,21 @@ public class Stage {
 
     public Stage() {
 
+    }
+
+    public void setData(String name, StageOpdracht stageOpdracht, String vacancyType, Date startInternship,
+                        Date finishInternship, String trainingStructure, String course,
+                        String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
+        this.name = name;
+        this.stageOpdracht = stageOpdracht;
+        this.vacancyType = vacancyType;
+        this.startInternship = startInternship;
+        this.finishInternship = finishInternship;
+        this.trainingStructure = trainingStructure;
+        this.course = course;
+        this.HU_semester = HU_semester;
+        this.ICT_major = ICT_major;
+        this.academic_year = academic_year;
+        this.work_days = work_days;
     }
 }
