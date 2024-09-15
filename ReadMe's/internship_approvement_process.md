@@ -14,7 +14,7 @@ ipv 8 uur om de use-case uberhaubt werkend te krijgen. het is wel zo dat de getl
 Dit is toch wel de voorstel doen en dan de goedkeuring en ondertekeningsproces
 , ik heb een poging gedaan aan de 2e gedeelte en heb een logging methode geschreven in de proposalService klasse. ik heb helaas niet genoeg tijd gekregen om dit ook helemaal uit te werken. daarnaast heb ik wel een poging gedaan om een verhalende test klasse te schrijven in de map internship_approvement_process, hier doorloop ik eigenlijk alle stappen die moeten worden gezet die beschreven staan in de casus
 ### waar ik het minste tijd aan heb besteed
-dit is wel de audit logging, zoals ik in de vorige paragraaf heb aangegeven had ik niet genoeg tijd voor de 2e gedeelte van mijn use case, hierdoor heb ik niet kunnen testen of mijn code voor het loggen ook daadwerkelijk werkt.
+dit is wel de audit logging, zoals ik in de vorige paragraaf heb aangegeven had ik niet genoeg tijd voor de 2e gedeelte van mijn use case, hierdoor heb ik niet kunnen testen of mijn code voor het loggen ook daadwerkelijk werkt. EDIT: na een avondje doorwerken is het toch werkend gekregen.
 ### wat heb ik kunnen verbeteren
 wat ik onmiddelijk al zag is dat mijn applicatie niet stateless is, elk iemand moet de voorstel ondertekenen in een vaste volgorde voordat deze gesubmit kan worden. dit zorgt voor een niet fijne handeling.
 daarnaast had ik beter moeten nadenken over hoe de domeinklassen met elkaar samenwerken, dit heeft mij ook veel tijd gekost om ook op te starten.

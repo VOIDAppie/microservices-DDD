@@ -66,6 +66,7 @@ public class ProposalService {
 
                 .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
         proposal.approve(committeeMember);
+        approvementLogger(proposal, "Approved", committeeMember.getName());
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
@@ -94,7 +95,6 @@ public class ProposalService {
 
         String action = "Sign_proposal";
         activityService.createActivity(proposal.getIntern().getId(),action);
-
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
