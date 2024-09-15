@@ -17,7 +17,7 @@ public class Proposal {
     private ProposalStatus status;
 
     @ManyToOne
-    private Intern student;
+    private Intern intern;
 
     @ManyToOne
     private CommitteeMember committeeMember;
@@ -31,11 +31,11 @@ public class Proposal {
 
     protected Proposal() {}
 
-    public Proposal(String title, String description, Intern student) {
+    public Proposal(String title, String description, Intern intern) {
         this.title = title;
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
-        this.student = student;
+        this.intern = intern;
     }
     // goedkeuren van de proposal
     public void approve(CommitteeMember committeeMember) {
@@ -59,11 +59,11 @@ public class Proposal {
             throw new IllegalStateException("Proposal must be APPROVED to be signed");
         }
         this.studentSignedDate = LocalDateTime.now();
-        this.status = ProposalStatus.SIGNED_BY_STUDENT;
+        this.status = ProposalStatus.SIGNED_BY_INTERN;
     }
     //ondertekenen van proposal CLIENT
     public void signedByClient(Client client) {
-        if (this.status != ProposalStatus.SIGNED_BY_STUDENT) {
+        if (this.status != ProposalStatus.SIGNED_BY_INTERN) {
             throw new IllegalStateException("Proposal must be signed by student first!");
         }
         this.clientSignedDate = LocalDateTime.now();
@@ -102,8 +102,8 @@ public class Proposal {
         return status;
     }
 
-    public Intern getStudent() {
-        return student;
+    public Intern getIntern() {
+        return intern;
     }
 
     public CommitteeMember getCommitteeMember() {

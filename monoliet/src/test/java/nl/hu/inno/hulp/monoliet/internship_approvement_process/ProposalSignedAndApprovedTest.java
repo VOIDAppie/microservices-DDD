@@ -70,7 +70,7 @@ public class ProposalSignedAndApprovedTest {
     public void testSignedByStudentWhenApproved() {
         proposal.approve(committeeMember); // Set status to APPROVED
         proposal.signedByStudent();
-        assertEquals(ProposalStatus.SIGNED_BY_STUDENT, proposal.getStatus());
+        assertEquals(ProposalStatus.SIGNED_BY_INTERN, proposal.getStatus());
         assertNotNull(proposal.getStudentSignedDate());
     }
     @Test

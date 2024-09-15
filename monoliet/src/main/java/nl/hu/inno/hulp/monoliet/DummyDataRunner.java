@@ -2,7 +2,7 @@ package nl.hu.inno.hulp.monoliet;
 
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommiteeMember;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommitteeMember;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Intern;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
@@ -54,7 +54,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Intern inter3 = new Intern("3", "@");
         Intern inter4 = new Intern("4", "@");
 
-        CommiteeMember commiteeMember1 = new CommiteeMember("1", "@");
+        CommitteeMember commiteeMember1 = new CommitteeMember("1", "@");
 
         List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(student1, student2));
         List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(student3, student4));

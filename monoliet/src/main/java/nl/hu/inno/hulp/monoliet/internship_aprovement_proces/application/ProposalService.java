@@ -15,12 +15,10 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 //import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProposalService {
@@ -45,11 +43,11 @@ public class ProposalService {
 
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Intern intern = internRepository.findById(proposalRequest.studentId())
+        Intern intern = internRepository.findById(proposalRequest.internId())
                 .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
 
         String action = "Sumbit_proposal";
-        activityService.createActivity(proposalRequest.studentId(),action);
+        activityService.createActivity(proposalRequest.internId(),action);
 
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
         Proposal savedProposal = proposalRepository.save(proposal);
@@ -62,9 +60,9 @@ public class ProposalService {
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
 
         String action = "Aprove_proposal";
-        activityService.createActivity(proposal.getStudent().getId(),action);
+        activityService.createActivity(proposal.getIntern().getId(),action);
 
-        CommitteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+        CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
                 .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
         proposal.approve(committeeMember);
@@ -95,7 +93,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        activityService.createActivity(proposal.getStudent().getId(),action);
+        activityService.createActivity(proposal.getIntern().getId(),action);
 
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
