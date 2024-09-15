@@ -23,8 +23,9 @@ public class Activity {
 
     private LocalTime time;
 
-//    @Enumerated(EnumType.STRING)
     private String typeOfAction;
+
+    private double price;
 
 
     public Activity(Student student, String typeOfAction) {
@@ -32,7 +33,7 @@ public class Activity {
         this.date = LocalDate.now();
         this.time = LocalTime.now();
         this.typeOfAction = typeOfAction;
-
+        this.price = this.calculateCostOfActivity(typeOfAction);
     }
 
     protected Activity() {
@@ -41,6 +42,23 @@ public class Activity {
 
     public Long getId() {
         return id;
+    }
+
+    public double calculateCostOfActivity(String action) {
+        switch (action) {
+            case "viewed_progress":
+                return 5.0;
+            case "created_progress", "Sign_proposal":
+                return 10.0;
+            case "updated_progress":
+                return 7.0;
+            case "Submit_proposal":
+                return 15.0;
+            case "Approve_proposal":
+                return 20.0;
+            default:
+                return 0.0;
+        }
     }
 
     public Student getStudent() {
@@ -57,5 +75,9 @@ public class Activity {
 
     public String getTypeOfAction() {
         return typeOfAction;
+    }
+
+    public double getPrice() {
+        return price;
     }
 }

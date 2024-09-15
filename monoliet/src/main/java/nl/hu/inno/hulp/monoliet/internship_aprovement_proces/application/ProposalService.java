@@ -46,7 +46,7 @@ public class ProposalService {
         Intern intern = internRepository.findById(proposalRequest.internId())
                 .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
 
-        String action = "Sumbit_proposal";
+        String action = "Submit_proposal";
         activityService.createActivity(proposalRequest.internId(),action);
 
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
