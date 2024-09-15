@@ -1,12 +1,13 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.schoolactivities.activity_types_enumeration.ActivityType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+
+// Toont alleen activiteit met typeOfAction (Wat is er gebeurd) maar niet perse door wie de actie is gedaan. Laat alleen zien dat het de Student betreft
 
 @Entity
 public class Activity {
@@ -15,22 +16,23 @@ public class Activity {
     @GeneratedValue
     private Long id;
 
-    private Long schoolId;
-
-    private Long studentId;
+    @ManyToOne
+    private Student student;
 
     private LocalDate date;
 
     private LocalTime time;
 
+//    @Enumerated(EnumType.STRING)
     private String typeOfAction;
 
-    public Activity(Long schoolId, Long studentId, String typeOfAction) {
-        this.schoolId = schoolId;
-        this.studentId = studentId;
+
+    public Activity(Student student, String typeOfAction) {
+        this.student = student;
         this.date = LocalDate.now();
         this.time = LocalTime.now();
         this.typeOfAction = typeOfAction;
+
     }
 
     protected Activity() {
@@ -41,12 +43,8 @@ public class Activity {
         return id;
     }
 
-    public Long getSchoolId() {
-        return schoolId;
-    }
-
-    public Long getStudentId() {
-        return studentId;
+    public Student getStudent() {
+        return student;
     }
 
     public LocalDate getDate() {

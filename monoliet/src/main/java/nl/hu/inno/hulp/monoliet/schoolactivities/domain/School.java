@@ -25,34 +25,34 @@ public class School {
     @JsonManagedReference
     private List<Student> students = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL)
-    private SchoolActivity schoolActivity;
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Activity> activities;
 
     public School(Long id, String name, Adress adress) {
         this.id = id;
         this.name = name;
         this.adress = adress;
-        this.schoolActivity = new SchoolActivity();
+        this.activities = new ArrayList<>();
     }
 
     public School(String name, Adress adress) {
         this.name = name;
         this.adress = adress;
-        this.schoolActivity = new SchoolActivity();
+        this.activities = new ArrayList<>();
     }
 
     public School(String name, Adress adress, List<Internship> internships) {
         this.name = name;
         this.adress = adress;
         this.internships = internships;
-        this.schoolActivity = new SchoolActivity();
+        this.activities = new ArrayList<>();
     }
 
     public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
         this.name = name;
         this.adress = adress;
         this.internships = internships;
-        this.schoolActivity = new SchoolActivity();
+        this.activities = new ArrayList<>();
         this.students = students;
     }
 
@@ -78,11 +78,6 @@ public class School {
         if (!this.internships.contains(internship)) {
             this.internships.add(internship);
         }
-    }
-
-    public void registerActivity(Long studentId, String typeOfAction) {
-        Activity activity = new Activity(this.id, studentId, typeOfAction);
-        this.schoolActivity.addSchoolActivity(activity);
     }
 
     public int countInternships() {
@@ -113,7 +108,7 @@ public class School {
         return students;
     }
 
-    public SchoolActivity getSchoolActivity() {
-        return schoolActivity;
+    public List<Activity> getActivities() {
+        return activities;
     }
 }

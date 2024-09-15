@@ -4,6 +4,7 @@ import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.NewProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.UpdatedProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,15 +16,22 @@ import java.util.Optional;
 public class ProgressLogService {
     private ProgressLogRepository progressLogRepository;
 
-    public ProgressLogService(ProgressLogRepository progressLogRepository) {
+    private final ActivityService activityService;
+
+    public ProgressLogService(ProgressLogRepository progressLogRepository, ActivityService activityService) {
         this.progressLogRepository = progressLogRepository;
+        this.activityService = activityService;
     }
 
     public List<ProgressLog> getProgressWithInternshipId(Long intershipId) {
+        String action = "viewed_progress";
+        this.activityService.createActivity(intershipId, action);
         return progressLogRepository.findProgressLogsByInternship(intershipId);
     }
 
     public ProgressLog createNewProgressLog(NewProgressLog newProgressLog) {
+        String action = "created_progress";
+        this.activityService.createActivity(newProgressLog.internId(), action);
         if(true){//TODO check with other service if internship is valid
             ProgressLog progressLog = new ProgressLog(
                     newProgressLog.internId(),
@@ -45,6 +53,7 @@ public class ProgressLogService {
 
     public ProgressLog updateProgressLogWithId(Long id, UpdatedProgressLog updatedProgressLog) {//TODO: add more checks
         Optional<ProgressLog> progressLogOptional = findProgressLogById(id);
+
         if (progressLogOptional.isPresent()){
             ProgressLog oldProgressLog = progressLogOptional.get();
             if (updatedProgressLog.logDate() != null){
@@ -56,7 +65,8 @@ public class ProgressLogService {
             if (updatedProgressLog.hoursSpent() != null){
                 oldProgressLog.overwriteHoursSpent(updatedProgressLog.hoursSpent());
             }
-
+            String action = "updated_progress";
+            this.activityService.createActivity(progressLogOptional.get().getInternId(), action);
             return progressLogRepository.save(oldProgressLog);
         } else {
             throw new RuntimeException("log not found");//TODO: make more specific exceptions
