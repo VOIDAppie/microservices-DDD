@@ -4,6 +4,8 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMembe
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommiteeMember;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Intern;
+import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
+import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
@@ -13,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -26,15 +29,15 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private final CommitteeMemberRepository committeeMemberRepository;
 
+    private final ProgressLogRepository progressLogRepository;
+
     @Autowired
-    public DummyDataRunner(SchoolRepository schoolRepository, InternRepository internRepository, CommitteeMemberRepository committeeMemberRepository) {
+    public DummyDataRunner(SchoolRepository schoolRepository, InternRepository internRepository, CommitteeMemberRepository committeeMemberRepository, ProgressLogRepository progressLogRepository) {
         this.schoolRepository = schoolRepository;
         this.internRepository = internRepository;
         this.committeeMemberRepository = committeeMemberRepository;
+        this.progressLogRepository = progressLogRepository;
     }
-
-
-
     @Override
     public void run(String... args) throws Exception {
 
@@ -69,6 +72,8 @@ public class DummyDataRunner implements CommandLineRunner {
             s.setSchool(school2);
         }
 
+        ProgressLog progressLog1 = new ProgressLog(inter1.getId(), 1L, LocalDate.now(), "InternLog", 3);
+
         this.committeeMemberRepository.save(commiteeMember1);
 
         this.internRepository.save(inter1);
@@ -78,6 +83,9 @@ public class DummyDataRunner implements CommandLineRunner {
 
         this.schoolRepository.save(school1);
         this.schoolRepository.save(school2);
+
+        progressLogRepository.save(progressLog1);
+
 
     }
 }
