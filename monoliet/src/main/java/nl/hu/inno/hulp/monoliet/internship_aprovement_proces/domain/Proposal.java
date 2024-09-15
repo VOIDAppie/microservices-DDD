@@ -62,7 +62,7 @@ public class Proposal {
         this.status = ProposalStatus.SIGNED_BY_STUDENT;
     }
     //ondertekenen van proposal CLIENT
-    public void signedByClient(Client client) {
+    public void signedByClient() {
         if (this.status != ProposalStatus.SIGNED_BY_CLIENT) {
             throw new IllegalStateException("Proposal must be signed by student first!");
         }

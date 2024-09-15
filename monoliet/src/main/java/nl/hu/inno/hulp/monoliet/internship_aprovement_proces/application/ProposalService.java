@@ -1,18 +1,20 @@
 package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application;
 
+import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import jakarta.persistence.EntityNotFoundException;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ApprovalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.StudentRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommiteeMember;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Student;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 public class ProposalService {
@@ -48,6 +50,35 @@ public class ProposalService {
         proposal.approve(commiteeMember);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
+    }
+
+    //signing a proposal, done with all 3 parties
+    public ProposalResponse signProposal(Long proposalId, SignatureRequest signatureRequest) {
+        Proposal proposal = proposalRepository.findById(proposalId)
+                .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
+        //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
+        switch (signatureRequest.signerType()) {
+            case "STUDENT":
+                proposal.signedByStudent();
+                break;
+            case "COMMITTEE":
+                proposal.signedByCommittee();
+                break;
+            case "CLIENT":
+                proposal.signedByClient();
+                break;
+            default:
+                throw new IllegalArgumentException("Signature Type not supported");
+        }
+        proposalRepository.save(proposal);
+        return mapToProposalResponse(proposal);
+    }
+
+    //https://medium.com/@issa.khodadadi88/creating-custom-annotations-for-logging-in-spring-boot-b5d5bfbfc17b
+    // tutorial for creating a logger
+        private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
+        ProposalForm logger = new ProposalForm(proposal.getId(), chosenOutcome, performedBy, LocalDateTime.now());
+        proposalFormRepository.save(logger);
     }
     private ProposalResponse mapToProposalResponse(Proposal proposal) {
         return new ProposalResponse(
