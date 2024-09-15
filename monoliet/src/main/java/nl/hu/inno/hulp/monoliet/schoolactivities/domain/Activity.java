@@ -33,18 +33,14 @@ public class Activity {
         this.date = LocalDate.now();
         this.time = LocalTime.now();
         this.typeOfAction = typeOfAction;
-        this.price = this.calculateCostOfActivity(typeOfAction);
+        this.price = this.setPriceBasedOnAction(typeOfAction);
     }
 
     protected Activity() {
 
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public double calculateCostOfActivity(String action) {
+    public double setPriceBasedOnAction(String action) {
         switch (action) {
             case "viewed_progress":
                 return 5.0;
@@ -59,6 +55,10 @@ public class Activity {
             default:
                 return 0.0;
         }
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public Student getStudent() {
@@ -80,4 +80,6 @@ public class Activity {
     public double getPrice() {
         return price;
     }
+
+
 }
