@@ -31,7 +31,7 @@ public class ProposalService {
     }
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Intern intern = internRepository.findById(proposalRequest.studentId()).orElseThrow(()
+        Intern intern = internRepository.findById(proposalRequest.internId()).orElseThrow(()
                 -> new EntityNotFoundException("Intern not found"));
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
         Proposal savedProposal = proposalRepository.save(proposal);
