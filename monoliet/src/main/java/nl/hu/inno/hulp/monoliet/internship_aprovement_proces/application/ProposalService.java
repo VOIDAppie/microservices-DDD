@@ -6,8 +6,10 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 //import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
@@ -25,22 +27,30 @@ public class ProposalService {
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
 
-    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository,
-                           CommitteeMemberRepository committeeMemberRepository,
-                           ProposalFormRepository proposalFormRepository) {
+    private final ActivityService activityService;
+
+    private final InternRepository internRepository;
+
+    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, ActivityService activityService, InternRepository internRepository) {
         this.proposalRepository = proposalRepository;
         this.studentRepository = studentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
+        this.activityService = activityService;
+        this.internRepository = internRepository;
     }
+
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
+        Intern intern = internRepository.findById(proposalRequest.studentId())
+                .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
 
-        Student student2 = studentRepository.findById(proposalRequest.studentId())
-                .orElseThrow(() -> new EntityNotFoundException());
-//        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), student);
-//        Proposal savedProposal = proposalRepository.save(proposal);
-//        return mapToProposalResponse(savedProposal);
+        String action = "Sumbit_proposal";
+        activityService.createActivity(proposalRequest.studentId(),action);
+
+        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
+        Proposal savedProposal = proposalRepository.save(proposal);
+        return mapToProposalResponse(savedProposal);
     }
     // approving a proposal, done with the committee-member
     //todo adding a logger for who approved the proposal

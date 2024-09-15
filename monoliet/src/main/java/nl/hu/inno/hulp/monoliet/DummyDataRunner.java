@@ -50,14 +50,6 @@ public class DummyDataRunner implements CommandLineRunner {
             s.setSchool(school2);
         }
 
-        student1.performActivityOne();
-        student1.performActivityOne();
-        student1.performActivityTwo();
-
-        student2.performActivityTwo();
-
-
-
         this.schoolRepository.save(school1);
         this.schoolRepository.save(school2);
 

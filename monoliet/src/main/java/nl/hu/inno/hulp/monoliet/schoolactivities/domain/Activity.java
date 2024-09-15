@@ -25,11 +25,11 @@ public class Activity {
 
     private LocalTime time;
 
-    @Enumerated(EnumType.STRING)
-    private ActivityType typeOfAction;
+//    @Enumerated(EnumType.STRING)
+    private String typeOfAction;
 
 
-    public Activity(Student student, ActivityType typeOfAction) {
+    public Activity(Student student, String typeOfAction) {
         this.student = student;
         this.date = LocalDate.now();
         this.time = LocalTime.now();
@@ -45,8 +45,12 @@ public class Activity {
         return id;
     }
 
-    public Long getStudentId() {
-        return studentId;
+    public School getSchool() {
+        return school;
+    }
+
+    public Student getStudent() {
+        return student;
     }
 
     public LocalDate getDate() {
@@ -57,7 +61,7 @@ public class Activity {
         return time;
     }
 
-    public ActivityType getTypeOfAction() {
+    public String getTypeOfAction() {
         return typeOfAction;
     }
 }
