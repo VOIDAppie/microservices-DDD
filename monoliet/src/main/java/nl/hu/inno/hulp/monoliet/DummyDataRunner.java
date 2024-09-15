@@ -1,9 +1,14 @@
 package nl.hu.inno.hulp.monoliet;
 
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ClientRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Client;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommitteeMember;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Intern;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
@@ -31,12 +36,19 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private final ProgressLogRepository progressLogRepository;
 
+    private final ClientRepository clientRepository;
+    private final ProposalRepository proposalRepository;
+
     @Autowired
-    public DummyDataRunner(SchoolRepository schoolRepository, InternRepository internRepository, CommitteeMemberRepository committeeMemberRepository, ProgressLogRepository progressLogRepository) {
+    public DummyDataRunner(SchoolRepository schoolRepository, InternRepository internRepository,
+                           CommitteeMemberRepository committeeMemberRepository, ProgressLogRepository progressLogRepository,
+                           ClientRepository clientRepository, ProposalRepository proposalRepository) {
         this.schoolRepository = schoolRepository;
         this.internRepository = internRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.progressLogRepository = progressLogRepository;
+        this.clientRepository = clientRepository;
+        this.proposalRepository = proposalRepository;
     }
     @Override
     public void run(String... args) throws Exception {
@@ -55,6 +67,12 @@ public class DummyDataRunner implements CommandLineRunner {
         Intern inter4 = new Intern("4", "@");
 
         CommitteeMember commiteeMember1 = new CommitteeMember("1", "@");
+
+        Client client1 = new Client("MFF", "@");
+        Client client2 = new Client("BAS", "@");
+
+        Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1);
+        Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2);
 
         List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(student1, student2));
         List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(student3, student4));
@@ -81,10 +99,16 @@ public class DummyDataRunner implements CommandLineRunner {
         this.internRepository.save(inter3);
         this.internRepository.save(inter4);
 
+        this.clientRepository.save(client1);
+        this.clientRepository.save(client2);
+
         this.schoolRepository.save(school1);
         this.schoolRepository.save(school2);
 
-        progressLogRepository.save(progressLog1);
+        this.progressLogRepository.save(progressLog1);
+
+        this.proposalRepository.save(proposal1);
+        this.proposalRepository.save(proposal2);
 
 
     }
