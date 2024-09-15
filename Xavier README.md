@@ -11,6 +11,8 @@ De volgende module is gebouwd:
 - **Schoolactiviteiten Module:**
     - Bestand: `monoliet/src/main/java/nl/hu/inno/hulp/monoliet/schoolactivities`
     - Deze module houdt het aantal internships bij, de activiteiten binnen het systeem zoals inzage van rapporten en activiteiten rondom proposals. Ook berekent deze module hierbij de totale bill en de kosten van activiteiten.
+      - Minpunten: De activiteiten zijn onduidelijk. Toont alleen activiteit met typeOfAction (Wat is er gebeurd) maar niet perse door wie de actie is gedaan. Laat alleen zien dat het de Student betreft en de type actie.
+      
 
 - Vanwege dat sommige elementen in de use-cases met elkaar schuren en tijdsnood is er in de service en controller functionaliteit toegevoegd door anderen. (staat met een comment aangegeven)
 
