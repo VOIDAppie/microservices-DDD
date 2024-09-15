@@ -1,8 +1,7 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.schoolactivities.activity_types_enumeration.ActivityType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -15,7 +14,9 @@ public class Activity {
     @GeneratedValue
     private Long id;
 
-    private Long schoolId;
+    @ManyToOne
+    private School school;
+
 
     private Long studentId;
 
@@ -23,14 +24,17 @@ public class Activity {
 
     private LocalTime time;
 
-    private String typeOfAction;
+    @Enumerated(EnumType.STRING)
+    private ActivityType typeOfAction;
 
-    public Activity(Long schoolId, Long studentId, String typeOfAction) {
-        this.schoolId = schoolId;
+
+    public Activity(School school, Long studentId, ActivityType typeOfAction) {
+        this.school = school;
         this.studentId = studentId;
         this.date = LocalDate.now();
         this.time = LocalTime.now();
         this.typeOfAction = typeOfAction;
+
     }
 
     protected Activity() {
@@ -39,10 +43,6 @@ public class Activity {
 
     public Long getId() {
         return id;
-    }
-
-    public Long getSchoolId() {
-        return schoolId;
     }
 
     public Long getStudentId() {
@@ -57,7 +57,7 @@ public class Activity {
         return time;
     }
 
-    public String getTypeOfAction() {
+    public ActivityType getTypeOfAction() {
         return typeOfAction;
     }
 }
