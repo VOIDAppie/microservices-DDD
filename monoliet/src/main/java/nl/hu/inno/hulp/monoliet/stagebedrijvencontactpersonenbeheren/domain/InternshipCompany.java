@@ -20,7 +20,7 @@ public class InternshipCompany {
     @OneToMany(cascade = CascadeType.ALL)
     private List<Stage> stage;
 
-    public InternshipCompany(String name, Adress adress, ContactPersoon contactPersoon, List<Stage> stage) {
+    public InternshipCompany(String name) {
         this.name = name;
     }
 

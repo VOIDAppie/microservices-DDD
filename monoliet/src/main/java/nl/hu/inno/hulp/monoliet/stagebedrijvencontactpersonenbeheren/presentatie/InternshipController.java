@@ -4,7 +4,7 @@ import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.CompanyRequest;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.ContactPersonRequest;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.StageBedrijfResponse;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.VacancyService;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
@@ -17,18 +17,18 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/company")
-public class VacancyController {
+public class InternshipController {
 
-    private final VacancyService vacancyService;
+    private final InternshipService internshipService;
 
-    public VacancyController(VacancyService vacancyService) {
-        this.vacancyService = vacancyService;
+    public InternshipController(InternshipService internshipService) {
+        this.internshipService = internshipService;
     }
 
     @PostMapping
     public StageBedrijfResponse createStageBedrijf(@RequestBody CompanyRequest companyRequest) {
         try {
-            InternshipCompany internshipCompany = this.vacancyService.createStageBedrijf(companyRequest.getName());
+            InternshipCompany internshipCompany = this.internshipService.createStageBedrijf(companyRequest.getName());
             return new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName());
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
@@ -40,7 +40,7 @@ public class VacancyController {
     @PostMapping("{id}/adress")
     public InternshipCompany createAdress(@PathVariable Long id, @RequestBody AdressRequest adressRequest) {
         try {
-            return this.vacancyService.createAdress(adressRequest.getStreetName(), adressRequest.getStreetNumber(),
+            return this.internshipService.createAdress(adressRequest.getStreetName(), adressRequest.getStreetNumber(),
                     adressRequest.getCity(), adressRequest.getCountry(), adressRequest.getPostcode(),
                     id);
         } catch (StageBedrijfCouldNotBeCreated exception) {
@@ -53,7 +53,7 @@ public class VacancyController {
     @PostMapping("{id}/contactperson")
     public InternshipCompany createContactPerson(@PathVariable Long id, @RequestBody ContactPersonRequest contactPersonRequest) {
         try {
-            return this.vacancyService.createContactPersoon(contactPersonRequest.getName(),
+            return this.internshipService.createContactPersoon(contactPersonRequest.getName(),
                     contactPersonRequest.getEmail(), id);
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
@@ -65,7 +65,7 @@ public class VacancyController {
     @GetMapping("/{id}")
     public InternshipCompany findStageBedrijfById(@PathVariable Long id) {
         try {
-            Optional<InternshipCompany> stageBedrijfOptional = this.vacancyService.getStageBedrijfById(id);
+            Optional<InternshipCompany> stageBedrijfOptional = this.internshipService.getStageBedrijfById(id);
             return stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
@@ -77,7 +77,7 @@ public class VacancyController {
     @GetMapping
     public List<StageBedrijfResponse> getAllGames() {
         try {
-            return this.vacancyService.getAllStageBedrijf().stream()
+            return this.internshipService.getAllStageBedrijf().stream()
                     .map(internshipCompany -> new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName()))
                     .collect(Collectors.toList());
         } catch (RuntimeException exception) {

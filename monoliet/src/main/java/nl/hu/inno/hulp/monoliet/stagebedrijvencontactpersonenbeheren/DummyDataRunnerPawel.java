@@ -1,6 +1,6 @@
 package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren;
 
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.StageRepository;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.InternshipRepository;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -10,9 +10,9 @@ import java.util.*;
 @Component
 public class DummyDataRunnerPawel implements CommandLineRunner {
 
-    private StageRepository repository;
+    private InternshipRepository repository;
 
-    public DummyDataRunnerPawel(StageRepository repository) {
+    public DummyDataRunnerPawel(InternshipRepository repository) {
         this.repository = repository;
     }
 
@@ -138,27 +138,27 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
                 Arrays.asList("friday", "saturday", "sunday")
         );
 
-        InternshipCompany internshipCompany1 = new InternshipCompany();
+        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1");
         internshipCompany1.setAdress(adress1);
         internshipCompany1.setContactPersoon(contactPersoon1);
         internshipCompany1.setStage(List.of(stage1));
 
-        InternshipCompany internshipCompany2 = new InternshipCompany();
+        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2");
         internshipCompany2.setAdress(adress2);
         internshipCompany2.setContactPersoon(contactPersoon2);
         internshipCompany2.setStage(List.of(stage2));
 
-        InternshipCompany internshipCompany3 = new InternshipCompany();
+        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3");
         internshipCompany3.setAdress(adress3);
         internshipCompany3.setContactPersoon(contactPersoon3);
         internshipCompany3.setStage(List.of(stage3));
 
-        InternshipCompany internshipCompany4 = new InternshipCompany();
+        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4");
         internshipCompany4.setAdress(adress4);
         internshipCompany4.setContactPersoon(contactPersoon4);
         internshipCompany4.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany5 = new InternshipCompany();
+        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5");
         internshipCompany5.setAdress(adress5);
         internshipCompany5.setContactPersoon(contactPersoon5);
         internshipCompany5.setStage(new ArrayList<>());

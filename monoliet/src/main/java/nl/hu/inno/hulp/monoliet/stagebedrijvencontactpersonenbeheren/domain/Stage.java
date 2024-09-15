@@ -27,10 +27,11 @@ public class Stage {
     @ElementCollection
     private List<String> work_days;
 
-    public Stage(String name, String vacancyType, Date startInternship,
+    public Stage(String name, InternshipCompany internshipCompany, String vacancyType, Date startInternship,
                  Date finishInternship, String trainingStructure, String course,
                  String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
         this.name = name;
+        this.internshipCompany = internshipCompany;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
         this.finishInternship = finishInternship;
