@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import jakarta.persistence.GeneratedValue;
 
 @Entity
-public class Student {
+public class Intern {
     @Id
     @GeneratedValue
     private Long Id;
@@ -13,12 +13,12 @@ public class Student {
 
 
     // No-arg constructor for JSA (Op internet gevonden)
-    protected Student() {
+    protected Intern() {
 
     }
 
 
-    public Student(String name, String email) {
+    public Intern(String name, String email) {
         this.name = name;
         this.email = email;
     }

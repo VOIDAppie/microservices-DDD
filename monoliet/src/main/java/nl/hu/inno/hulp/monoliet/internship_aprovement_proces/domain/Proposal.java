@@ -17,7 +17,7 @@ public class Proposal {
     private ProposalStatus status;
 
     @ManyToOne
-    private Student student;
+    private Intern intern;
 
     @ManyToOne
     private CommiteeMember commiteeMember;
@@ -31,11 +31,11 @@ public class Proposal {
 
     protected Proposal() {}
 
-    public Proposal(String title, String description, Student student) {
+    public Proposal(String title, String description, Intern intern) {
         this.title = title;
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
-        this.student = student;
+        this.intern = intern;
     }
     // goedkeuren van de proposal
     public void approve(CommiteeMember commiteeMember) {
@@ -95,8 +95,8 @@ public class Proposal {
         return status;
     }
 
-    public Student getStudent() {
-        return student;
+    public Intern getIntern() {
+        return intern;
     }
 
     public CommiteeMember getCommiteeMember() {

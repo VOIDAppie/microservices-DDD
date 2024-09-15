@@ -1,6 +1,5 @@
 package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application;
 
-import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import jakarta.persistence.EntityNotFoundException;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ApprovalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
@@ -9,9 +8,8 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.respons
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.StudentRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -20,23 +18,23 @@ import java.util.List;
 @Service
 public class ProposalService {
     private final ProposalRepository proposalRepository;
-    private final  StudentRepository studentRepository;
+    private final InternRepository internRepository;
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
 
-    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository,
+    public ProposalService(ProposalRepository proposalRepository, InternRepository internRepository,
                            CommitteeMemberRepository committeeMemberRepository,
                            ProposalFormRepository proposalFormRepository) {
         this.proposalRepository = proposalRepository;
-        this.studentRepository = studentRepository;
+        this.internRepository = internRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
     }
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Student student = studentRepository.findById(proposalRequest.studentId()).orElseThrow(()
-                -> new EntityNotFoundException("Student not found"));
-        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), student);
+        Intern intern = internRepository.findById(proposalRequest.studentId()).orElseThrow(()
+                -> new EntityNotFoundException("Intern not found"));
+        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
     }
@@ -59,7 +57,7 @@ public class ProposalService {
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
         //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
         switch (signatureRequest.signerType()) {
-            case "STUDENT":
+            case "INTERN":
                 proposal.signedByStudent();
                 break;
             case "COMMITTEE":
@@ -91,7 +89,7 @@ public class ProposalService {
                 proposal.getTitle(),
                 proposal.getDescription(),
                 proposal.getStatus().name(),
-                proposal.getStudent().getName(),
+                proposal.getIntern().getName(),
                 proposal.getCommiteeMember() != null ? proposal.getCommiteeMember().getName() : null,
                 proposal.getClient() != null ? proposal.getClient().getName() :null
         );
