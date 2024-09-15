@@ -1,5 +1,9 @@
 package nl.hu.inno.hulp.monoliet;
 
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommiteeMember;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Intern;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
@@ -18,10 +22,18 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private final SchoolRepository schoolRepository;
 
+    private final InternRepository internRepository;
+
+    private final CommitteeMemberRepository committeeMemberRepository;
+
     @Autowired
-    public DummyDataRunner(SchoolRepository schoolRepository) {
+    public DummyDataRunner(SchoolRepository schoolRepository, InternRepository internRepository, CommitteeMemberRepository committeeMemberRepository) {
         this.schoolRepository = schoolRepository;
+        this.internRepository = internRepository;
+        this.committeeMemberRepository = committeeMemberRepository;
     }
+
+
 
     @Override
     public void run(String... args) throws Exception {
@@ -33,6 +45,13 @@ public class DummyDataRunner implements CommandLineRunner {
         Student student2 = new Student();
         Student student3 = new Student();
         Student student4 = new Student();
+
+        Intern inter1 = new Intern("1", "@");
+        Intern inter2 = new Intern("2", "@");
+        Intern inter3 = new Intern("3", "@");
+        Intern inter4 = new Intern("4", "@");
+
+        CommiteeMember commiteeMember1 = new CommiteeMember("1", "@");
 
         List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(student1, student2));
         List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(student3, student4));
@@ -49,6 +68,13 @@ public class DummyDataRunner implements CommandLineRunner {
         for (Student s : studentsForSchool2) {
             s.setSchool(school2);
         }
+
+        this.committeeMemberRepository.save(commiteeMember1);
+
+        this.internRepository.save(inter1);
+        this.internRepository.save(inter2);
+        this.internRepository.save(inter3);
+        this.internRepository.save(inter4);
 
         this.schoolRepository.save(school1);
         this.schoolRepository.save(school2);

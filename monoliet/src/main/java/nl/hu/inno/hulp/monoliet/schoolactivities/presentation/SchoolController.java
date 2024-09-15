@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
@@ -76,6 +77,18 @@ public class SchoolController {
     }
 
     //
+
+    @GetMapping("{id}/activities")
+    public List<Activity> getActivitiesOfSchool(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.getActivitiesOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
 
     @GetMapping("{id}/internships")
     public List<Internship> getInternshipsOfSchool(@PathVariable("id") Long id) {

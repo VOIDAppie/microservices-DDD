@@ -15,10 +15,6 @@ public class Activity {
     private Long id;
 
     @ManyToOne
-    private School school;
-
-
-    @ManyToOne
     private Student student;
 
     private LocalDate date;
@@ -43,10 +39,6 @@ public class Activity {
 
     public Long getId() {
         return id;
-    }
-
-    public School getSchool() {
-        return school;
     }
 
     public Student getStudent() {

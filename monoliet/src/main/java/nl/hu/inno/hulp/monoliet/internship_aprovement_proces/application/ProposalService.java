@@ -58,6 +58,9 @@ public class ProposalService {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
 
+        String action = "Aprove_proposal";
+        activityService.createActivity(proposal.getStudent().getId(),action);
+
         CommiteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
                 .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
         proposal.approve(commiteeMember);
@@ -83,6 +86,10 @@ public class ProposalService {
             default:
                 throw new IllegalArgumentException("Signature Type not supported");
         }
+
+        String action = "Sign_proposal";
+        activityService.createActivity(proposal.getStudent().getId(),action);
+
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
