@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.Intern
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -56,12 +57,23 @@ public class InternshipService {
         Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
         InternshipCompany stageBedrijf = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
 
-        Stage stage = new Stage(name, stageBedrijf, vacancyType, startInternship, finishInternship, trainingStructure,
+        Stage stage = new Stage(name, vacancyType, startInternship, finishInternship, trainingStructure,
                 course, HU_semester, ICT_major, academic_year, work_days);
 
         stageBedrijf.addStage(stage);
 
         return internshipRepository.save(stageBedrijf);
+    }
+
+    public List<Stage> getFileterdInternships() {
+        List<InternshipCompany> allCompanies = getAllStageBedrijf();
+        List<Stage> allInternships = new ArrayList<>();
+
+        for (InternshipCompany internshipCompany : allCompanies) {
+            allInternships.addAll(internshipCompany.getStages());
+        }
+
+        return allInternships;
     }
 
     public Optional<InternshipCompany> getStageBedrijfById(Long id) {

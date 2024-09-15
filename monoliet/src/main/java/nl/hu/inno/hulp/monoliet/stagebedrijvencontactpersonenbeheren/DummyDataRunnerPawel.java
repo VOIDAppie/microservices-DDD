@@ -82,9 +82,37 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
                 "1093 GB"
         );
 
+        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1");
+        internshipCompany1.setAdress(adress1);
+        internshipCompany1.setContactPersoon(contactPersoon1);
+        internshipCompany1.setStage(new ArrayList<>());
+
+        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2");
+        internshipCompany2.setAdress(adress2);
+        internshipCompany2.setContactPersoon(contactPersoon2);
+        internshipCompany1.setStage(new ArrayList<>());
+
+        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3");
+        internshipCompany3.setAdress(adress3);
+        internshipCompany3.setContactPersoon(contactPersoon3);
+        internshipCompany1.setStage(new ArrayList<>());
+
+        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4");
+        internshipCompany4.setAdress(adress4);
+        internshipCompany4.setContactPersoon(contactPersoon4);
+        internshipCompany1.setStage(new ArrayList<>());
+
+        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5");
+        internshipCompany5.setAdress(adress5);
+        internshipCompany5.setContactPersoon(contactPersoon5);
+        internshipCompany1.setStage(new ArrayList<>());
+
         InternshipTask internshipTask1 = new InternshipTask("opdracht1", "beschrijving");
         InternshipTask internshipTask2 = new InternshipTask("opdracht2", "beschrijving");
         InternshipTask internshipTask3 = new InternshipTask("opdracht3", "beschrijving");
+        InternshipTask internshipTask4 = new InternshipTask("opdracht4", "beschrijving");
+        InternshipTask internshipTask5 = new InternshipTask("opdracht5", "beschrijving");
+        InternshipTask internshipTask6 = new InternshipTask("opdracht6", "beschrijving");
 
         Calendar calendar = Calendar.getInstance();
         calendar.set(2023, Calendar.SEPTEMBER, 14);
@@ -100,7 +128,7 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
                 "vacancyType1",
                 startDate,
                 endDate,
-                "trainingStructure1",
+                "trainingStructure3",
                 "course1",
                 "HU_semester1",
                 "ICT_major1",
@@ -112,14 +140,14 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
         stage2.setData(
                 "stage2",
                 internshipTask2,
-                "vacancyType2",
+                "vacancyType1",
                 startDate,
                 endDate,
                 "trainingStructure2",
                 "course2",
                 "HU_semester2",
-                "ICT_major2",
-                "academic_year2",
+                "ICT_major1",
+                "academic_year1",
                 Arrays.asList("monday", "tuesday", "wednesday")
         );
 
@@ -131,37 +159,63 @@ public class DummyDataRunnerPawel implements CommandLineRunner {
                 startDate,
                 endDate,
                 "trainingStructure3",
-                "course3",
-                "HU_semester3",
-                "ICT_major3",
-                "academic_year3",
+                "course1",
+                "HU_semester2",
+                "ICT_major1",
+                "academic_year1",
                 Arrays.asList("friday", "saturday", "sunday")
         );
 
-        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1");
-        internshipCompany1.setAdress(adress1);
-        internshipCompany1.setContactPersoon(contactPersoon1);
-        internshipCompany1.setStage(List.of(stage1));
+        Stage stage4 = new Stage();
+        stage4.setData(
+                "stage1",
+                internshipTask4,
+                "vacancyType1",
+                startDate,
+                endDate,
+                "trainingStructure3",
+                "course1",
+                "HU_semester1",
+                "ICT_major1",
+                "academic_year2",
+                Arrays.asList("monday", "tuesday")
+        );
 
-        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2");
-        internshipCompany2.setAdress(adress2);
-        internshipCompany2.setContactPersoon(contactPersoon2);
-        internshipCompany2.setStage(List.of(stage2));
+        Stage stage5 = new Stage();
+        stage5.setData(
+                "stage2",
+                internshipTask5,
+                "vacancyType1",
+                startDate,
+                endDate,
+                "trainingStructure2",
+                "course2",
+                "HU_semester2",
+                "ICT_major1",
+                "academic_year2",
+                Arrays.asList("monday", "tuesday", "wednesday")
+        );
 
-        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3");
-        internshipCompany3.setAdress(adress3);
-        internshipCompany3.setContactPersoon(contactPersoon3);
-        internshipCompany3.setStage(List.of(stage3));
+        Stage stage6 = new Stage();
+        stage6.setData(
+                "stage3",
+                internshipTask6,
+                "vacancyType3",
+                startDate,
+                endDate,
+                "trainingStructure3",
+                "course1",
+                "HU_semester2",
+                "ICT_major1",
+                "academic_year1",
+                Arrays.asList("friday", "saturday", "sunday")
+        );
 
-        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4");
-        internshipCompany4.setAdress(adress4);
-        internshipCompany4.setContactPersoon(contactPersoon4);
-        internshipCompany4.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5");
-        internshipCompany5.setAdress(adress5);
-        internshipCompany5.setContactPersoon(contactPersoon5);
-        internshipCompany5.setStage(new ArrayList<>());
+        internshipCompany1.setStage(List.of(stage1, stage4));
+        internshipCompany2.setStage(List.of(stage2, stage5));
+        internshipCompany3.setStage(List.of(stage3, stage6));
+
 
         this.repository.save(internshipCompany1);
         this.repository.save(internshipCompany2);

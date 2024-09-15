@@ -55,6 +55,9 @@ public class InternshipCompany {
         this.name = name;
     }
 
+    public List<Stage> getStages() {
+        return stage;
+    }
     public void setStage(List<Stage> stage) {
         this.stage = stage;
     }

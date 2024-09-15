@@ -25,5 +25,8 @@ public class InternshipTask {
 
     }
 
+    public String getNaam() {
+        return naam;
+    }
 
 }
