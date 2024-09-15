@@ -88,9 +88,11 @@ public class InternshipController {
     }
 
     @GetMapping
-    public List<InternshipResponse> getFilteredInternships() {
+    public List<InternshipResponse> getFilteredInternships(
+            @RequestBody InternshipFilterRequest internshipFilterRequest
+    ) {
         try {
-            return this.internshipService.getFileterdInternships().stream()
+            return this.internshipService.getFileterdInternships(internshipFilterRequest).stream()
                     .map(internship -> new InternshipResponse(
                             internship.getId(),
                             internship.getName(),
