@@ -5,34 +5,52 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
+
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
+import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
+//import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProposalService {
     private final ProposalRepository proposalRepository;
-    private final InternRepository internRepository;
+    private final  StudentRepository studentRepository;
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
     private final ClientRepository clientRepository;
+    private final ActivityService activityService;
+    private final InternRepository internRepository;
 
-    public ProposalService(ProposalRepository proposalRepository, InternRepository internRepository,
-                           CommitteeMemberRepository committeeMemberRepository,
-                           ProposalFormRepository proposalFormRepository, ClientRepository clientRepository) {
+    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, ActivityService activityService, InternRepository internRepository, ClientRepository clientRepository) {
+
         this.proposalRepository = proposalRepository;
-        this.internRepository = internRepository;
+        this.studentRepository = studentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
+        this.activityService = activityService;
+        this.internRepository = internRepository;
         this.clientRepository = clientRepository;
     }
+
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Intern intern = internRepository.findById(proposalRequest.internId()).orElseThrow(()
-                -> new EntityNotFoundException("Intern not found"));
+        Intern intern = internRepository.findById(proposalRequest.studentId())
+                .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
+
+        String action = "Sumbit_proposal";
+        activityService.createActivity(proposalRequest.studentId(),action);
+
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
@@ -43,7 +61,11 @@ public class ProposalService {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
 
-        CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+        String action = "Aprove_proposal";
+        activityService.createActivity(proposal.getStudent().getId(),action);
+
+        CommitteeMember commiteeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+
                 .orElseThrow(() -> new EntityNotFoundException("CommiteeMember not found"));
         proposal.approve(committeeMember);
         proposalRepository.save(proposal);
@@ -56,7 +78,7 @@ public class ProposalService {
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));
         //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
         switch (signatureRequest.signerType()) {
-            case "INTERN":
+            case "STUDENT":
                 proposal.signedByStudent();
                 break;
             case "COMMITTEE":
@@ -71,6 +93,10 @@ public class ProposalService {
             default:
                 throw new IllegalArgumentException("Signature Type not supported");
         }
+
+        String action = "Sign_proposal";
+        activityService.createActivity(proposal.getStudent().getId(),action);
+
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
