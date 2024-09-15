@@ -151,7 +151,20 @@
 							"name": "totalBill",
 							"request": {
 								"method": "GET",
-								"header": []
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/school/1/totalbill",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"school",
+										"1",
+										"totalbill"
+									]
+								}
 							},
 							"response": []
 						},
@@ -161,14 +174,17 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:8080/school",
+									"raw": "http://localhost:8080/school/1/internships/amount",
 									"protocol": "http",
 									"host": [
 										"localhost"
 									],
 									"port": "8080",
 									"path": [
-										"school"
+										"school",
+										"1",
+										"internships",
+										"amount"
 									]
 								}
 							},
