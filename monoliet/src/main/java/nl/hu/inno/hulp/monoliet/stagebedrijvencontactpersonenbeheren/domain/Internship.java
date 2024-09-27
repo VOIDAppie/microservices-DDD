@@ -27,6 +27,10 @@ public class Internship {
         return naam;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public void setInternshipProgress(InternshipProgress internshipProgress) {
         this.internshipProgress = internshipProgress;
     }

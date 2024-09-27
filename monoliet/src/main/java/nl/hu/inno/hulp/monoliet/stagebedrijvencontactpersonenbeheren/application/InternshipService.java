@@ -7,7 +7,6 @@ import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -24,46 +23,6 @@ public class InternshipService {
     public InternshipCompany createStageBedrijf(String name) {
         InternshipCompany internshipCompany = new InternshipCompany(name);
         return internshipRepository.save(internshipCompany);
-    }
-
-    public InternshipCompany createAdress(String streetName, int streetNumber,
-                                          String city, String country, String postcode, Long stageBedrijfId) {
-
-        Adress adress = new Adress(streetName, streetNumber, city, country, postcode);
-
-        Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        InternshipCompany internshipCompany = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        internshipCompany.setAdress(adress);
-        return internshipRepository.save(internshipCompany);
-    }
-
-    public InternshipCompany createContactPersoon(String name, String email, Long stageBedrijfId) {
-
-        ContactPersoon contactPersoon = new ContactPersoon();
-
-        contactPersoon.setData(name, email);
-
-        Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        InternshipCompany internshipCompany = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        internshipCompany.setContactPersoon(contactPersoon);
-        return internshipRepository.save(internshipCompany);
-    }
-
-    public InternshipCompany createStage(Long stageBedrijfId, String name, String vacancyType, Date startInternship,
-                                         Date finishInternship, String trainingStructure, String course, String HU_semester,
-                                         String ICT_major, String academic_year, List<String> work_days) {
-
-        Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        InternshipCompany stageBedrijf = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        Vacancy vacancy = new Vacancy(name, vacancyType, startInternship, finishInternship, trainingStructure,
-                course, HU_semester, ICT_major, academic_year, work_days);
-
-        stageBedrijf.addStage(vacancy);
-
-        return internshipRepository.save(stageBedrijf);
     }
 
     public List<Vacancy> getFileterdInternships(InternshipFilterRequest internshipFilterRequest) {

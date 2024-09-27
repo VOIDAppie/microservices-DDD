@@ -35,7 +35,7 @@ public class Student {
         this.internships.add(internship);
     }
 
-    public Internship getStage(Long internshipId) {
+    public Internship getInternship(Long internshipId) {
         List<Internship> correctInternship = this.internships.stream()
                 .filter(internship -> (
                         internship.getId().equals(internshipId)

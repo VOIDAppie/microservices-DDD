@@ -34,31 +34,6 @@ public class InternshipController {
         }
     }
 
-    @PostMapping("{id}/adress")
-    public InternshipCompany createAdress(@PathVariable Long id, @RequestBody AdressRequest adressRequest) {
-        try {
-            return this.internshipService.createAdress(adressRequest.getStreetName(), adressRequest.getStreetNumber(),
-                    adressRequest.getCity(), adressRequest.getCountry(), adressRequest.getPostcode(),
-                    id);
-        } catch (StageBedrijfCouldNotBeCreated exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
-            );
-        }
-    }
-
-    @PostMapping("{id}/contactperson")
-    public InternshipCompany createContactPerson(@PathVariable Long id, @RequestBody ContactPersonRequest contactPersonRequest) {
-        try {
-            return this.internshipService.createContactPersoon(contactPersonRequest.getName(),
-                    contactPersonRequest.getEmail(), id);
-        } catch (StageBedrijfCouldNotBeCreated exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
-            );
-        }
-    }
-
     @GetMapping("/{id}")
     public InternshipCompany findStageBedrijfById(@PathVariable Long id) {
         try {
