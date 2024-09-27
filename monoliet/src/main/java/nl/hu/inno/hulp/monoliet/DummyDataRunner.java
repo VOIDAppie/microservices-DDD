@@ -61,10 +61,10 @@ public class DummyDataRunner implements CommandLineRunner {
         List<Internship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
         List<Internship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
 
-        Student student1 = new Student();
-        Student student2 = new Student();
-        Student student3 = new Student();
-        Student student4 = new Student();
+//        Student student1 = new Student();
+//        Student student2 = new Student();
+//        Student student3 = new Student();
+//        Student student4 = new Student();
 
         Student inter1 = new Student("1", "@");
         Student inter2 = new Student("2", "@");
@@ -79,8 +79,8 @@ public class DummyDataRunner implements CommandLineRunner {
         Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1);
         Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2);
 
-        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(student1, student2));
-        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(student3, student4));
+        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2));
+        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4));
 
         Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
 
@@ -99,6 +99,9 @@ public class DummyDataRunner implements CommandLineRunner {
 
         this.committeeMemberRepository.save(commiteeMember1);
 
+        this.schoolRepository.save(school1);
+        this.schoolRepository.save(school2);
+
         this.studentRepository.save(inter1);
         this.studentRepository.save(inter2);
         this.studentRepository.save(inter3);
@@ -107,8 +110,7 @@ public class DummyDataRunner implements CommandLineRunner {
         this.clientRepository.save(client1);
         this.clientRepository.save(client2);
 
-        this.schoolRepository.save(school1);
-        this.schoolRepository.save(school2);
+
 
         this.progressLogRepository.save(progressLog1);
 
