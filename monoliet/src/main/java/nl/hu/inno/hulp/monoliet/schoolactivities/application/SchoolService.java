@@ -9,15 +9,14 @@ import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipProgress;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipTask;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Validated
 @Service
@@ -75,10 +74,10 @@ public class SchoolService {
         return school.countInternships();
     }
 
-    public List<Internship> getInternshipsOfSchool(Long id) {
+    public List<Stage> getInternshipsOfSchool(Long id) {
         School school = this.getSchool(id);
 
-        return school.getInternships();
+        return school.getStages();
     }
 
 
@@ -98,17 +97,17 @@ public class SchoolService {
         Student student = students.get(0);
 
         List<InternshipCompany> allCompanies = InternshipService.getAllStageBedrijf();
-        List<Stage> allInternships = new ArrayList<>();
+        List<nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage> allInternships = new ArrayList<>();
 
         for (InternshipCompany internshipCompany : allCompanies) {
             allInternships.addAll(internshipCompany.getStages());
         }
 
-        List<Stage> correctInternship = allInternships.stream()
+        List<nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage> correctInternship = allInternships.stream()
                 .filter(internship -> (
                         internship.getId().equals(stageId)
                 )).toList();
-        Stage internship = correctInternship.get(0);
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage internship = correctInternship.get(0);
 
         student.addStage(internship);
 
@@ -139,7 +138,7 @@ public class SchoolService {
                 )).toList();
         Student student = students.get(0);
 
-        Stage stage = student.getStage(stageId);
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage = student.getStage(stageId);
         InternshipTask internshipTask = stage.getInternshipTask();
 
         internshipTask.setFlowDescriptionStudent(flowDescriptionStudent);
@@ -164,7 +163,7 @@ public class SchoolService {
         Student student = students.get(0);
 
         List<InternshipTask> internshipTasks = new ArrayList<>();
-        for (Stage stage : student.getStages()) {
+        for (nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage : student.getStages()) {
             internshipTasks.add(stage.getInternshipTask());
         }
 

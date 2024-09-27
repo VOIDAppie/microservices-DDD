@@ -5,12 +5,11 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskR
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskResponse;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.StageRequest;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Bill;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -97,7 +96,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships")
-    public List<Internship> getInternshipsOfSchool(@PathVariable("id") Long id) {
+    public List<Stage> getInternshipsOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.getInternshipsOfSchool(id);
         } catch (Exception exception) {

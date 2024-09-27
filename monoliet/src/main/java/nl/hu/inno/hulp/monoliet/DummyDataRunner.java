@@ -11,7 +11,6 @@ import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.InternshipRepository;
@@ -58,8 +57,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        List<Internship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
-        List<Internship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
+        List<Stage> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Stage(), new Stage()));
+        List<Stage> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Stage(), new Stage()));
 
 //        Student student1 = new Student();
 //        Student student2 = new Student();
@@ -223,7 +222,7 @@ public class DummyDataRunner implements CommandLineRunner {
         calendar.set(Calendar.MILLISECOND, 0);
         Date endDate = calendar.getTime();
 
-        Stage stage1 = new Stage();
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage1 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage();
         stage1.setData(
                 "stage1",
                 internshipTask1,
@@ -238,7 +237,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday")
         );
 
-        Stage stage2 = new Stage();
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage2 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage();
         stage2.setData(
                 "stage2",
                 internshipTask2,
@@ -253,7 +252,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday", "wednesday")
         );
 
-        Stage stage3 = new Stage();
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage3 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage();
         stage3.setData(
                 "stage3",
                 internshipTask3,
@@ -268,7 +267,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("friday", "saturday", "sunday")
         );
 
-        Stage stage4 = new Stage();
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage4 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage();
         stage4.setData(
                 "stage4",
                 internshipTask4,
@@ -283,7 +282,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday")
         );
 
-        Stage stage5 = new Stage();
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage5 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage();
         stage5.setData(
                 "stage5",
                 internshipTask5,
@@ -298,7 +297,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday", "wednesday")
         );
 
-        Stage stage6 = new Stage();
+        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage stage6 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage();
         stage6.setData(
                 "stage6",
                 internshipTask6,

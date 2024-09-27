@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,7 @@ public class School {
     private Adress adress;
 
     @OneToMany(cascade = CascadeType.ALL)
-    private List<Internship> internships = new ArrayList<>();
+    private List<Stage> stages = new ArrayList<>();
 
     @OneToMany(cascade = CascadeType.ALL)
     @JsonManagedReference
@@ -41,17 +42,17 @@ public class School {
         this.activities = new ArrayList<>();
     }
 
-    public School(String name, Adress adress, List<Internship> internships) {
+    public School(String name, Adress adress, List<Stage> stages) {
         this.name = name;
         this.adress = adress;
-        this.internships = internships;
+        this.stages = stages;
         this.activities = new ArrayList<>();
     }
 
-    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
+    public School(String name, Adress adress, List<Stage> stages, List<Student> students) {
         this.name = name;
         this.adress = adress;
-        this.internships = internships;
+        this.stages = stages;
         this.activities = new ArrayList<>();
         this.students = students;
     }
@@ -74,18 +75,18 @@ public class School {
         }
     }
 
-    public void addInternship(Internship internship) {
-        if (!this.internships.contains(internship)) {
-            this.internships.add(internship);
+    public void addInternship(Stage internship) {
+        if (!this.stages.contains(internship)) {
+            this.stages.add(internship);
         }
     }
 
     public int countInternships() {
-        return this.internships.size();
+        return this.stages.size();
     }
 
-    public void removeInternship(Internship internship) {
-        this.internships.remove(internship);
+    public void removeInternship(Stage internship) {
+        this.stages.remove(internship);
     }
 
     public Long getId() {
@@ -100,8 +101,8 @@ public class School {
         return adress;
     }
 
-    public List<Internship> getInternships() {
-        return internships;
+    public List<Stage> getStages() {
+        return stages;
     }
 
     public List<Student> getStudents() {
