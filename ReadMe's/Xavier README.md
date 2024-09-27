@@ -1,8 +1,8 @@
 # Xavier
 
 ## Use-Case:
-Deze stage-applicatie wordt door meerdere scholen gebruikt. Er dient per gebruikende school bijgehouden te worden hoeveel, en waarvoor de applicatie gebruikt wordt.
-Denk hierbij aan aantal stages, maar ook inzage van rapporten etc.
+Deze vacancy-applicatie wordt door meerdere scholen gebruikt. Er dient per gebruikende school bijgehouden te worden hoeveel, en waarvoor de applicatie gebruikt wordt.
+Denk hierbij aan aantal vacancies, maar ook inzage van rapporten etc.
 Hierbij moet er per item gefactureerd kunnen worden
 
 ## Gebouwde Functionaliteit

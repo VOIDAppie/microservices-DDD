@@ -3,7 +3,6 @@ package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.presentati
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.*;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

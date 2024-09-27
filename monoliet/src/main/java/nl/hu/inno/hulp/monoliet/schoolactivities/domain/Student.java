@@ -2,7 +2,8 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Internship;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
 
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class Student {
     private School school;
 
     @OneToMany(cascade = CascadeType.ALL)
-    private List<Stage> stages;
+    private List<Internship> internships;
 
     public Student() {
     }
@@ -30,21 +31,21 @@ public class Student {
         this.email = email;
     }
 
-    public void addStage(Stage stage) {
-        this.stages.add(stage);
+    public void addStage(Internship internship) {
+        this.internships.add(internship);
     }
 
-    public Stage getStage(Long stageId) {
-        List<Stage> correctStage = this.stages.stream()
-                .filter(stage -> (
-                        stage.getId().equals(stageId)
+    public Internship getStage(Long internshipId) {
+        List<Internship> correctInternship = this.internships.stream()
+                .filter(internship -> (
+                        internship.getId().equals(internshipId)
                 )).toList();
 
-        return correctStage.get(0);
+        return correctInternship.get(0);
     }
 
-    public List<Stage> getStages() {
-        return stages;
+    public List<Internship> getStages() {
+        return internships;
     }
 
     public Student(School school) {

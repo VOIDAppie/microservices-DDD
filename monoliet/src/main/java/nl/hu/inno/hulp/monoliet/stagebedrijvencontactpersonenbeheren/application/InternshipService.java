@@ -22,8 +22,7 @@ public class InternshipService {
     }
 
     public InternshipCompany createStageBedrijf(String name) {
-        InternshipCompany internshipCompany = new InternshipCompany();
-        internshipCompany.createBedrijf(name);
+        InternshipCompany internshipCompany = new InternshipCompany(name);
         return internshipRepository.save(internshipCompany);
     }
 
@@ -59,17 +58,17 @@ public class InternshipService {
         Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
         InternshipCompany stageBedrijf = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
 
-        Stage stage = new Stage(name, vacancyType, startInternship, finishInternship, trainingStructure,
+        Vacancy vacancy = new Vacancy(name, vacancyType, startInternship, finishInternship, trainingStructure,
                 course, HU_semester, ICT_major, academic_year, work_days);
 
-        stageBedrijf.addStage(stage);
+        stageBedrijf.addStage(vacancy);
 
         return internshipRepository.save(stageBedrijf);
     }
 
-    public List<Stage> getFileterdInternships(InternshipFilterRequest internshipFilterRequest) {
+    public List<Vacancy> getFileterdInternships(InternshipFilterRequest internshipFilterRequest) {
         List<InternshipCompany> allCompanies = getAllStageBedrijf();
-        List<Stage> allInternships = new ArrayList<>();
+        List<Vacancy> allInternships = new ArrayList<>();
 
         for (InternshipCompany internshipCompany : allCompanies) {
             allInternships.addAll(internshipCompany.getStages());
