@@ -2,16 +2,14 @@ package nl.hu.inno.hulp.monoliet;
 
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ClientRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Client;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommitteeMember;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Intern;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
+import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
@@ -33,8 +31,6 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private final SchoolRepository schoolRepository;
 
-    private final InternRepository internRepository;
-
     private final CommitteeMemberRepository committeeMemberRepository;
 
     private final ProgressLogRepository progressLogRepository;
@@ -44,13 +40,15 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private InternshipRepository internshipRepository;
 
+    private StudentRepository studentRepository;
+
     @Autowired
-    public DummyDataRunner(SchoolRepository schoolRepository, InternRepository internRepository,
+    public DummyDataRunner(SchoolRepository schoolRepository, StudentRepository studentRepository,
                            CommitteeMemberRepository committeeMemberRepository, ProgressLogRepository progressLogRepository,
                            ClientRepository clientRepository, ProposalRepository proposalRepository,
                            InternshipRepository internshipRepository) {
         this.schoolRepository = schoolRepository;
-        this.internRepository = internRepository;
+        this.studentRepository = studentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.progressLogRepository = progressLogRepository;
         this.clientRepository = clientRepository;
@@ -63,15 +61,15 @@ public class DummyDataRunner implements CommandLineRunner {
         List<Internship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
         List<Internship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
 
-        Student student1 = new Student();
-        Student student2 = new Student();
-        Student student3 = new Student();
-        Student student4 = new Student();
+//        Student student1 = new Student();
+//        Student student2 = new Student();
+//        Student student3 = new Student();
+//        Student student4 = new Student();
 
-        Intern inter1 = new Intern("1", "@");
-        Intern inter2 = new Intern("2", "@");
-        Intern inter3 = new Intern("3", "@");
-        Intern inter4 = new Intern("4", "@");
+        Student inter1 = new Student("1", "@");
+        Student inter2 = new Student("2", "@");
+        Student inter3 = new Student("3", "@");
+        Student inter4 = new Student("4", "@");
 
         CommitteeMember commiteeMember1 = new CommitteeMember("1", "@");
 
@@ -81,8 +79,8 @@ public class DummyDataRunner implements CommandLineRunner {
         Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1);
         Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2);
 
-        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(student1, student2));
-        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(student3, student4));
+        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2));
+        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4));
 
         Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
 
@@ -101,16 +99,18 @@ public class DummyDataRunner implements CommandLineRunner {
 
         this.committeeMemberRepository.save(commiteeMember1);
 
-        this.internRepository.save(inter1);
-        this.internRepository.save(inter2);
-        this.internRepository.save(inter3);
-        this.internRepository.save(inter4);
+        this.schoolRepository.save(school1);
+        this.schoolRepository.save(school2);
+
+        this.studentRepository.save(inter1);
+        this.studentRepository.save(inter2);
+        this.studentRepository.save(inter3);
+        this.studentRepository.save(inter4);
 
         this.clientRepository.save(client1);
         this.clientRepository.save(client2);
 
-        this.schoolRepository.save(school1);
-        this.schoolRepository.save(school2);
+
 
         this.progressLogRepository.save(progressLog1);
 
