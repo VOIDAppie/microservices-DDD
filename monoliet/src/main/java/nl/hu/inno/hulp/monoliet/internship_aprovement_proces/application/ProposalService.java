@@ -7,14 +7,13 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.response.ProposalResponse;
 
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.CommitteeMemberRepository;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.InternRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.ProposalRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
-//import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -28,33 +27,30 @@ public class ProposalService {
     private final ProposalFormRepository proposalFormRepository;
     private final ClientRepository clientRepository;
     private final ActivityService activityService;
-    private final InternRepository internRepository;
 
-    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, ActivityService activityService, InternRepository internRepository, ClientRepository clientRepository) {
+    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, ActivityService activityService, ClientRepository clientRepository) {
 
         this.proposalRepository = proposalRepository;
         this.studentRepository = studentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
         this.activityService = activityService;
-        this.internRepository = internRepository;
         this.clientRepository = clientRepository;
     }
 
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Intern intern = internRepository.findById(proposalRequest.internId())
+        Student intern = studentRepository.findById(proposalRequest.studentId())
                 .orElseThrow(() -> new EntityNotFoundException("Intern not found"));
 
         String action = "Submit_proposal";
-        activityService.createActivity(proposalRequest.internId(),action);
+        activityService.createActivity(proposalRequest.studentId(),action);
 
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
     }
     // approving a proposal, done with the committee-member
-    //todo adding a logger for who approved the proposal
     public ProposalResponse approveProposal(Long proposalId, ApprovalRequest approvalRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new EntityNotFoundException("Proposal not found"));

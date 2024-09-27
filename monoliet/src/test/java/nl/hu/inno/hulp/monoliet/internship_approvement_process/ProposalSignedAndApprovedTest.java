@@ -2,9 +2,9 @@ package nl.hu.inno.hulp.monoliet.internship_approvement_process;
 
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Client;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommitteeMember;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Intern;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,14 +13,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ProposalSignedAndApprovedTest {
     private Proposal proposal;
-    private Intern intern;
+    private Student intern;
     private CommitteeMember committeeMember;
     private Client client;
 
     //https://www.digitalocean.com/community/tutorials/mockito-tutorial tutorial for using mockito as mockups
     @BeforeEach //setup to create new variables for each test
     void setUp() {
-        intern = mock(Intern.class); // Mocking Intern object
+        intern = mock(Student.class); // Mocking Intern object
         committeeMember = mock(CommitteeMember.class); // Mocking CommitteeMember object
         client = mock(Client.class); // Mocking Client object
         proposal = new Proposal("Test Proposal", "Test Description", intern); // Initializing proposal

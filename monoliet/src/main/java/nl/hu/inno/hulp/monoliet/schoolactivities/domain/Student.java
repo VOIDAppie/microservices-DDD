@@ -12,6 +12,9 @@ public class Student {
     @GeneratedValue
     private Long id;
 
+    private String name;
+    private String email;
+
     @ManyToOne
     @JsonBackReference
     private School school;
@@ -20,6 +23,11 @@ public class Student {
     private List<Stage> stages;
 
     public Student() {
+    }
+
+    public Student(String name, String email) {
+        this.name = name;
+        this.email = email;
     }
 
     public void addStage(Stage stage) {
@@ -50,6 +58,14 @@ public class Student {
 
     public School getSchool() {
         return school;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public void setSchool(School school) {
