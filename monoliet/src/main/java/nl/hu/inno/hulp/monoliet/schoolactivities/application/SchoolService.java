@@ -1,22 +1,16 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.exception.InternshipNotFoundException;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.exception.SchoolNotFoundException;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipProgress;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Internship;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Validated

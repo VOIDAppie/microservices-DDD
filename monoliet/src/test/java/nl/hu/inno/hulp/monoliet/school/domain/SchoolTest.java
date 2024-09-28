@@ -2,7 +2,7 @@ package nl.hu.inno.hulp.monoliet.school.domain;
 
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

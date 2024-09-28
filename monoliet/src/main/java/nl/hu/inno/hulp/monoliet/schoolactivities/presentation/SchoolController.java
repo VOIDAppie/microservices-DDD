@@ -1,16 +1,12 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskRequest;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskResponse;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.StageRequest;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Internship;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -18,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Validated
 @RestController

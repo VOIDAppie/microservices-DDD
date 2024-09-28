@@ -1,9 +1,9 @@
-package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.presentatie;
+package nl.hu.inno.hulp.monoliet.Vacancies.presentatie;
 
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.*;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.exceptions.StageBedrijfCouldNotBeCreated;
+import nl.hu.inno.hulp.monoliet.Vacancies.application.DTO.*;
+import nl.hu.inno.hulp.monoliet.Vacancies.application.InternshipService;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.InternshipCompany;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;

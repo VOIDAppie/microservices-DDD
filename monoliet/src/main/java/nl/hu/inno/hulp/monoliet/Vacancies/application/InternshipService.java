@@ -1,9 +1,9 @@
-package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application;
+package nl.hu.inno.hulp.monoliet.Vacancies.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO.InternshipFilterRequest;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.InternshipRepository;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
+import nl.hu.inno.hulp.monoliet.Vacancies.application.DTO.InternshipFilterRequest;
+import nl.hu.inno.hulp.monoliet.Vacancies.data.InternshipRepository;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.*;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

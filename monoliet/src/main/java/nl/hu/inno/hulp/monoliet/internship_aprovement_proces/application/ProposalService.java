@@ -1,6 +1,5 @@
 package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application;
 
-import jakarta.persistence.EntityNotFoundException;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ApprovalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.request.SignatureRequest;
@@ -15,8 +14,8 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.application.InternshipService;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;

@@ -2,9 +2,8 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Internship;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 
 import java.util.ArrayList;
 import java.util.List;

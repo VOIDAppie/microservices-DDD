@@ -13,11 +13,11 @@ import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.InternshipRepository;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.ContactPersoon;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Internship;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.data.InternshipRepository;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.ContactPersoon;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.InternshipCompany;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -136,7 +136,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
 
         //Addressen
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress1 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress1 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress1.setData(
                 "Eerste van Swindenstraat",
                 505,
@@ -145,7 +145,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress2 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress2 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress2.setData(
                 "Emmastraat",
                 1,
@@ -154,7 +154,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "9722 EW"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress3 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress3 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress3.setData(
                 "IJmeerdijk",
                 4,
@@ -163,7 +163,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1361 AA"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress4 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress4 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress4.setData(
                 "Eerste van Swindenstraat",
                 505,
@@ -172,7 +172,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress5 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress5 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress5.setData(
                 "Eerste van Swindenstraat",
                 505,

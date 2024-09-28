@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO;
+package nl.hu.inno.hulp.monoliet.Vacancies.application.DTO;
 
 public class CompanyRequest {
 

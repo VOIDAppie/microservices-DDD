@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain;
+package nl.hu.inno.hulp.monoliet.Vacancies.domain;
 
 public enum InternshipProgress {
     NOT_STARTED,

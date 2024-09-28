@@ -1,6 +1,6 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO;
 
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipProgress;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.InternshipProgress;
 
 public class InternshipTaskRequest {
     private Long internshipId;

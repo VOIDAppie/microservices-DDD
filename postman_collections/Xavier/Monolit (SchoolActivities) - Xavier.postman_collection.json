@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "3b785216-9b8a-43e8-b45a-ad49c7cb69df",
-		"name": "Monolit (SchoolActivities)",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "29567020"
+		"_postman_id": "4c27aa7b-0808-4710-8340-77d8ad7ec87e",
+		"name": "Monolit (SchoolActivities) - Xavier",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "27801318"
 	},
 	"item": [
 		{
@@ -26,17 +26,7 @@
 										}
 									}
 								},
-								"url": {
-									"raw": "http://localhost:8080/school",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school"
-									]
-								}
+								"url": "http://localhost:8080/school"
 							},
 							"response": []
 						},
@@ -57,18 +47,7 @@
 										}
 									}
 								},
-								"url": {
-									"raw": "http://localhost:8080/school/1",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school",
-										"1"
-									]
-								}
+								"url": "http://localhost:8080/school/3"
 							},
 							"response": []
 						},
@@ -86,18 +65,7 @@
 										}
 									}
 								},
-								"url": {
-									"raw": "http://localhost:8080/school/1",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school",
-										"1"
-									]
-								}
+								"url": "http://localhost:8080/school/3"
 							},
 							"response": []
 						},
@@ -106,18 +74,7 @@
 							"request": {
 								"method": "DELETE",
 								"header": [],
-								"url": {
-									"raw": "http://localhost:8080/school/1",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school",
-										"1"
-									]
-								}
+								"url": "http://localhost:8080/school/3"
 							},
 							"response": []
 						}
@@ -131,19 +88,7 @@
 							"request": {
 								"method": "GET",
 								"header": [],
-								"url": {
-									"raw": "http://localhost:8080/school/1/activities",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school",
-										"1",
-										"activities"
-									]
-								}
+								"url": "http://localhost:8080/school/1/activities"
 							},
 							"response": []
 						},
@@ -152,19 +97,7 @@
 							"request": {
 								"method": "GET",
 								"header": [],
-								"url": {
-									"raw": "http://localhost:8080/school/1/totalbill",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school",
-										"1",
-										"totalbill"
-									]
-								}
+								"url": "http://localhost:8080/school/1/totalbill"
 							},
 							"response": []
 						},
@@ -173,20 +106,7 @@
 							"request": {
 								"method": "GET",
 								"header": [],
-								"url": {
-									"raw": "http://localhost:8080/school/1/internships/amount",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8080",
-									"path": [
-										"school",
-										"1",
-										"internships",
-										"amount"
-									]
-								}
+								"url": "http://localhost:8080/school/1/internships/amount"
 							},
 							"response": []
 						}
