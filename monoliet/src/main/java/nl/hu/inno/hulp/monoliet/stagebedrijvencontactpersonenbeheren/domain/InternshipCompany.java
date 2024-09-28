@@ -19,10 +19,11 @@ public class InternshipCompany {
     private ContactPersoon contactPersoon;
 
     @OneToMany(cascade = CascadeType.ALL)
-    private List<Stage> stage;
+    private List<Vacancy> vacancy;
 
-    public InternshipCompany(String name) {
+    public InternshipCompany(String name, Adress adress) {
         this.name = name;
+        this.adress = adress;
     }
 
     public InternshipCompany() {
@@ -40,8 +41,8 @@ public class InternshipCompany {
         this.contactPersoon = contactPersoon;
     }
 
-    public void addStage(Stage stage) {
-        this.stage.add(stage);
+    public void addStage(Vacancy vacancy) {
+        this.vacancy.add(vacancy);
     }
 
     public Long getId() {
@@ -56,16 +57,16 @@ public class InternshipCompany {
         this.name = name;
     }
 
-    public List<Stage> getStages() {
-        return stage;
+    public List<Vacancy> getStages() {
+        return vacancy;
     }
-    public void setStage(List<Stage> stages) {
-        List<Stage> stageList = new ArrayList<>();
-        for (Stage stage :  stages) {
-            stage.setInternshipCompany(name);
-            stageList.add(stage);
+    public void setStage(List<Vacancy> vacancies) {
+        List<Vacancy> vacancyList = new ArrayList<>();
+        for (Vacancy vacancy : vacancies) {
+            vacancy.setInternshipCompany(name);
+            vacancyList.add(vacancy);
         }
 
-        this.stage = stageList;
+        this.vacancy = vacancyList;
     }
 }

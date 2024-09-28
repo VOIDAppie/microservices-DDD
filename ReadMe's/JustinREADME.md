@@ -2,7 +2,7 @@
 
 ## Use-Case: Stage-verloop-bijhouden process
 - De student moet ?dagelijks? een voortgangsrapportage kunnen indienen. Uit al die losse onderdelen moeten we gegevens kunnen aggregeren. (gaat de student de benodigde uren halen, etc.)
-- De docent en bedrijfsbegeleider moeten periodiek ook z'n ei kwijt kunnen over de stage. Loopt de student nog een beetje op schema? Doet ie goed werk? Gaat het goedkomen basically...
+- De docent en bedrijfsbegeleider moeten periodiek ook z'n ei kwijt kunnen over de vacancy. Loopt de student nog een beetje op schema? Doet ie goed werk? Gaat het goedkomen basically...
 
 
 ## Gebouwde Functionaliteit

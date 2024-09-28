@@ -5,23 +5,21 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
 @Entity
-public class InternshipTask {
+public class Internship {
 
     @Id
     @GeneratedValue
     private Long id;
     private String naam;
     private String description;
-    private String flowDescriptionStudent;
-    private String flowDescriptionAssessor;
     private InternshipProgress internshipProgress;
 
-    public InternshipTask(String naam, String description) {
+    public Internship(String naam, String description) {
         this.naam = naam;
         this.description = description;
     }
 
-    public InternshipTask() {
+    protected Internship() {
 
     }
 
@@ -29,12 +27,8 @@ public class InternshipTask {
         return naam;
     }
 
-    public void setFlowDescriptionStudent(String flowDescriptionStudent) {
-        this.flowDescriptionStudent = flowDescriptionStudent;
-    }
-
-    public void setFlowDescriptionAssessor(String flowDescriptionAssessor) {
-        this.flowDescriptionAssessor = flowDescriptionAssessor;
+    public Long getId() {
+        return id;
     }
 
     public void setInternshipProgress(InternshipProgress internshipProgress) {
@@ -45,13 +39,6 @@ public class InternshipTask {
         return description;
     }
 
-    public String getFlowDescriptionStudent() {
-        return flowDescriptionStudent;
-    }
-
-    public String getFlowDescriptionAssessor() {
-        return flowDescriptionAssessor;
-    }
 
     public InternshipProgress getInternshipProgress() {
         return internshipProgress;

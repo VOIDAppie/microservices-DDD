@@ -6,7 +6,7 @@ import java.util.Date;
 import java.util.List;
 
 @Entity
-public class Stage {
+public class Vacancy {
     @Id
     @GeneratedValue
     private Long id;
@@ -14,7 +14,7 @@ public class Stage {
 
     private String internshipCompanyName;
     @OneToOne(cascade = CascadeType.ALL)
-    private InternshipTask internshipTask;
+    private Internship internship;
     private String vacancyType;
     private Date startInternship;
     private Date finishInternship;
@@ -27,9 +27,9 @@ public class Stage {
     @ElementCollection
     private List<String> work_days;
 
-    public Stage(String name, String vacancyType, Date startInternship,
-                 Date finishInternship, String trainingStructure, String course,
-                 String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
+    public Vacancy(String name, String vacancyType, Date startInternship,
+                   Date finishInternship, String trainingStructure, String course,
+                   String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
         this.name = name;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
@@ -42,15 +42,15 @@ public class Stage {
         this.work_days = work_days;
     }
 
-    public Stage() {
+    public Vacancy() {
 
     }
 
-    public void setData(String name, InternshipTask internshipTask, String vacancyType, Date startInternship,
+    public void setData(String name, Internship internship, String vacancyType, Date startInternship,
                         Date finishInternship, String trainingStructure, String course,
                         String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
         this.name = name;
-        this.internshipTask = internshipTask;
+        this.internship = internship;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
         this.finishInternship = finishInternship;
@@ -78,8 +78,8 @@ public class Stage {
         this.internshipCompanyName = internshipCompany;
     }
 
-    public InternshipTask getInternshipTask() {
-        return internshipTask;
+    public Internship getInternshipTask() {
+        return internship;
     }
 
     public String getVacancyType() {

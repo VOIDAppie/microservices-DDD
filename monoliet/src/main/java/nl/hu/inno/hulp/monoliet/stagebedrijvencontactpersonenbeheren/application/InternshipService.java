@@ -7,7 +7,6 @@ import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.*;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -21,55 +20,16 @@ public class InternshipService {
         this.internshipRepository = internshipRepository;
     }
 
-    public InternshipCompany createStageBedrijf(String name) {
-        InternshipCompany internshipCompany = new InternshipCompany();
-        internshipCompany.createBedrijf(name);
+    public InternshipCompany createCompany(String name, String streetName, int streetNumber,
+                            String country, String city, String postcode) {
+        Adress adress = new Adress(streetName, streetNumber, country, city  , postcode);
+        InternshipCompany internshipCompany = new InternshipCompany(name, adress);
         return internshipRepository.save(internshipCompany);
     }
 
-    public InternshipCompany createAdress(String streetName, int streetNumber,
-                                          String city, String country, String postcode, Long stageBedrijfId) {
-
-        Adress adress = new Adress(streetName, streetNumber, city, country, postcode);
-
-        Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        InternshipCompany internshipCompany = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        internshipCompany.setAdress(adress);
-        return internshipRepository.save(internshipCompany);
-    }
-
-    public InternshipCompany createContactPersoon(String name, String email, Long stageBedrijfId) {
-
-        ContactPersoon contactPersoon = new ContactPersoon();
-
-        contactPersoon.setData(name, email);
-
-        Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        InternshipCompany internshipCompany = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        internshipCompany.setContactPersoon(contactPersoon);
-        return internshipRepository.save(internshipCompany);
-    }
-
-    public InternshipCompany createStage(Long stageBedrijfId, String name, String vacancyType, Date startInternship,
-                                         Date finishInternship, String trainingStructure, String course, String HU_semester,
-                                         String ICT_major, String academic_year, List<String> work_days) {
-
-        Optional<InternshipCompany> stageBedrijfOptional = getStageBedrijfById(stageBedrijfId);
-        InternshipCompany stageBedrijf = stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
-
-        Stage stage = new Stage(name, vacancyType, startInternship, finishInternship, trainingStructure,
-                course, HU_semester, ICT_major, academic_year, work_days);
-
-        stageBedrijf.addStage(stage);
-
-        return internshipRepository.save(stageBedrijf);
-    }
-
-    public List<Stage> getFileterdInternships(InternshipFilterRequest internshipFilterRequest) {
+    public List<Vacancy> getFileterdInternships(InternshipFilterRequest internshipFilterRequest) {
         List<InternshipCompany> allCompanies = getAllStageBedrijf();
-        List<Stage> allInternships = new ArrayList<>();
+        List<Vacancy> allInternships = new ArrayList<>();
 
         for (InternshipCompany internshipCompany : allCompanies) {
             allInternships.addAll(internshipCompany.getStages());
@@ -92,10 +52,10 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 //checken of Internship bestaat, op internet gezocht hoe streams werken.
-    public Optional<Stage> getInternshipById(Long internshipId) {
+    public Optional<Vacancy> getInternshipById(Long internshipId) {
         List<InternshipCompany> allCompanies = getAllStageBedrijf();
         for (InternshipCompany company : allCompanies) {
-            Optional<Stage> internship = company.getStages().stream()
+            Optional<Vacancy> internship = company.getStages().stream()
                     .filter(stage -> stage.getId().equals(internshipId))
                     .findFirst();
             if (internship.isPresent()) {
