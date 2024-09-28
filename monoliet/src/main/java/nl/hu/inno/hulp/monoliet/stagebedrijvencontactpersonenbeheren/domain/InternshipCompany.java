@@ -21,8 +21,9 @@ public class InternshipCompany {
     @OneToMany(cascade = CascadeType.ALL)
     private List<Vacancy> vacancy;
 
-    public InternshipCompany(String name) {
+    public InternshipCompany(String name, Adress adress) {
         this.name = name;
+        this.adress = adress;
     }
 
     public InternshipCompany() {

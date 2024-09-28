@@ -20,8 +20,10 @@ public class InternshipService {
         this.internshipRepository = internshipRepository;
     }
 
-    public InternshipCompany createStageBedrijf(String name) {
-        InternshipCompany internshipCompany = new InternshipCompany(name);
+    public InternshipCompany createCompany(String name, String streetName, int streetNumber,
+                            String country, String city, String postcode) {
+        Adress adress = new Adress(streetName, streetNumber, country, city  , postcode);
+        InternshipCompany internshipCompany = new InternshipCompany(name, adress);
         return internshipRepository.save(internshipCompany);
     }
 

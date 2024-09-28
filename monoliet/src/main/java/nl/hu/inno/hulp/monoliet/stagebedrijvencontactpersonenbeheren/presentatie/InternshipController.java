@@ -23,10 +23,12 @@ public class InternshipController {
     }
 
     @PostMapping
-    public StageBedrijfResponse createStageBedrijf(@RequestBody CompanyRequest companyRequest) {
+    public InternshipCompanyResponse createStageBedrijf(@RequestBody CompanyRequest companyRequest) {
         try {
-            InternshipCompany internshipCompany = this.internshipService.createStageBedrijf(companyRequest.getName());
-            return new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName());
+            InternshipCompany internshipCompany = this.internshipService.createCompany(companyRequest.getName(),
+                    companyRequest.getStreetName(), companyRequest.getStreetNumber(), companyRequest.getCountry(),
+                    companyRequest.getCity(), companyRequest.getPostcode());
+            return new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName());
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
@@ -47,10 +49,10 @@ public class InternshipController {
     }
 
     @GetMapping("/company")
-    public List<StageBedrijfResponse> getAllInternships() {
+    public List<InternshipCompanyResponse> getAllInternships() {
         try {
             return this.internshipService.getAllStageBedrijf().stream()
-                    .map(internshipCompany -> new StageBedrijfResponse(internshipCompany.getId(), internshipCompany.getName()))
+                    .map(internshipCompany -> new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName()))
                     .collect(Collectors.toList());
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(

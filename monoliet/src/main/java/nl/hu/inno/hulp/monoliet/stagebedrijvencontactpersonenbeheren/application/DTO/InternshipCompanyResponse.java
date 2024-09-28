@@ -1,10 +1,10 @@
 package nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.DTO;
 
-public class StageBedrijfResponse {
+public class InternshipCompanyResponse {
     private Long id;
     private String name;
 
-    public StageBedrijfResponse(Long id, String name) {
+    public InternshipCompanyResponse(Long id, String name) {
         this.id = id;
         this.name = name;
     }
