@@ -2,6 +2,8 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Internship;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
 
 import java.util.ArrayList;
@@ -20,7 +22,7 @@ public class School {
     private Adress adress;
 
     @OneToMany(cascade = CascadeType.ALL)
-    private List<Vacancy> vacancies = new ArrayList<>();
+    private List<Internship> internships = new ArrayList<>();
 
     @OneToMany(cascade = CascadeType.ALL)
     @JsonManagedReference
@@ -42,17 +44,17 @@ public class School {
         this.activities = new ArrayList<>();
     }
 
-    public School(String name, Adress adress, List<Vacancy> vacancies) {
+    public School(String name, Adress adress, List<Internship> internships) {
         this.name = name;
         this.adress = adress;
-        this.vacancies = vacancies;
+        this.internships = internships;
         this.activities = new ArrayList<>();
     }
 
-    public School(String name, Adress adress, List<Vacancy> vacancies, List<Student> students) {
+    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
         this.name = name;
         this.adress = adress;
-        this.vacancies = vacancies;
+        this.internships = internships;
         this.activities = new ArrayList<>();
         this.students = students;
     }
@@ -75,18 +77,18 @@ public class School {
         }
     }
 
-    public void addInternship(Vacancy internship) {
-        if (!this.vacancies.contains(internship)) {
-            this.vacancies.add(internship);
+    public void addInternship(Internship internship) {
+        if (!this.internships.contains(internship)) {
+            this.internships.add(internship);
         }
     }
 
     public int countInternships() {
-        return this.vacancies.size();
+        return this.internships.size();
     }
 
     public void removeInternship(Vacancy internship) {
-        this.vacancies.remove(internship);
+        this.internships.remove(internship);
     }
 
     public Long getId() {
@@ -101,8 +103,8 @@ public class School {
         return adress;
     }
 
-    public List<Vacancy> getStages() {
-        return vacancies;
+    public List<Internship> getStages() {
+        return internships;
     }
 
     public List<Student> getStudents() {

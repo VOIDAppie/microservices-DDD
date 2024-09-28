@@ -57,8 +57,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        List<Vacancy> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Vacancy(), new Vacancy()));
-        List<Vacancy> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Vacancy(), new Vacancy()));
+        List<Internship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Internship("name", "desc"), new Internship("name", "desc")));
+        List<Internship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Internship("name", "desc"), new Internship("name", "desc")));
 
 //        Student student1 = new Student();
 //        Student student2 = new Student();

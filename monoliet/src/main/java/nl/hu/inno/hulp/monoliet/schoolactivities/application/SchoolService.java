@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.exception.InternshipNotFoundException;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
@@ -74,7 +75,7 @@ public class SchoolService {
         return school.countInternships();
     }
 
-    public List<Vacancy> getInternshipsOfSchool(Long id) {
+    public List<Internship> getInternshipsOfSchool(Long id) {
         School school = this.getSchool(id);
 
         return school.getStages();
