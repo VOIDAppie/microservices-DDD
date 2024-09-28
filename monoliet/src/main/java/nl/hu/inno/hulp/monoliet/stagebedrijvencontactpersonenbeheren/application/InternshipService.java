@@ -52,10 +52,10 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 //checken of Internship bestaat, op internet gezocht hoe streams werken.
-    public Optional<Stage> getInternshipById(Long internshipId) {
+    public Optional<Vacancy> getInternshipById(Long internshipId) {
         List<InternshipCompany> allCompanies = getAllStageBedrijf();
         for (InternshipCompany company : allCompanies) {
-            Optional<Stage> internship = company.getStages().stream()
+            Optional<Vacancy> internship = company.getStages().stream()
                     .filter(stage -> stage.getId().equals(internshipId))
                     .findFirst();
             if (internship.isPresent()) {
