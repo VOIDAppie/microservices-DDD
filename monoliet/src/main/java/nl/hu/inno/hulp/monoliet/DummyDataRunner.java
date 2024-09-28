@@ -181,28 +181,23 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1");
-        internshipCompany1.setAdress(adress1);
+        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1", adress1);
         internshipCompany1.setContactPersoon(contactPersoon1);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2");
-        internshipCompany2.setAdress(adress2);
+        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2", adress2);
         internshipCompany2.setContactPersoon(contactPersoon2);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3");
-        internshipCompany3.setAdress(adress3);
+        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3", adress3);
         internshipCompany3.setContactPersoon(contactPersoon3);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4");
-        internshipCompany4.setAdress(adress4);
+        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4", adress4);
         internshipCompany4.setContactPersoon(contactPersoon4);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5");
-        internshipCompany5.setAdress(adress5);
+        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5", adress5);
         internshipCompany5.setContactPersoon(contactPersoon5);
         internshipCompany1.setStage(new ArrayList<>());
 
