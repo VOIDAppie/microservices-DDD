@@ -16,7 +16,7 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.data.*;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
+import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Vacancy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -47,7 +47,7 @@ public class ProposalService {
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
         Long internshipId = proposalRequest.internshipId();
-        Optional<Stage> internship = internshipService.getInternshipById(internshipId);
+        Optional<Vacancy> internship = internshipService.getInternshipById(internshipId);
         if (internship.isEmpty()) {
             throw new InternshipNotFoundException("Internship not found with ID: " + internshipId);
         }
