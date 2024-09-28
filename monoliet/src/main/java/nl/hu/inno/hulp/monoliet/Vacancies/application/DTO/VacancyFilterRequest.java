@@ -2,7 +2,7 @@ package nl.hu.inno.hulp.monoliet.Vacancies.application.DTO;
 
 import java.util.Date;
 
-public class InternshipFilterRequest {
+public class VacancyFilterRequest {
     private String name;
     private String internshipCompanyName;
     private String internshipTaskName;

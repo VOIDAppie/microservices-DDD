@@ -11,8 +11,6 @@ public class Vacancy {
     @GeneratedValue
     private Long id;
     private String name;
-
-    private String internshipCompanyName;
     @OneToOne(cascade = CascadeType.ALL)
     private Internship internship;
     private String vacancyType;
@@ -45,12 +43,10 @@ public class Vacancy {
     public Vacancy() {
 
     }
-
     public void setData(String name, Internship internship, String vacancyType, Date startInternship,
                         Date finishInternship, String trainingStructure, String course,
                         String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
         this.name = name;
-        this.internship = internship;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
         this.finishInternship = finishInternship;
@@ -69,15 +65,6 @@ public class Vacancy {
     public String getName() {
         return name;
     }
-
-    public String getInternshipCompany() {
-        return internshipCompanyName;
-    }
-
-    public void setInternshipCompany(String internshipCompany) {
-        this.internshipCompanyName = internshipCompany;
-    }
-
     public Internship getInternshipTask() {
         return internship;
     }

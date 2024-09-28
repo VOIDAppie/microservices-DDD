@@ -41,7 +41,7 @@ public class InternshipCompany {
         this.contactPersoon = contactPersoon;
     }
 
-    public void addStage(Vacancy vacancy) {
+    public void addVacancy(Vacancy vacancy) {
         this.vacancy.add(vacancy);
     }
 
@@ -57,16 +57,10 @@ public class InternshipCompany {
         this.name = name;
     }
 
-    public List<Vacancy> getStages() {
+    public List<Vacancy> getVacancies() {
         return vacancy;
     }
     public void setStage(List<Vacancy> vacancies) {
-        List<Vacancy> vacancyList = new ArrayList<>();
-        for (Vacancy vacancy : vacancies) {
-            vacancy.setInternshipCompany(name);
-            vacancyList.add(vacancy);
-        }
-
-        this.vacancy = vacancyList;
+        this.vacancy = new ArrayList<>(vacancies);
     }
 }
