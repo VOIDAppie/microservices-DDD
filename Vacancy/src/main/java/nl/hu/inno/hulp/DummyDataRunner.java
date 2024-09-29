@@ -230,8 +230,8 @@ public class DummyDataRunner implements CommandLineRunner {
         vacancy2.setInternship(internship2);
         vacancy3.setInternship(internship3);
         vacancy4.setInternship(internship4);
-        vacancy5.setInternship(internship5);
-        vacancy6.setInternship(internship6);
+//        vacancy5.setInternship(internship5);
+//        vacancy6.setInternship(internship6);
 
         this.internshipRepository.save(internshipCompany1);
         this.internshipRepository.save(internshipCompany2);
