@@ -111,6 +111,7 @@ public class Vacancy {
 
         //Create a new internship based on the proposal
         Internship internship = new Internship(name, proposal.getDescription());
+        internship.setSchoolId(student.getSchool().getId());
         student.addInternship(internship);
 
         return internship;
