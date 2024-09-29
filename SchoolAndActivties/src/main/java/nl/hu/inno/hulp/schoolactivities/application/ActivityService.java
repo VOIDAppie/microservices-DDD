@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.data.ActivityRepository;
+import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
@@ -20,10 +21,13 @@ public class ActivityService {
     private final ActivityRepository activityRepository;
     private final StudentRepository studentRepository;
 
+    private final SchoolRepository schoolRepository;
+
     @Autowired
-    public ActivityService(ActivityRepository activityRepository, StudentRepository studentRepository) {
+    public ActivityService(ActivityRepository activityRepository, StudentRepository studentRepository, SchoolRepository schoolRepository) {
         this.activityRepository = activityRepository;
         this.studentRepository = studentRepository;
+        this.schoolRepository = schoolRepository;
     }
 
     public ActivityResponse createActivity(Long studentId, String action) {
@@ -33,8 +37,9 @@ public class ActivityService {
 
         School school = student.getSchool();
         school.getActivities().add(activity);
-
+        schoolRepository.save(school);
         activityRepository.save(activity);
+        return new ActivityResponse(activity.getId(), studentId, activity.getDate(), activity.getTime(), activity.getTypeOfAction()) ;
     }
 
 //    public List<Activity> getAllActivitiesBySchool(Long id) {
