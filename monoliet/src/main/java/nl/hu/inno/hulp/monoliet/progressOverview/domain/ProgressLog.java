@@ -1,8 +1,10 @@
 package nl.hu.inno.hulp.monoliet.progressOverview.domain;
 
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import nl.hu.inno.hulp.monoliet.progressOverview.domain.dto.InternshipId;
 
 import java.time.LocalDate;
 
@@ -12,16 +14,15 @@ public class ProgressLog {
     @GeneratedValue
     private Long id;
 
-    private Long internId;
-    private Long internship;
+    @Embedded
+    private InternshipId internshipId;
 
     private LocalDate logDate;
     private String internLog;
     private Integer hoursSpent;
 
-    public ProgressLog(Long internId, Long internship, LocalDate logDate, String internLog, Integer hoursSpent) {
-        this.internId = internId;
-        this.internship = internship;
+    public ProgressLog(InternshipId internshipId, LocalDate logDate, String internLog, Integer hoursSpent) {
+        this.internshipId = internshipId;
         this.logDate = logDate;
         this.internLog = internLog;
         this.hoursSpent = hoursSpent;
@@ -47,14 +48,6 @@ public class ProgressLog {
         return logDate;
     }
 
-    public Long getInternId() {
-        return internId;
-    }
-
-    public Long getInternship() {
-        return internship;
-    }
-
     public String getInternLog() {
         return internLog;
     }
@@ -77,5 +70,9 @@ public class ProgressLog {
 
     public void overwriteLog(String internLog) {
         this.internLog = internLog;
+    }
+
+    public InternshipId getInternshipId() {
+        return internshipId;
     }
 }

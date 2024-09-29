@@ -1,10 +1,13 @@
 package nl.hu.inno.hulp.monoliet.progressOverview.application;
 
 import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.Vacancies.application.InternshipService;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.NewProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.dto.UpdatedProgressLog;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
+import nl.hu.inno.hulp.monoliet.progressOverview.domain.dto.InternshipId;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,10 +20,12 @@ import java.util.Optional;
 public class ProgressLogService {
     private ProgressLogRepository progressLogRepository;
 
+    private InternshipService internshipService;
     private final ActivityService activityService;
 
-    public ProgressLogService(ProgressLogRepository progressLogRepository, ActivityService activityService) {
+    public ProgressLogService(ProgressLogRepository progressLogRepository, InternshipService internshipService, ActivityService activityService) {
         this.progressLogRepository = progressLogRepository;
+        this.internshipService = internshipService;
         this.activityService = activityService;
     }
 
@@ -33,10 +38,12 @@ public class ProgressLogService {
     public ProgressLog createNewProgressLog(@Valid NewProgressLog newProgressLog) {
         String action = "created_progress_overview";
         this.activityService.createActivity(newProgressLog.internId(), action);
-        if(true){//TODO check with other service if internship is valid
+
+        Optional<InternshipId> internshipIdOptional = this.getInternshipById(newProgressLog.internship());
+
+        if(internshipIdOptional.isPresent()){
             ProgressLog progressLog = new ProgressLog(
-                    newProgressLog.internId(),
-                    newProgressLog.internship(),
+                    internshipIdOptional.get(),
                     newProgressLog.logDate(),
                     newProgressLog.internLog(),
                     newProgressLog.hoursSpent()
@@ -46,6 +53,16 @@ public class ProgressLogService {
             throw new RuntimeException("invalid internship");//TODO: make more specific exceptions
         }
 
+    }
+
+    private Optional<InternshipId> getInternshipById(Long internshipId) {
+        List<Internship> internships = internshipService.getAllInternships();
+
+        Optional<Internship> internshipOptional = internships.stream()
+                .filter(
+                        internship -> internship.getId().equals(internshipId)
+                ).findFirst();
+        return internshipOptional.map(internship -> new InternshipId(internship.getId()));
     }
 
     private Optional<ProgressLog> findProgressLogById(Long id) {
@@ -74,11 +91,12 @@ public class ProgressLogService {
         }
     }
 
-    public boolean doesLogMatchIntern(Long progressLogId, Long internId) {
-        Optional<ProgressLog> optionalProgressLog = this.progressLogRepository.findById(progressLogId);
-        if (optionalProgressLog.isPresent()){
-            ProgressLog progressLog = optionalProgressLog.get();
-            return internId.equals(progressLog.getInternId());
+    public boolean doesLogMatchInternship(Long progressLog, Long internship) {
+        Optional<ProgressLog> progressLogOptional = findProgressLogById(progressLog);
+        if (progressLogOptional.isPresent()){
+            return internship.equals(
+                    progressLogOptional.get().getInternshipId().internshipId()
+            );
         } else {
             return false;
         }

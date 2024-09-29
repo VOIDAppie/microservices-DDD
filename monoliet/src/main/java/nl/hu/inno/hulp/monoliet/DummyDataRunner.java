@@ -8,6 +8,7 @@ import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommitteeMem
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
 import nl.hu.inno.hulp.monoliet.progressOverview.data.ProgressLogRepository;
 import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
+import nl.hu.inno.hulp.monoliet.progressOverview.domain.dto.InternshipId;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
@@ -93,7 +94,7 @@ public class DummyDataRunner implements CommandLineRunner {
             s.setSchool(school2);
         }
 
-        ProgressLog progressLog1 = new ProgressLog(inter1.getId(), 1L, LocalDate.now(), "InternLog", 3);
+        ProgressLog progressLog1 = new ProgressLog(new InternshipId(1L), LocalDate.now(), "InternLog", 3);
 
 
 

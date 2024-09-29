@@ -1,6 +1,8 @@
 package nl.hu.inno.hulp.monoliet.progressReview.application;
 
 import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.Vacancies.application.InternshipService;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import nl.hu.inno.hulp.monoliet.progressOverview.application.ProgressLogService;
 import nl.hu.inno.hulp.monoliet.progressReview.application.dto.NewProgressReview;
 import nl.hu.inno.hulp.monoliet.progressReview.data.ProgressReviewRepository;
@@ -8,7 +10,6 @@ import nl.hu.inno.hulp.monoliet.progressReview.domain.ProgressReview;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.ActivityService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.MultiValueMap;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,20 +20,24 @@ import java.util.stream.Stream;
 public class ProgressReviewService {
     private ProgressReviewRepository progressReviewRepository;
     private ProgressLogService progressLogService;
+    private InternshipService internshipService;
     private final ActivityService activityService;
 
-    public ProgressReviewService(ProgressReviewRepository progressReviewRepository, ProgressLogService progressLogService, ActivityService activityService) {
+    public ProgressReviewService(ProgressReviewRepository progressReviewRepository, ProgressLogService progressLogService, InternshipService internshipService, ActivityService activityService) {
         this.progressReviewRepository = progressReviewRepository;
         this.progressLogService = progressLogService;
+        this.internshipService = internshipService;
         this.activityService = activityService;
     }
 
     public ProgressReview createNewProgressReview(@Valid NewProgressReview newProgressReview) {
         String action = "created_progress_review";
         this.activityService.createActivity(newProgressReview.internId(), action);
+
+        List<Internship> internships = internshipService.getAllInternships();
       
         if (newProgressReview.ProgressLog()!= null){
-            if (progressLogService.doesLogMatchIntern(newProgressReview.ProgressLog(), newProgressReview.internId())){
+            if (progressLogService.doesLogMatchInternship(newProgressReview.ProgressLog(), newProgressReview.internship())){
                 ProgressReview progressReview = new ProgressReview(
                         newProgressReview.reviewerID(),
                         newProgressReview.internId(),
