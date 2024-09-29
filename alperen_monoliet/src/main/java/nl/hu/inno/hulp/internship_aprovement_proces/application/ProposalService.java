@@ -112,6 +112,16 @@ public class ProposalService {
         return proposalFormRepository.findAll();
     }
 
+    public List<ProposalResponse> getAllProposals() {
+        // Fetch all proposals from the repository
+        List<Proposal> proposals = proposalRepository.findAll();
+
+        // alles mappen naar proposalresponse
+        return proposals.stream()
+                .map(this::mapToProposalResponse)
+                .toList();
+    }
+
     //https://medium.com/@issa.khodadadi88/creating-custom-annotations-for-logging-in-spring-boot-b5d5bfbfc17b
     // tutorial for creating a logger.
     private void approvementLogger(Proposal proposal, String chosenOutcome, String performedBy) {
