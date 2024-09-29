@@ -5,7 +5,7 @@ import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.schoolactivities.domain.Activity;
-import nl.hu.inno.hulp.schoolactivities.domain.FakeInternship;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
