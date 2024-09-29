@@ -126,4 +126,20 @@ public class Proposal {
     public LocalDateTime getCommitteeSignedDate() {
         return committeeSignedDate;
     }
+
+    @Override
+    public String toString() {
+        return "Proposal{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", description='" + description + '\'' +
+                ", status=" + status +
+                ", intern=" + intern +
+                ", committeeMember=" + committeeMember +
+                ", client=" + client +
+                ", studentSignedDate=" + studentSignedDate +
+                ", clientSignedDate=" + clientSignedDate +
+                ", committeeSignedDate=" + committeeSignedDate +
+                '}';
+    }
 }

@@ -30,20 +30,11 @@ public class Student {
         this.email = email;
     }
 
-    public void addStage(Internship internship) {
+    public void addInternship(Internship internship) {
         this.internships.add(internship);
     }
 
-    public Internship getInternship(Long internshipId) {
-        List<Internship> correctInternship = this.internships.stream()
-                .filter(internship -> (
-                        internship.getId().equals(internshipId)
-                )).toList();
-
-        return correctInternship.get(0);
-    }
-
-    public List<Internship> getStages() {
+    public List<Internship> getInternships() {
         return internships;
     }
 
@@ -71,4 +62,5 @@ public class Student {
     public void setSchool(School school) {
         this.school = school;
     }
+
 }

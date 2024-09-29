@@ -1,6 +1,9 @@
 package nl.hu.inno.hulp.monoliet.Vacancies.domain;
 
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.exceptions.InternshipCreationException;
+import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 
 import java.util.Date;
 import java.util.List;
@@ -56,6 +59,61 @@ public class Vacancy {
         this.ICT_major = ICT_major;
         this.academic_year = academic_year;
         this.work_days = work_days;
+    }
+    public Internship createInternship(Student student, List<Proposal> allProposals) throws InternshipCreationException {
+
+        Proposal proposal = null;
+
+        //Find out if the proposal exists with the studentId and vacancyId
+        for (Proposal possibleProposal : allProposals) {
+            if (possibleProposal.getIntern().getId().equals(student.getId()))
+//                    && possibleProposal.getInternship().equals(id))
+            {
+                proposal = possibleProposal;
+                break;
+            }
+        }
+
+        // If no matching proposal found, throw an exception
+        if (proposal == null) {
+            throw new InternshipCreationException("No valid proposal found for student with ID " + student.getId());
+        }
+
+        // Check if proposal is signed by all parties involved and is active
+        switch (proposal.getStatus()) {
+            case SUBMITTED:
+                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been approved.");
+            case APPROVED:
+                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been signed.");
+            case REJECTED:
+                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has been rejected. Internship cannot be started.");
+            case SIGNED_BY_INTERN:
+                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been signed by the client and committee member.");
+            case SIGNED_BY_CLIENT:
+                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been signed by the committee member.");
+            case SIGNED_BY_COMMITTEE_MEMBER:
+                break;
+            case FINALIZED:
+                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " is finalized and no longer active.");
+            default:
+                throw new InternshipCreationException("Unknown proposal status for student with ID " + student.getId());
+        }
+
+        // Check if the student is already doing an internship
+        List<Internship> internships = student.getInternships();
+        if (!internships.isEmpty()) {
+            for (Internship internship : internships) {
+                if (internship.getInternshipProgress() == InternshipProgress.IN_PROGRESS) {
+                    throw new InternshipCreationException("Student with ID " + student.getId() + " is already doing an internship.");
+                }
+            }
+        }
+
+        // Create a new internship based on the proposal
+        Internship internship = new Internship(name, proposal.getDescription());
+        student.addInternship(internship);
+
+        return internship;
     }
 
     public Long getId() {

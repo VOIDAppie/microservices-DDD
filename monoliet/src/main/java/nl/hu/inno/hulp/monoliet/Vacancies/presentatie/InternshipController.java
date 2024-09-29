@@ -2,8 +2,10 @@ package nl.hu.inno.hulp.monoliet.Vacancies.presentatie;
 
 import nl.hu.inno.hulp.monoliet.Vacancies.application.DTO.*;
 import nl.hu.inno.hulp.monoliet.Vacancies.application.InternshipService;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import nl.hu.inno.hulp.monoliet.Vacancies.domain.InternshipCompany;
 import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.exceptions.InternshipCreationException;
 import nl.hu.inno.hulp.monoliet.Vacancies.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +16,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/internship")
+@RequestMapping("/vacancy")
 public class InternshipController {
 
     private final InternshipService internshipService;
@@ -37,11 +39,11 @@ public class InternshipController {
         }
     }
 
-    @PostMapping("/{id}")
-    public VacancyResponse createVacancy(@PathVariable Long id, @RequestBody VacancyRequest vacancyRequest) {
+    @PostMapping("/{companyId}")
+    public VacancyResponse createVacancy(@PathVariable Long companyId, @RequestBody VacancyRequest vacancyRequest) {
         try {
             Vacancy vacancy = this.internshipService.createVacancy(
-                    id,
+                    companyId,
                     vacancyRequest.getName(),
                     vacancyRequest.getVacancyType(),
                     vacancyRequest.getStartInternship(),
@@ -59,6 +61,24 @@ public class InternshipController {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
             );
+        }
+    }
+
+    @PostMapping("/{vacancyId}/internship") InternshipResponse startNewInternship(
+            @PathVariable Long vacancyId,
+            @RequestBody StudentIdRequest studentIdRequest
+    ) {
+        try {
+            Internship internship = this.internshipService.startNewInternship(
+                    vacancyId, studentIdRequest.getStudentId()
+            );
+            return new InternshipResponse(internship.getNaam(), internship.getDescription());
+        } catch (StageBedrijfCouldNotBeCreated exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
+            );
+        } catch (InternshipCreationException e) {
+            throw new RuntimeException(e);
         }
     }
 
