@@ -22,6 +22,7 @@
 		<module>monoliet</module>
 		<module>SchoolAndActivties</module>
 		<module>Vacancy</module>
+    <module>alperen_monoliet</module>
 	</modules>
 	
 	<dependencies>
