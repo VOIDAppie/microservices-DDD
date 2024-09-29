@@ -21,7 +21,8 @@
 	<modules>
 		<module>monoliet</module>
 		<module>SchoolAndActivties</module>
-	</modules>
+        <module>alperen_monoliet</module>
+    </modules>
 	
 	<dependencies>
 		<dependency>
