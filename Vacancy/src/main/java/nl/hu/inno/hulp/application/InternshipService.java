@@ -90,6 +90,24 @@ public class InternshipService {
         return Optional.empty();
     }
 
+    public List<Internship> getAllInternships() {
+        List<InternshipCompany> allCompanies = getAllCompanies();
+        List<Internship> internships = new ArrayList<>();
+
+        for (InternshipCompany company : allCompanies) {
+            List<Vacancy> vacancies = company.getVacancies();
+
+            for (Vacancy vacancy : vacancies) {
+                Internship internship = vacancy.getInternship();
+
+                if (internship != null) {
+                    internships.add(internship);
+                }
+            }
+        }
+        return internships;
+    }
+
     public Optional<InternshipCompany> getCompanyById(Long id) {
         return internshipRepository.findById(id);
     }

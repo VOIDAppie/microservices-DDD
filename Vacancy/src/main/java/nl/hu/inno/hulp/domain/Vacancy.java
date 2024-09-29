@@ -160,4 +160,8 @@ public class Vacancy {
     public List<String> getWork_days() {
         return work_days;
     }
+
+    public Internship getInternship() {
+        return internship;
+    }
 }
