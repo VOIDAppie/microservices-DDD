@@ -74,12 +74,12 @@ public class Vacancy {
             }
         }
 
-        // If no matching proposal found, throw an exception
+        //If no matching proposal found, throw an exception
         if (proposal == null) {
             throw new InternshipCreationException("No valid proposal found for student with ID " + student.getId());
         }
 
-        // Check if proposal is signed by all parties involved and is active
+        //Check if proposal is signed by all parties involved and is active
         switch (proposal.getStatus()) {
             case SUBMITTED:
                 throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been approved.");
@@ -99,7 +99,7 @@ public class Vacancy {
                 throw new InternshipCreationException("Unknown proposal status for student with ID " + student.getId());
         }
 
-        // Check if the student is already doing an internship
+        //Check if the student is already doing an internship
         List<Internship> internships = student.getInternships();
         if (!internships.isEmpty()) {
             for (Internship internship : internships) {
@@ -109,7 +109,7 @@ public class Vacancy {
             }
         }
 
-        // Create a new internship based on the proposal
+        //Create a new internship based on the proposal
         Internship internship = new Internship(name, proposal.getDescription());
         student.addInternship(internship);
 
