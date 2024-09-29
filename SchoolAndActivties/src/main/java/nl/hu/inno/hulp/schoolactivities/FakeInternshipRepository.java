@@ -16,8 +16,8 @@ public class FakeInternshipRepository implements ReadOnlyInternShipRepository{
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public List<FakeInternship> findInternshipsBySchool(Long id) {
-        ResponseEntity<FakeInternship[]> response = restTemplate.getForEntity("http://localhost:8080/vacancy/" + id, FakeInternship[].class);
+    public List<FakeInternship> getAllInternships() {
+        ResponseEntity<FakeInternship[]> response = restTemplate.getForEntity("http://localhost:8080/vacancy/internship", FakeInternship[].class);
         return List.of(response.getBody());
     }
 }

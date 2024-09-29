@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
+import nl.hu.inno.hulp.schoolactivities.FakeInternshipRepository;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
@@ -21,9 +22,12 @@ public class SchoolService {
 
     private final SchoolRepository schoolRepository;
 
+    private final FakeInternshipRepository fakeInternshipRepository;
+
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository) {
+    public SchoolService(SchoolRepository schoolRepository, FakeInternshipRepository fakeInternshipRepository) {
         this.schoolRepository = schoolRepository;
+        this.fakeInternshipRepository = fakeInternshipRepository;
     }
 
     public SchoolResponse createSchool(SchoolDTO dto) {
@@ -71,8 +75,11 @@ public class SchoolService {
     }
 
     public int countInternships(Long id) {
-        School school = this.privateGetSchool(id);
-        return school.countInternships();
+        List<FakeInternship> allInternships = fakeInternshipRepository.getAllInternships();
+        long count = allInternships.stream()
+                .filter(internship -> internship.getSchoolId().equals(id))
+                .count();
+        return (int) count;
     }
 
     public List<FakeInternship> getInternshipsOfSchool(Long id) {

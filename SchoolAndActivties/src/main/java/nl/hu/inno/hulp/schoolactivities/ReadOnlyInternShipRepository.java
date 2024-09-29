@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface ReadOnlyInternShipRepository {
 
-    List<FakeInternship> findInternshipsBySchool(Long id);
+    List<FakeInternship> getAllInternships();
 
 }
