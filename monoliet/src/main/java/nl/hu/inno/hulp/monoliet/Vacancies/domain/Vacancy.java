@@ -159,6 +159,10 @@ public class Vacancy {
         return academic_year;
     }
 
+    public Internship getInternship() {
+        return internship;
+    }
+
     public List<String> getWork_days() {
         return work_days;
     }

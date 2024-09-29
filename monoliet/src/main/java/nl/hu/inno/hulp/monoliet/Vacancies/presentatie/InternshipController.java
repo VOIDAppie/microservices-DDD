@@ -110,7 +110,24 @@ public class InternshipController {
     }
 
     @GetMapping
-    public List<VacancyRequest> getFilteredInternships(
+    public List<InternshipResponse> getAllInternships() {
+        try {
+            return this.internshipService.getAllInternships().stream()
+                    .map(internship -> new InternshipResponse(
+                            internship.getNaam(),
+                            internship.getDescription()
+                    )).collect(Collectors.toList());
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.
+                            NOT_FOUND,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping
+    public List<VacancyRequest> GetFilteredVacancies(
             @RequestBody VacancyFilterRequest vacancyFilterRequest
     ) {
         try {

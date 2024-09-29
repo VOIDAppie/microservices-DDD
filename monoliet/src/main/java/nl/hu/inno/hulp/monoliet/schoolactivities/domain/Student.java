@@ -32,6 +32,7 @@ public class Student {
 
     public void addInternship(Internship internship) {
         this.internships.add(internship);
+    }
       
     public Student(String name, String email, School school) {
         this.name = name;
