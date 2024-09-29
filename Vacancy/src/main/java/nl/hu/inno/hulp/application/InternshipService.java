@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.application;
 
 import jakarta.transaction.Transactional;
+import nl.hu.inno.hulp.application.DTO.Proposal;
 import nl.hu.inno.hulp.application.DTO.Student;
 import nl.hu.inno.hulp.application.DTO.VacancyFilterRequest;
 import nl.hu.inno.hulp.data.InternshipRepository;
@@ -123,12 +124,11 @@ public class InternshipService {
         }
 
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{}", Student.class);
+        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{id}", Student.class, studentId);
         Student student = Objects.requireNonNull(response.getBody());
 
-        List<Proposal> allProposals = proposalRepository.findAll();
-        ResponseEntity<Proposal[]> response = restTemplate.getForEntity("http://localhost:8081/student/{}", Student.class);
-        Student student = Objects.requireNonNull(response.getBody());
+        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposal", Proposal[].class);
+        List<Proposal> allProposals = List.of(Objects.requireNonNull(proposalResponse.getBody()));
 
         Internship internship = vacancy.createInternship(student, allProposals);
 

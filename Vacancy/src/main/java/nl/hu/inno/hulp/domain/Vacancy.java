@@ -67,7 +67,7 @@ public class Vacancy {
 
         //Find out if the proposal exists with the studentId and vacancyId
         for (Proposal possibleProposal : allProposals) {
-            if (possibleProposal.getIntern().getId().equals(student.getId()))
+            if (possibleProposal.getInternId().equals(student.getId()))
 //                    && possibleProposal.getInternship().equals(id))
             {
                 proposal = possibleProposal;
@@ -110,11 +110,8 @@ public class Vacancy {
             }
         }
 
-        //Create a new internship based on the proposal
-        Internship internship = new Internship(name, proposal.getDescription());
-        student.addInternship(internship);
-
-        return internship;
+        //Create and return new internship based on the proposal
+        return new Internship(name, proposal.getDescription());
     }
 
     public Long getId() {

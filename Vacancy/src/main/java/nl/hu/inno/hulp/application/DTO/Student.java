@@ -13,7 +13,7 @@ public class Student {
         this.internships = internships;
     }
 
-    public Long getStudentId() {
+    public Long getId() {
         return studentId;
     }
 
