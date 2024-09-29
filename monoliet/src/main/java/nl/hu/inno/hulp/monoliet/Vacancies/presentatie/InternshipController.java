@@ -64,21 +64,19 @@ public class InternshipController {
         }
     }
 
-    @PostMapping("/{vacancyId}/internship") InternshipResponse startNewInternship(
-            @PathVariable Long vacancyId,
-            @RequestBody StudentIdRequest studentIdRequest
-    ) {
+    @PostMapping("/{vacancyId}/internship")
+    public InternshipResponse startNewInternship(@PathVariable Long vacancyId, @RequestBody StudentIdRequest internshipRequest) {
         try {
-            Internship internship = this.internshipService.startNewInternship(
-                    vacancyId, studentIdRequest.getStudentId()
-            );
+            Long studentId = internshipRequest.getId();
+            System.out.println("This is the student ID in the controller: " + studentId);
+
+            Internship internship = this.internshipService.startNewInternship(vacancyId, studentId);
+
             return new InternshipResponse(internship.getNaam(),
                     internship.getDescription(),
                     internship.getSchoolId());
         } catch (StageBedrijfCouldNotBeCreated exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
-            );
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
         } catch (InternshipCreationException e) {
             throw new RuntimeException(e);
         }

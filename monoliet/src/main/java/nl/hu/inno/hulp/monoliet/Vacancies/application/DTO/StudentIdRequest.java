@@ -1,17 +1,18 @@
 package nl.hu.inno.hulp.monoliet.Vacancies.application.DTO;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class StudentIdRequest {
+    private Long id;
 
-    private Long studentId;
+    // Constructor, getters, and setters
+    public StudentIdRequest() {}
 
-    public StudentIdRequest() {
+    public Long getId() {
+        return id;
     }
 
-    public StudentIdRequest(Long studentId) {
-        this.studentId = studentId;
-    }
-
-    public Long getStudentId() {
-        return studentId;
+    public void setId(Long id) {
+        this.id = id;
     }
 }

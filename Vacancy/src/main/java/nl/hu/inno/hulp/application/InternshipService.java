@@ -141,11 +141,14 @@ public class InternshipService {
             throw new RuntimeException("No company with the specified vacancy found");
         }
 
+        System.out.println("this is the student id in service: " + studentId);
+
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{id}", Student.class, studentId);
+        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, Student.class);
         Student student = Objects.requireNonNull(response.getBody());
 
-        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposal", Proposal[].class);
+
+        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals", Proposal[].class);
         List<Proposal> allProposals = List.of(Objects.requireNonNull(proposalResponse.getBody()));
 
         Internship internship = vacancy.createInternship(student, allProposals);

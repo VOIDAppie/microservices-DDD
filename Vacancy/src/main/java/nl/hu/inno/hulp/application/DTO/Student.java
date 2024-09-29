@@ -5,16 +5,16 @@ import nl.hu.inno.hulp.domain.Internship;
 import java.util.List;
 
 public class Student {
-    private Long studentId;
+    private Long id;
     private List<Internship> internships;
 
-    public Student(Long studentId, List<Internship> internships) {
-        this.studentId = studentId;
+    public Student(Long id, List<Internship> internships) {
+        this.id = id;
         this.internships = internships;
     }
 
     public Long getId() {
-        return studentId;
+        return id;
     }
 
     public List<Internship> getInternships() {
