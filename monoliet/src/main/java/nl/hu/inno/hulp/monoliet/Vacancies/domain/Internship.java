@@ -10,6 +10,7 @@ public class Internship {
     @Id
     @GeneratedValue
     private Long id;
+    private Long schoolId;
     private String naam;
     private String description;
     private InternshipProgress internshipProgress;
@@ -43,5 +44,13 @@ public class Internship {
 
     public InternshipProgress getInternshipProgress() {
         return internshipProgress;
+    }
+
+    public void setSchoolId(Long schoolId) {
+        this.schoolId = schoolId;
+    }
+
+    public Long getSchoolId() {
+        return schoolId;
     }
 }

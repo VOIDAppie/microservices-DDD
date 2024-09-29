@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -112,5 +113,10 @@ public class School {
         return activities;
     }
 
-
+    @Override
+    public String toString() {
+        return "School{" +
+                "id=" + id +
+                '}';
+    }
 }

@@ -72,7 +72,9 @@ public class InternshipController {
             Internship internship = this.internshipService.startNewInternship(
                     vacancyId, studentIdRequest.getStudentId()
             );
-            return new InternshipResponse(internship.getNaam(), internship.getDescription());
+            return new InternshipResponse(internship.getNaam(),
+                    internship.getDescription(),
+                    internship.getSchoolId());
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
@@ -109,8 +111,26 @@ public class InternshipController {
         }
     }
 
+    @GetMapping("/internship")
+    public List<InternshipResponse> getAllInternships() {
+        try {
+            return this.internshipService.getAllInternships().stream()
+                    .map(internship -> new InternshipResponse(
+                            internship.getNaam(),
+                            internship.getDescription(),
+                            internship.getSchoolId()
+                    )).collect(Collectors.toList());
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.
+                            NOT_FOUND,
+                    exception.getMessage()
+            );
+        }
+    }
+
     @GetMapping
-    public List<VacancyRequest> getFilteredInternships(
+    public List<VacancyRequest> GetFilteredVacancies(
             @RequestBody VacancyFilterRequest vacancyFilterRequest
     ) {
         try {

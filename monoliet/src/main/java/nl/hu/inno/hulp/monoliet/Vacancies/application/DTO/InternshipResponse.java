@@ -5,9 +5,12 @@ public class InternshipResponse {
     private String name;
     private String description;
 
-    public InternshipResponse(String name, String description) {
+    private Long schoolId;
+
+    public InternshipResponse(String name, String description, Long schoolId) {
         this.name = name;
         this.description = description;
+        this.schoolId = schoolId;
     }
 
     public String getName() {
@@ -16,5 +19,9 @@ public class InternshipResponse {
 
     public String getDescription() {
         return description;
+    }
+
+    public Long getSchoolId() {
+        return schoolId;
     }
 }

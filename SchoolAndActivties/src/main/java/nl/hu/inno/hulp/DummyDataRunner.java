@@ -1,0 +1,71 @@
+package nl.hu.inno.hulp;
+
+import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
+import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
+import nl.hu.inno.hulp.schoolactivities.domain.Adress;
+import nl.hu.inno.hulp.schoolactivities.domain.School;
+import nl.hu.inno.hulp.schoolactivities.domain.Student;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+import java.util.*;
+
+@Component
+public class DummyDataRunner implements CommandLineRunner {
+
+    private final SchoolRepository schoolRepository;
+
+    private StudentRepository studentRepository;
+
+    @Autowired
+    public DummyDataRunner(SchoolRepository schoolRepository, StudentRepository studentRepository) {
+        this.schoolRepository = schoolRepository;
+        this.studentRepository = studentRepository;
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+
+        List<FakeInternship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new FakeInternship(1L, "A", "A", 1L)));
+        List<FakeInternship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new FakeInternship(2L, "A", "A", 2L)));
+
+
+//        Student student1 = new Student();
+//        Student student2 = new Student();
+//        Student student3 = new Student();
+//        Student student4 = new Student();
+
+        Student inter1 = new Student("1", "@");
+        Student inter2 = new Student("2", "@");
+        Student inter3 = new Student("3", "@");
+        Student inter4 = new Student("4", "@");
+
+        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2));
+        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4));
+
+        Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
+
+        School school1 = new School("School-1", commonAdress, internshipsForSchool1, studentsForSchool1);
+        School school2 = new School("School-2", commonAdress, internshipsForSchool2, studentsForSchool2);
+
+        for (Student s : studentsForSchool1) {
+            s.setSchool(school1);
+        }
+
+        for (Student s : studentsForSchool2) {
+            s.setSchool(school2);
+        }
+
+        this.schoolRepository.save(school1);
+        this.schoolRepository.save(school2);
+
+        this.studentRepository.save(inter1);
+        this.studentRepository.save(inter2);
+        this.studentRepository.save(inter3);
+        this.studentRepository.save(inter4);
+    }
+}
+

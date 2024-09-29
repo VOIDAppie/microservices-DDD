@@ -56,5 +56,4 @@ public class StudentService {
         Student student = this.privateGetStudent(id);
         this.studentRepository.delete(student);
     }
-
 }
