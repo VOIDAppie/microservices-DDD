@@ -22,7 +22,8 @@
 		<module>monoliet</module>
 		<module>SchoolAndActivties</module>
 		<module>Vacancy</module>
-	</modules>
+        <module>progressOverview</module>
+    </modules>
 	
 	<dependencies>
 		<dependency>

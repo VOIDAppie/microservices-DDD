@@ -8,5 +8,4 @@ import java.util.List;
 
 @Repository
 public interface ProgressLogRepository extends JpaRepository<ProgressLog, Long> {
-    List<ProgressLog> findProgressLogsByInternship(Long internshipId);
 }

@@ -30,9 +30,15 @@ public class ProgressLogService {
     }
 
     public List<ProgressLog> getProgressWithInternshipId(Long intershipId) {
+        List<ProgressLog> progressLogs = progressLogRepository.findAll()
+                .stream()
+                .filter(
+                        progressLog -> progressLog.getInternshipId().internshipId().equals(intershipId)
+                ).toList();
+
         String action = "viewed_progress_overview";
         this.activityService.createActivity(intershipId, action);
-        return progressLogRepository.findProgressLogsByInternship(intershipId);
+        return progressLogs;
     }
 
     public ProgressLog createNewProgressLog(@Valid NewProgressLog newProgressLog) {
