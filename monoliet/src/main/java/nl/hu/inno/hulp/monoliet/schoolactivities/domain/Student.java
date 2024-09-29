@@ -48,8 +48,8 @@ public class Student {
         }
     }
 
-    public void addStage(Stage stage) {
-        this.stages.add(stage);
+    public void addStage(Internship stage) {
+        this.internships.add(stage);
     }
 
     public Internship getInternship(Long internshipId) {
