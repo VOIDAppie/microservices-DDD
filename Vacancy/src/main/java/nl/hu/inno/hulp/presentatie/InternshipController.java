@@ -74,7 +74,7 @@ public class InternshipController {
             Internship internship = this.internshipService.startNewInternship(
                     vacancyId, studentIdRequest.getStudentId()
             );
-            return new InternshipResponse(internship.getNaam(), internship.getDescription(), internship.getSchoolId());
+            return new InternshipResponse(internship.getId(), internship.getNaam(), internship.getDescription(), internship.getSchoolId());
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
@@ -116,6 +116,7 @@ public class InternshipController {
         try {
             return this.internshipService.getAllInternships().stream()
                     .map(internship -> new InternshipResponse(
+                            internship.getId(),
                             internship.getNaam(),
                             internship.getDescription(),
                             internship.getSchoolId()
