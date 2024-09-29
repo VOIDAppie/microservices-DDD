@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp.monoliet.internship_approvement_process;
 
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Client;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.CommitteeMember;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.Proposal;
@@ -16,6 +17,7 @@ public class ProposalSignedAndApprovedTest {
     private Student intern;
     private CommitteeMember committeeMember;
     private Client client;
+    private Vacancy vacancy;
 
     //https://www.digitalocean.com/community/tutorials/mockito-tutorial tutorial for using mockito as mockups
     @BeforeEach //setup to create new variables for each test
@@ -23,7 +25,8 @@ public class ProposalSignedAndApprovedTest {
         intern = mock(Student.class); // Mocking Intern object
         committeeMember = mock(CommitteeMember.class); // Mocking CommitteeMember object
         client = mock(Client.class); // Mocking Client object
-        proposal = new Proposal("Test Proposal", "Test Description", intern); // Initializing proposal
+        vacancy = mock(Vacancy.class);
+        proposal = new Proposal("Test Proposal", "Test Description", intern, vacancy); // Initializing proposal
     }
 
     @Test

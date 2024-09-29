@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain;
 
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 import nl.hu.inno.hulp.monoliet.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
 
@@ -26,13 +27,16 @@ public class Proposal {
     @ManyToOne
     private Client client;
 
+    @ManyToOne
+    private Vacancy vacancy;
+
     private LocalDateTime studentSignedDate;
     private LocalDateTime clientSignedDate;
     private LocalDateTime committeeSignedDate;
 
     protected Proposal() {}
 
-    public Proposal(String title, String description, Student intern) {
+    public Proposal(String title, String description, Student intern, Vacancy vacancy) {
         this.title = title;
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
@@ -109,6 +113,10 @@ public class Proposal {
 
     public CommitteeMember getCommitteeMember() {
         return committeeMember;
+    }
+
+    public Vacancy getVacancy() {
+        return vacancy;
     }
 
     public Client getClient() {

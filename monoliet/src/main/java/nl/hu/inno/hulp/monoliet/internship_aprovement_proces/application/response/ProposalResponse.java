@@ -7,7 +7,12 @@ public record ProposalResponse(
         String status,
         String studentName,
         String committeeMemberName,
-        String clientName
+        String clientName,
+
+        Long vacancyId,
+        String vacancyName
+
+
 ) {
 
 }

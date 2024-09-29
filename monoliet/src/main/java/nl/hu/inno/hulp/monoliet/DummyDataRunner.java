@@ -75,8 +75,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Client client1 = new Client("MFF", "@");
         Client client2 = new Client("BAS", "@");
 
-        Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1);
-        Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2);
+
 
         List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2));
         List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4));
@@ -96,25 +95,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
         ProgressLog progressLog1 = new ProgressLog(inter1.getId(), 1L, LocalDate.now(), "InternLog", 3);
 
-        this.committeeMemberRepository.save(commiteeMember1);
 
-        this.schoolRepository.save(school1);
-        this.schoolRepository.save(school2);
-
-        this.studentRepository.save(inter1);
-        this.studentRepository.save(inter2);
-        this.studentRepository.save(inter3);
-        this.studentRepository.save(inter4);
-
-        this.clientRepository.save(client1);
-        this.clientRepository.save(client2);
-
-
-
-        this.progressLogRepository.save(progressLog1);
-
-        this.proposalRepository.save(proposal1);
-        this.proposalRepository.save(proposal2);
 
 
 
@@ -312,11 +293,34 @@ public class DummyDataRunner implements CommandLineRunner {
         internshipCompany2.setStage(List.of(vacancy2, vacancy5));
         internshipCompany3.setStage(List.of(vacancy3, vacancy6));
 
+        Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1, vacancy1);
+        Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2, vacancy2);
+
 
         this.internshipRepository.save(internshipCompany1);
         this.internshipRepository.save(internshipCompany2);
         this.internshipRepository.save(internshipCompany3);
         this.internshipRepository.save(internshipCompany4);
         this.internshipRepository.save(internshipCompany5);
+
+        this.committeeMemberRepository.save(commiteeMember1);
+
+        this.schoolRepository.save(school1);
+        this.schoolRepository.save(school2);
+
+        this.studentRepository.save(inter1);
+        this.studentRepository.save(inter2);
+        this.studentRepository.save(inter3);
+        this.studentRepository.save(inter4);
+
+        this.clientRepository.save(client1);
+        this.clientRepository.save(client2);
+
+
+
+        this.progressLogRepository.save(progressLog1);
+
+        this.proposalRepository.save(proposal1);
+        this.proposalRepository.save(proposal2);
     }
 }
