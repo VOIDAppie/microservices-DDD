@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 public class InternshipService {
     private static InternshipRepository internshipRepository;
 
-    public InternshipService(InternshipRepository internshipRepository {
+    public InternshipService(InternshipRepository internshipRepository) {
         this.internshipRepository = internshipRepository;
     }
 
@@ -125,7 +125,6 @@ public class InternshipService {
         RestTemplate restTemplate = new RestTemplate();
         ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{}", Student.class);
         Student student = Objects.requireNonNull(response.getBody());
-
 
         List<Proposal> allProposals = proposalRepository.findAll();
 
