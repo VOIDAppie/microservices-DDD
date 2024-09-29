@@ -111,6 +111,7 @@ public class Vacancy {
 
         //Create a new internship based on the proposal
         Internship internship = new Internship(name, proposal.getDescription());
+        internship.setSchoolId(student.getSchool().getId());
         student.addInternship(internship);
 
         return internship;
@@ -157,6 +158,10 @@ public class Vacancy {
 
     public String getAcademic_year() {
         return academic_year;
+    }
+
+    public Internship getInternship() {
+        return internship;
     }
 
     public List<String> getWork_days() {
