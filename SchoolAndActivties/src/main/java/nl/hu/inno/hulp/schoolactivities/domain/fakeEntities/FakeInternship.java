@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.schoolactivities.domain;
+package nl.hu.inno.hulp.schoolactivities.domain.fakeEntities;
 
 public class FakeInternship {
 

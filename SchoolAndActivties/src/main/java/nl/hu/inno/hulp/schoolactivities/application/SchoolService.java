@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 
 import java.util.List;
 

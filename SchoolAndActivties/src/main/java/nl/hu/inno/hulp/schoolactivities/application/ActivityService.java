@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.data.ActivityRepository;
 import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Activity;
@@ -25,7 +26,7 @@ public class ActivityService {
         this.studentRepository = studentRepository;
     }
 
-    public void createActivity(Long studentId, String action) {
+    public ActivityResponse createActivity(Long studentId, String action) {
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new EntityNotFoundException("Student not found"));
         Activity activity = new Activity(student, action);
