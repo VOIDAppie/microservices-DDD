@@ -1,0 +1,129 @@
+package nl.hu.inno.hulp.schoolactivities.presentation;
+
+import jakarta.validation.Valid;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
+import nl.hu.inno.hulp.schoolactivities.domain.Activity;
+import nl.hu.inno.hulp.schoolactivities.domain.FakeInternship;
+import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Validated
+@RestController
+@RequestMapping("/school")
+public class SchoolController {
+
+    private final SchoolService schoolService;
+
+    // CRUD OPERATIONS
+
+    @Autowired
+    public SchoolController(SchoolService schoolService) {
+        this.schoolService = schoolService;
+    }
+
+    @PostMapping
+    public SchoolResponse createSchool(@Valid @RequestBody SchoolDTO dto) {
+        try {
+            return this.schoolService.createSchool(dto);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping("/{id}")
+    public SchoolResponse getSchool(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.getSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @PutMapping("/{id}")
+    public SchoolResponse updateSchool(@PathVariable("id") Long id, @Valid @RequestBody SchoolDTO dto) {
+        try {
+            return this.schoolService.updateSchool(id, dto);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @DeleteMapping("{id}")
+    public void deleteSchool(@PathVariable("id") Long id) {
+        try {
+            this.schoolService.deleteSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    //
+
+    @GetMapping("{id}/activities")
+    public List<Activity> getActivitiesOfSchool(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.getActivitiesOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping("{id}/internships")
+    public List<FakeInternship> getInternshipsOfSchool(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.getInternshipsOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping("{id}/internships/amount")
+    public int countInternships(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.countInternships(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping("{id}/totalbill")
+    public BillResponse totalBillOfSchool(@PathVariable("id") Long id) {
+        try {
+            return this.schoolService.totalBillOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+}
