@@ -164,4 +164,8 @@ public class Vacancy {
     public Internship getInternship() {
         return internship;
     }
+
+    public void setInternship(Internship internship) {
+        this.internship = internship;
+    }
 }

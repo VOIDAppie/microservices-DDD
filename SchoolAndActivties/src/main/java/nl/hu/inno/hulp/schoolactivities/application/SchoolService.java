@@ -75,6 +75,7 @@ public class SchoolService {
     }
 
     public int countInternships(Long id) {
+        System.out.println("Count internship service, ID = " + id);
         List<FakeInternship> allInternships = fakeInternshipRepository.getAllInternships();
         long count = allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
@@ -83,10 +84,7 @@ public class SchoolService {
     }
 
     public List<FakeInternship> getInternshipsOfSchool(Long id) {
-
         School school = this.privateGetSchool(id);
-        System.out.println("Count internship service, ID = " + id);
-        System.out.println("To String: " + school);
         return school.getInternships();
     }
 

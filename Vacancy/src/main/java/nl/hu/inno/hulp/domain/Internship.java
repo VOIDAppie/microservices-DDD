@@ -21,6 +21,8 @@ public class Internship {
         this.internshipProgress = InternshipProgress.IN_PROGRESS;
     }
 
+
+
     protected Internship() {
 
     }
