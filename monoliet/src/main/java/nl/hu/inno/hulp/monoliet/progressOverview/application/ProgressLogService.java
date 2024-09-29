@@ -62,7 +62,7 @@ public class ProgressLogService {
                 .filter(
                         internship -> internship.getId().equals(internshipId)
                 ).findFirst();
-        return internshipOptional.map(internship -> new InternshipId(internship.getId()));
+        return internshipOptional.map(internship -> new InternshipId(internship.getId(), internship.getStudentId()));
     }
 
     private Optional<ProgressLog> findProgressLogById(Long id) {
@@ -83,8 +83,13 @@ public class ProgressLogService {
             if (updatedProgressLog.hoursSpent() != null){
                 oldProgressLog.overwriteHoursSpent(updatedProgressLog.hoursSpent());
             }
+
             String action = "updated_progress_overview";
-            this.activityService.createActivity(progressLogOptional.get().getInternId(), action);
+            this.activityService.createActivity(
+                    progressLogOptional.get().getInternshipId().StudentId(),
+                    action
+            );
+
             return progressLogRepository.save(oldProgressLog);
         } else {
             throw new RuntimeException("log not found");//TODO: make more specific exceptions

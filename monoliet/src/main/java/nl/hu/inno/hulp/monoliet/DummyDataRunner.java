@@ -94,7 +94,7 @@ public class DummyDataRunner implements CommandLineRunner {
             s.setSchool(school2);
         }
 
-        ProgressLog progressLog1 = new ProgressLog(new InternshipId(1L), LocalDate.now(), "InternLog", 3);
+        ProgressLog progressLog1 = new ProgressLog(new InternshipId(1L, inter1.getId()), LocalDate.now(), "InternLog", 3);
 
 
 
