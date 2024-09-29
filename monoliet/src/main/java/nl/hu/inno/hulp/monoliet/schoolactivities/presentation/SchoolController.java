@@ -1,12 +1,13 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
-import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
-import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
 import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
+import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
+
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.response.SchoolResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -30,7 +31,7 @@ public class SchoolController {
     }
 
     @PostMapping
-    public School createSchool(@Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse createSchool(@Valid @RequestBody SchoolDTO dto) {
         try {
             return this.schoolService.createSchool(dto);
         } catch (Exception exception) {
@@ -42,7 +43,7 @@ public class SchoolController {
     }
 
     @GetMapping("/{id}")
-    public School getSchool(@PathVariable("id") Long id) {
+    public SchoolResponse getSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.getSchool(id);
         } catch (Exception exception) {
@@ -54,7 +55,7 @@ public class SchoolController {
     }
 
     @PutMapping("/{id}")
-    public School updateSchool(@PathVariable("id") Long id, @Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse updateSchool(@PathVariable("id") Long id, @Valid @RequestBody SchoolDTO dto) {
         try {
             return this.schoolService.updateSchool(id, dto);
         } catch (Exception exception) {

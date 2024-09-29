@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.schoolactivities.dto;
+package nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;

@@ -17,7 +17,7 @@ public class Proposal {
     @Enumerated(EnumType.STRING)
     private ProposalStatus status;
 
-    @ManyToOne
+    @ManyToOne()
     private Student intern;
 
     @ManyToOne

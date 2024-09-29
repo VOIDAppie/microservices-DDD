@@ -102,7 +102,7 @@ public class School {
         return adress;
     }
 
-    public List<Internship> getStages() {
+    public List<Internship> getInternships() {
         return internships;
     }
 
@@ -113,4 +113,6 @@ public class School {
     public List<Activity> getActivities() {
         return activities;
     }
+
+
 }
