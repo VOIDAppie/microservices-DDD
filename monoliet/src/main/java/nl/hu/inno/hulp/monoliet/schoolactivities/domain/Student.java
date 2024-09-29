@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 
 import java.util.List;
 
@@ -19,7 +20,7 @@ public class Student {
     private School school;
 
     @OneToMany(cascade = CascadeType.ALL)
-    private List<FakeInternship> internships;
+    private List<Internship> internships;
 
     public Student() {
     }
