@@ -1,11 +1,10 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
 
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.presentation.Response.BillResponse;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.response.SchoolResponse;
