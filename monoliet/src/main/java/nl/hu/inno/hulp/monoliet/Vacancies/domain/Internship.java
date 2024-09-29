@@ -17,6 +17,7 @@ public class Internship {
     public Internship(String naam, String description) {
         this.naam = naam;
         this.description = description;
+        this.internshipProgress = InternshipProgress.IN_PROGRESS;
     }
 
     protected Internship() {

@@ -2,7 +2,10 @@ package nl.hu.inno.hulp.monoliet.Vacancies.presentatie;
 
 import nl.hu.inno.hulp.monoliet.Vacancies.application.DTO.*;
 import nl.hu.inno.hulp.monoliet.Vacancies.application.InternshipService;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
 import nl.hu.inno.hulp.monoliet.Vacancies.domain.InternshipCompany;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.exceptions.InternshipCreationException;
 import nl.hu.inno.hulp.monoliet.Vacancies.domain.exceptions.StageBedrijfCouldNotBeCreated;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +16,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/internship")
+@RequestMapping("/vacancy")
 public class InternshipController {
 
     private final InternshipService internshipService;
@@ -23,7 +26,7 @@ public class InternshipController {
     }
 
     @PostMapping
-    public InternshipCompanyResponse createStageBedrijf(@RequestBody CompanyRequest companyRequest) {
+    public InternshipCompanyResponse createCompany(@RequestBody CompanyRequest companyRequest) {
         try {
             InternshipCompany internshipCompany = this.internshipService.createCompany(companyRequest.getName(),
                     companyRequest.getStreetName(), companyRequest.getStreetNumber(), companyRequest.getCountry(),
@@ -36,11 +39,54 @@ public class InternshipController {
         }
     }
 
-    @GetMapping("/{id}")
-    public InternshipCompany findStageBedrijfById(@PathVariable Long id) {
+    @PostMapping("/{companyId}")
+    public VacancyResponse createVacancy(@PathVariable Long companyId, @RequestBody VacancyRequest vacancyRequest) {
         try {
-            Optional<InternshipCompany> stageBedrijfOptional = this.internshipService.getStageBedrijfById(id);
-            return stageBedrijfOptional.orElseThrow(() -> new RuntimeException("stage bedrijf not found"));
+            Vacancy vacancy = this.internshipService.createVacancy(
+                    companyId,
+                    vacancyRequest.getName(),
+                    vacancyRequest.getVacancyType(),
+                    vacancyRequest.getStartInternship(),
+                    vacancyRequest.getFinishInternship(),
+                    vacancyRequest.getTrainingStructure(),
+                    vacancyRequest.getCourse(),
+                    vacancyRequest.getHU_semester(),
+                    vacancyRequest.getICT_major(),
+                    vacancyRequest.getAcademic_year()
+            );
+
+            return new VacancyResponse(vacancy.getId(), vacancy.getName());
+
+        } catch (StageBedrijfCouldNotBeCreated exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
+            );
+        }
+    }
+
+    @PostMapping("/{vacancyId}/internship") InternshipResponse startNewInternship(
+            @PathVariable Long vacancyId,
+            @RequestBody StudentIdRequest studentIdRequest
+    ) {
+        try {
+            Internship internship = this.internshipService.startNewInternship(
+                    vacancyId, studentIdRequest.getStudentId()
+            );
+            return new InternshipResponse(internship.getNaam(), internship.getDescription());
+        } catch (StageBedrijfCouldNotBeCreated exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
+            );
+        } catch (InternshipCreationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @GetMapping("/{id}")
+    public InternshipCompany findCompanyById(@PathVariable Long id) {
+        try {
+            Optional<InternshipCompany> companyOptional = this.internshipService.getCompanyById(id);
+            return companyOptional.orElseThrow(() -> new RuntimeException("company not found"));
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
@@ -49,9 +95,9 @@ public class InternshipController {
     }
 
     @GetMapping("/company")
-    public List<InternshipCompanyResponse> getAllInternships() {
+    public List<InternshipCompanyResponse> getAllCompanies() {
         try {
-            return this.internshipService.getAllStageBedrijf().stream()
+            return this.internshipService.getAllCompanies().stream()
                     .map(internshipCompany -> new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName()))
                     .collect(Collectors.toList());
         } catch (RuntimeException exception) {
@@ -64,16 +110,14 @@ public class InternshipController {
     }
 
     @GetMapping
-    public List<InternshipResponse> getFilteredInternships(
-            @RequestBody InternshipFilterRequest internshipFilterRequest
+    public List<VacancyRequest> getFilteredInternships(
+            @RequestBody VacancyFilterRequest vacancyFilterRequest
     ) {
         try {
-            return this.internshipService.getFileterdInternships(internshipFilterRequest).stream()
-                    .map(internship -> new InternshipResponse(
+            return this.internshipService.getFilteredVacancies(vacancyFilterRequest).stream()
+                    .map(internship -> new VacancyRequest(
                             internship.getId(),
                             internship.getName(),
-                            internship.getInternshipCompany(),
-                            internship.getInternshipTask().getNaam(),
                             internship.getVacancyType(),
                             internship.getStartInternship(),
                             internship.getFinishInternship(),
