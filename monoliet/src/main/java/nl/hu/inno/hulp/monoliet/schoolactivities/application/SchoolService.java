@@ -3,7 +3,7 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.application;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.*;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
-import nl.hu.inno.hulp.monoliet.schoolactivities.dto.SchoolDTO;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.exception.SchoolNotFoundException;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.application.InternshipService;
 import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
@@ -17,7 +17,6 @@ import org.springframework.validation.annotation.Validated;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Validated
 @Service

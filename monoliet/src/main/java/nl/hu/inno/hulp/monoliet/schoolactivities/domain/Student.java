@@ -30,6 +30,24 @@ public class Student {
         this.email = email;
     }
 
+    public Student(String name, String email, School school) {
+        this.name = name;
+        this.email = email;
+        this.school = school;
+    }
+
+    public void updateStudent(String name, String email, School school) {
+        if (name != null && !name.isEmpty()) {
+            this.name = name;
+        }
+        if (email != null && !email.isEmpty()) {
+            this.email = email;
+        }
+        if (school != null) {
+            this.school = school;
+        }
+    }
+
     public void addStage(Stage stage) {
         this.stages.add(stage);
     }
