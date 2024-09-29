@@ -11,14 +11,13 @@ import nl.hu.inno.hulp.monoliet.progressOverview.domain.ProgressLog;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Adress;
-import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Student;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.data.InternshipRepository;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.ContactPersoon;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipCompany;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.InternshipTask;
-import nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Stage;
+import nl.hu.inno.hulp.monoliet.Vacancies.data.InternshipRepository;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.ContactPersoon;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.InternshipCompany;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -58,8 +57,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        List<Internship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
-        List<Internship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Internship(), new Internship()));
+        List<Internship> internshipsForSchool1 = new ArrayList<>(Arrays.asList(new Internship("name", "desc"), new Internship("name", "desc")));
+        List<Internship> internshipsForSchool2 = new ArrayList<>(Arrays.asList(new Internship("name", "desc"), new Internship("name", "desc")));
 
 //        Student student1 = new Student();
 //        Student student2 = new Student();
@@ -137,7 +136,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
 
         //Addressen
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress1 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress1 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress1.setData(
                 "Eerste van Swindenstraat",
                 505,
@@ -146,7 +145,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress2 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress2 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress2.setData(
                 "Emmastraat",
                 1,
@@ -155,7 +154,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "9722 EW"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress3 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress3 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress3.setData(
                 "IJmeerdijk",
                 4,
@@ -164,7 +163,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1361 AA"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress4 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress4 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress4.setData(
                 "Eerste van Swindenstraat",
                 505,
@@ -173,7 +172,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress adress5 = new nl.hu.inno.hulp.monoliet.stagebedrijvencontactpersonenbeheren.domain.Adress();
+        nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress adress5 = new nl.hu.inno.hulp.monoliet.Vacancies.domain.Adress();
         adress5.setData(
                 "Eerste van Swindenstraat",
                 505,
@@ -182,37 +181,32 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1");
-        internshipCompany1.setAdress(adress1);
+        InternshipCompany internshipCompany1 = new InternshipCompany("bedrijf1", adress1);
         internshipCompany1.setContactPersoon(contactPersoon1);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2");
-        internshipCompany2.setAdress(adress2);
+        InternshipCompany internshipCompany2 = new InternshipCompany("bedrijf2", adress2);
         internshipCompany2.setContactPersoon(contactPersoon2);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3");
-        internshipCompany3.setAdress(adress3);
+        InternshipCompany internshipCompany3 = new InternshipCompany("bedrijf3", adress3);
         internshipCompany3.setContactPersoon(contactPersoon3);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4");
-        internshipCompany4.setAdress(adress4);
+        InternshipCompany internshipCompany4 = new InternshipCompany("bedrijf4", adress4);
         internshipCompany4.setContactPersoon(contactPersoon4);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5");
-        internshipCompany5.setAdress(adress5);
+        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5", adress5);
         internshipCompany5.setContactPersoon(contactPersoon5);
         internshipCompany1.setStage(new ArrayList<>());
 
-        InternshipTask internshipTask1 = new InternshipTask("opdracht1", "beschrijving");
-        InternshipTask internshipTask2 = new InternshipTask("opdracht2", "beschrijving");
-        InternshipTask internshipTask3 = new InternshipTask("opdracht3", "beschrijving");
-        InternshipTask internshipTask4 = new InternshipTask("opdracht4", "beschrijving");
-        InternshipTask internshipTask5 = new InternshipTask("opdracht5", "beschrijving");
-        InternshipTask internshipTask6 = new InternshipTask("opdracht6", "beschrijving");
+        Internship internship1 = new Internship("opdracht1", "beschrijving");
+        Internship internship2 = new Internship("opdracht2", "beschrijving");
+        Internship internship3 = new Internship("opdracht3", "beschrijving");
+        Internship internship4 = new Internship("opdracht4", "beschrijving");
+        Internship internship5 = new Internship("opdracht5", "beschrijving");
+        Internship internship6 = new Internship("opdracht6", "beschrijving");
 
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Amsterdam"));
         calendar.set(2024, Calendar.SEPTEMBER, 1, 9, 0, 0);
@@ -223,10 +217,10 @@ public class DummyDataRunner implements CommandLineRunner {
         calendar.set(Calendar.MILLISECOND, 0);
         Date endDate = calendar.getTime();
 
-        Stage stage1 = new Stage();
-        stage1.setData(
+        Vacancy vacancy1 = new Vacancy();
+        vacancy1.setData(
                 "stage1",
-                internshipTask1,
+                internship1,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -238,10 +232,10 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday")
         );
 
-        Stage stage2 = new Stage();
-        stage2.setData(
+        Vacancy vacancy2 = new Vacancy();
+        vacancy2.setData(
                 "stage2",
-                internshipTask2,
+                internship2,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -253,10 +247,10 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday", "wednesday")
         );
 
-        Stage stage3 = new Stage();
-        stage3.setData(
+        Vacancy vacancy3 = new Vacancy();
+        vacancy3.setData(
                 "stage3",
-                internshipTask3,
+                internship3,
                 "vacancyType3",
                 startDate,
                 endDate,
@@ -268,10 +262,10 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("friday", "saturday", "sunday")
         );
 
-        Stage stage4 = new Stage();
-        stage4.setData(
+        Vacancy vacancy4 = new Vacancy();
+        vacancy4.setData(
                 "stage4",
-                internshipTask4,
+                internship4,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -283,10 +277,10 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday")
         );
 
-        Stage stage5 = new Stage();
-        stage5.setData(
+        Vacancy vacancy5 = new Vacancy();
+        vacancy5.setData(
                 "stage5",
-                internshipTask5,
+                internship5,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -298,10 +292,10 @@ public class DummyDataRunner implements CommandLineRunner {
                 Arrays.asList("monday", "tuesday", "wednesday")
         );
 
-        Stage stage6 = new Stage();
-        stage6.setData(
+        Vacancy vacancy6 = new Vacancy();
+        vacancy6.setData(
                 "stage6",
-                internshipTask6,
+                internship6,
                 "vacancyType3",
                 startDate,
                 endDate,
@@ -314,9 +308,9 @@ public class DummyDataRunner implements CommandLineRunner {
         );
 
 
-        internshipCompany1.setStage(List.of(stage1, stage4));
-        internshipCompany2.setStage(List.of(stage2, stage5));
-        internshipCompany3.setStage(List.of(stage3, stage6));
+        internshipCompany1.setStage(List.of(vacancy1, vacancy4));
+        internshipCompany2.setStage(List.of(vacancy2, vacancy5));
+        internshipCompany3.setStage(List.of(vacancy3, vacancy6));
 
 
         this.internshipRepository.save(internshipCompany1);

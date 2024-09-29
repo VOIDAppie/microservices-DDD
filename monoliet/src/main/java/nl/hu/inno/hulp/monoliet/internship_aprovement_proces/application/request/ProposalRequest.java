@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.monoliet.internship_aprovement_proces.application.reques
 public record ProposalRequest(
         String title,
         String description,
-        Long studentId
+        Long studentId,
+        Long internshipId
 ) {
 }

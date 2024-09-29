@@ -1,10 +1,8 @@
 package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskRequest;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.InternshipTaskResponse;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.StageRequest;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
+
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
@@ -18,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Validated
 @RestController
@@ -127,57 +124,6 @@ public class SchoolController {
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,
-                    exception.getMessage()
-            );
-        }
-    }
-    @PostMapping("{id}/internship")
-    public School addInternshipToStudent(@PathVariable Long id, @RequestBody StageRequest stageRequest) {
-        try {
-            return this.schoolService.addStageToStudent(id, stageRequest.getId());
-        } catch (RuntimeException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.
-                            NOT_FOUND,
-                    exception.getMessage()
-            );
-        }
-    }
-
-    @PutMapping("{id}/internship")
-    public School updateFlowDescriptionStudent(@PathVariable Long id, @RequestBody InternshipTaskRequest internshipTaskRequest) {
-        try {
-            return this.schoolService.updateFlowDescriptionStudent(
-                    id,
-                    internshipTaskRequest.getInternshipId(),
-                    internshipTaskRequest.getFlowDescriptionStudent(),
-                    internshipTaskRequest.getFlowDescriptionAssessor(),
-                    internshipTaskRequest.getInternshipProgress()
-            );
-        } catch (RuntimeException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.
-                            NOT_FOUND,
-                    exception.getMessage()
-            );
-        }
-    }
-
-    @GetMapping("{id}/internship")
-    public List<InternshipTaskResponse> getAllStudentInternships(@PathVariable Long id) {
-        try {
-            return this.schoolService.getAllInternships(id).stream()
-                    .map(internship -> new InternshipTaskResponse(
-                            internship.getNaam(),
-                            internship.getDescription(),
-                            internship.getFlowDescriptionStudent(),
-                            internship.getFlowDescriptionAssessor(),
-                            internship.getInternshipProgress()
-                    )).collect(Collectors.toList());
-        } catch (RuntimeException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.
-                            NOT_FOUND,
                     exception.getMessage()
             );
         }

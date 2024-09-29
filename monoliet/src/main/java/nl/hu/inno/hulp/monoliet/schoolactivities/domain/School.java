@@ -2,6 +2,8 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Internship;
+import nl.hu.inno.hulp.monoliet.Vacancies.domain.Vacancy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,7 +86,7 @@ public class School {
         return this.internships.size();
     }
 
-    public void removeInternship(Internship internship) {
+    public void removeInternship(Vacancy internship) {
         this.internships.remove(internship);
     }
 
@@ -100,7 +102,7 @@ public class School {
         return adress;
     }
 
-    public List<Internship> getInternships() {
+    public List<Internship> getStages() {
         return internships;
     }
 
