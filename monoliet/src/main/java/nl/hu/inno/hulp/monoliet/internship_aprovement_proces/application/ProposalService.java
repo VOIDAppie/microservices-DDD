@@ -56,7 +56,9 @@ public class ProposalService {
         String action = "Submit_proposal";
         activityService.createActivity(proposalRequest.studentId(),action);
 
-        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern);
+        Vacancy vacancy = internship.get();
+
+        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
     }
@@ -123,7 +125,9 @@ public class ProposalService {
                 proposal.getStatus().name(),
                 proposal.getIntern().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
-                proposal.getClient() != null ? proposal.getClient().getName() :null
+                proposal.getClient() != null ? proposal.getClient().getName() :null,
+                proposal.getVacancy().getId(),
+                proposal.getVacancy().getName()
         );
     }
 
