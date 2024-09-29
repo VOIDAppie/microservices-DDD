@@ -77,7 +77,7 @@ public class InternshipService {
     }
 
 //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
-    public Optional<Vacancy> getInternshipById(Long vacancyId) {
+    public Optional<Vacancy> getVacancyById(Long vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
             Optional<Vacancy> vacancyOptional = company.getVacancies().stream()

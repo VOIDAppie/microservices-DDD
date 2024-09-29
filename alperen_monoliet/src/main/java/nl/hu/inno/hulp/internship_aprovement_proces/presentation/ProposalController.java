@@ -19,11 +19,11 @@ public class ProposalController {
     @Autowired
     private ProposalService proposalService;
 //https://www.baeldung.com/spring-response-entity looked up how the ResponseEntity class actually works
-//    @PostMapping("/submit")
-//    public ResponseEntity<ProposalResponse> submitProposal(@RequestBody ProposalRequest proposalRequest) {
-//        ProposalResponse proposalResponse = proposalService.submitProposal(proposalRequest);
-//        return ResponseEntity.status(HttpStatus.CREATED).body(proposalResponse);
-//    }
+    @PostMapping("/submit")
+    public ResponseEntity<ProposalResponse> submitProposal(@RequestBody ProposalRequest proposalRequest) {
+        ProposalResponse proposalResponse = proposalService.submitProposal(proposalRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(proposalResponse);
+    }
 
     //https://www.baeldung.com/spring-pathvariable tutorial for the pathvariable
     @PostMapping("/{id}/approve")

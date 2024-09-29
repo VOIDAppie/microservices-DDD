@@ -3,10 +3,16 @@ package nl.hu.inno.hulp.internship_aprovement_proces.data.RestCalls;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.fake_repositories.ReadOnlyActivityServiceRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities.FakeActivityResponse;
 import org.springframework.context.annotation.Primary;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 @Primary
@@ -16,7 +22,16 @@ public class RestActivityRepository implements ReadOnlyActivityServiceRepository
 
     @Override
     public Optional<FakeActivityResponse> createActivity(Long studentId, String action) {
-        ResponseEntity<FakeActivityResponse> response = this.restTemplate.getForEntity("http://localhost:8081/activity", FakeActivityResponse.class);
+        Map<String, Object> requestBody = new HashMap<>();
+        requestBody.put("studentId", studentId);
+        requestBody.put("activity", action);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<Map<String, Object>> requestEntity = new HttpEntity<>(requestBody, headers);
+        System.out.println(Objects.requireNonNull(requestEntity.getBody()).get("studentId") + " - " + requestEntity.getBody().get("action"));
+        ResponseEntity<FakeActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081/activity", requestEntity,FakeActivityResponse.class);
         if (response.getStatusCode().is2xxSuccessful()) {
             return Optional.of(response.getBody());
         } else {

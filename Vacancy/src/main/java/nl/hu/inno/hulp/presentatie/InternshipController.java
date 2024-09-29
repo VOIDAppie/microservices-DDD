@@ -40,6 +40,18 @@ public class InternshipController {
         }
     }
 
+    @GetMapping("/{vacancyId}")
+    public VacancyResponse getVacancy(@PathVariable Long vacancyId) {
+        try {
+            Optional<Vacancy> vacancy = Optional.of(internshipService.getVacancyById(vacancyId).get());
+            return new VacancyResponse(vacancy.get().getId(), vacancy.get().getName());
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
+            );
+        }
+    }
+
     @PostMapping("/{companyId}")
     public VacancyResponse createVacancy(@PathVariable Long companyId, @RequestBody VacancyRequest vacancyRequest) {
         try {
@@ -84,7 +96,7 @@ public class InternshipController {
         }
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/company/{id}")
     public InternshipCompany findCompanyById(@PathVariable Long id) {
         try {
             Optional<InternshipCompany> companyOptional = this.internshipService.getCompanyById(id);
@@ -129,7 +141,7 @@ public class InternshipController {
         }
     }
 
-    @GetMapping
+    @GetMapping("/filtered")
     public List<VacancyRequest> getFilteredInternships(
             @RequestBody VacancyFilterRequest vacancyFilterRequest
     ) {

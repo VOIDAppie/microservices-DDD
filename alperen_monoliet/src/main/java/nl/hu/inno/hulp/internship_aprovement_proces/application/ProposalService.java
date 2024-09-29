@@ -28,46 +28,48 @@ public class ProposalService {
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
     private final ClientRepository clientRepository;
-    private final RestActivityRepository activityService;
-    private final RestInternshipRepository internshipService;
+    private final RestActivityRepository restActivityRepository;
+    private final RestInternshipRepository restInternshipRepository;
 
-    public ProposalService(ProposalRepository proposalRepository, ReadOnlyStudentRepository readOnlyStudentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, RestActivityRepository activityService, ClientRepository clientRepository, RestInternshipRepository internshipService) {
+    public ProposalService(ProposalRepository proposalRepository, ReadOnlyStudentRepository readOnlyStudentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, RestActivityRepository restActivityRepository, ClientRepository clientRepository, RestInternshipRepository restInternshipRepository) {
 
         this.proposalRepository = proposalRepository;
         this.readOnlyStudentRepository = readOnlyStudentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
-        this.activityService = activityService;
+        this.restActivityRepository = restActivityRepository;
         this.clientRepository = clientRepository;
-        this.internshipService = internshipService;
+        this.restInternshipRepository = restInternshipRepository;
     }
 
     //submitting a proposal
-//    public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-//        Long internshipId = proposalRequest.internshipId();
-//        Optional<FakeVacancy> internship = internshipService.getInternshipById(internshipId);
-//        if (internship.isEmpty()) {
-//            throw new InternshipNotFoundException("Internship not found with ID: " + internshipId);
-//        }
-//        FakeStudent intern = readOnlyStudentRepository.findStudentById(proposalRequest.studentId())
-//                .orElseThrow(() -> new StudentNotFoundException("Intern not found"));
-//
-//        String action = "Submit_proposal";
-//        activityService.createActivity(proposalRequest.studentId(),action);
-//
-//        FakeVacancy vacancy = internship.get();
-//
-//        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern, vacancy);
-//        Proposal savedProposal = proposalRepository.save(proposal);
-//        return mapToProposalResponse(savedProposal);
-//    }
+    public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
+        Long internshipId = proposalRequest.internshipId();
+        System.out.println("service submit proposal: ID " + internshipId);
+        Optional<FakeVacancy> optionalVacancy = restInternshipRepository.getVacancyById(internshipId);
+        if (optionalVacancy.isEmpty()) {
+            throw new InternshipNotFoundException("Vacancy not found with ID: " + internshipId);
+        }
+        FakeStudent intern = readOnlyStudentRepository.findStudentById(proposalRequest.studentId())
+                .orElseThrow(() -> new StudentNotFoundException("Intern not found"));
+
+
+        String action = "Submit_proposal";
+        restActivityRepository.createActivity(proposalRequest.studentId(),action);
+
+        FakeVacancy vacancy = optionalVacancy.get();
+        System.out.println("Vacancy: " + vacancy.getId());
+        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern, vacancy);
+        Proposal savedProposal = proposalRepository.save(proposal);
+        return mapToProposalResponse(savedProposal);
+    }
     // approving a proposal, done with the committee-member
     public ProposalResponse approveProposal(Long proposalId, ApprovalRequest approvalRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
 
         String action = "Approve_proposal";
-        activityService.createActivity(proposal.getIntern().getId(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -101,7 +103,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        activityService.createActivity(proposal.getIntern().getId(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }

@@ -16,4 +16,12 @@ public class FakeVacancy {
     public String getTitle() {
         return title;
     }
+
+    @Override
+    public String toString() {
+        return "FakeVacancy{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                '}';
+    }
 }

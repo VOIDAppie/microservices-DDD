@@ -41,6 +41,7 @@ public class Proposal {
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
         this.intern = intern;
+        this.vacancy = vacancy;
     }
     // goedkeuren van de proposal
     public void approve(CommitteeMember committeeMember) {
@@ -150,4 +151,6 @@ public class Proposal {
                 ", committeeSignedDate=" + committeeSignedDate +
                 '}';
     }
+
+
 }
