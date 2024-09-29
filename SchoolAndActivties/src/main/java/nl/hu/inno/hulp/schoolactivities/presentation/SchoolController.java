@@ -105,6 +105,7 @@ public class SchoolController {
 
     @GetMapping("{id}/internships/amount")
     public int countInternships(@PathVariable("id") Long id) {
+        System.out.println("Count internship controller");
         try {
             return this.schoolService.countInternships(id);
         } catch (Exception exception) {

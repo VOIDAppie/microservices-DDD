@@ -113,5 +113,10 @@ public class School {
         return activities;
     }
 
-
+    @Override
+    public String toString() {
+        return "School{" +
+                "id=" + id +
+                '}';
+    }
 }

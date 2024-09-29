@@ -83,7 +83,10 @@ public class SchoolService {
     }
 
     public List<FakeInternship> getInternshipsOfSchool(Long id) {
+
         School school = this.privateGetSchool(id);
+        System.out.println("Count internship service, ID = " + id);
+        System.out.println("To String: " + school);
         return school.getInternships();
     }
 
