@@ -49,7 +49,7 @@ public class ProgressReviewService {
                     );
                     return this.progressReviewRepository.save(progressReview);
                 } else {
-                    throw new RuntimeException("inturn doesn't match with Log");
+                    throw new RuntimeException("intern doesn't match with Log");
                 }
             } else {
                 ProgressReview progressReview = new ProgressReview(
