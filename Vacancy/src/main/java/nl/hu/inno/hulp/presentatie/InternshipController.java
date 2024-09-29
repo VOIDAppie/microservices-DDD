@@ -84,7 +84,7 @@ public class InternshipController {
     ) {
         try {
             Internship internship = this.internshipService.startNewInternship(
-                    vacancyId, studentIdRequest.getStudentId()
+                    vacancyId, studentIdRequest.getId()
             );
             return new InternshipResponse(internship.getNaam(), internship.getDescription(), internship.getSchoolId());
         } catch (StageBedrijfCouldNotBeCreated exception) {

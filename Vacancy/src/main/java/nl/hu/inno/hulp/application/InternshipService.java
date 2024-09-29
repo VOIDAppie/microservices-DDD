@@ -43,7 +43,7 @@ public class InternshipService {
 
         return allInternships.stream()
                 .filter(stage ->
-                                (vacancyFilterRequest.getName() == null || stage.getName().contains(vacancyFilterRequest.getName())) &&
+                        (vacancyFilterRequest.getName() == null || stage.getName().contains(vacancyFilterRequest.getName())) &&
                                 (vacancyFilterRequest.getInternshipTaskName() == null || stage.getInternshipTask().getNaam().contains(vacancyFilterRequest.getInternshipTaskName())) &&
                                 (vacancyFilterRequest.getVacancyType() == null || stage.getVacancyType().equals(vacancyFilterRequest.getVacancyType())) &&
                                 (vacancyFilterRequest.getStartInternship() == null || !stage.getStartInternship().before(vacancyFilterRequest.getStartInternship())) &&
@@ -76,7 +76,7 @@ public class InternshipService {
         return vacancy;
     }
 
-//checken of Vacancy bestaat, op internet gezocht hoe streams werken.
+    //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
     public Optional<Vacancy> getVacancyById(Long vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
@@ -141,14 +141,11 @@ public class InternshipService {
             throw new RuntimeException("No company with the specified vacancy found");
         }
 
-        System.out.println("this is the student id in service: " + studentId);
-
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, Student.class);
+        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{id}", Student.class, studentId);
         Student student = Objects.requireNonNull(response.getBody());
 
-
-        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals", Proposal[].class);
+        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposal", Proposal[].class);
         List<Proposal> allProposals = List.of(Objects.requireNonNull(proposalResponse.getBody()));
 
         Internship internship = vacancy.createInternship(student, allProposals);
