@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.presentation;
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.StudentDTO;
+import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.response.StudentResponse;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.application.StudentService;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.School;
@@ -28,7 +29,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public Student createStudent(@Valid @RequestBody StudentDTO dto) {
+    public StudentResponse createStudent(@Valid @RequestBody StudentDTO dto) {
         try {
             return this.studentService.createStudent(dto);
         } catch (Exception exception) {
@@ -40,7 +41,7 @@ public class StudentController {
     }
 
     @GetMapping("/{id}")
-    public Student getStudent(@PathVariable("id") Long id) {
+    public StudentResponse getStudent(@PathVariable("id") Long id) {
         try {
             return this.studentService.getStudent(id);
         } catch (Exception exception) {
@@ -52,7 +53,7 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public Student updateStudent(@PathVariable("id") Long id, @Valid @RequestBody StudentDTO dto) {
+    public StudentResponse updateStudent(@PathVariable("id") Long id, @Valid @RequestBody StudentDTO dto) {
         try {
             return this.studentService.updateStudent(id, dto);
         } catch (Exception exception) {
