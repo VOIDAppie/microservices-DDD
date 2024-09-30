@@ -43,7 +43,7 @@ public class InternshipService {
 
         return allInternships.stream()
                 .filter(stage ->
-                                (vacancyFilterRequest.getName() == null || stage.getName().contains(vacancyFilterRequest.getName())) &&
+                        (vacancyFilterRequest.getName() == null || stage.getName().contains(vacancyFilterRequest.getName())) &&
                                 (vacancyFilterRequest.getInternshipTaskName() == null || stage.getInternshipTask().getNaam().contains(vacancyFilterRequest.getInternshipTaskName())) &&
                                 (vacancyFilterRequest.getVacancyType() == null || stage.getVacancyType().equals(vacancyFilterRequest.getVacancyType())) &&
                                 (vacancyFilterRequest.getStartInternship() == null || !stage.getStartInternship().before(vacancyFilterRequest.getStartInternship())) &&
@@ -76,8 +76,8 @@ public class InternshipService {
         return vacancy;
     }
 
-//checken of Vacancy bestaat, op internet gezocht hoe streams werken.
-    public Optional<Vacancy> getInternshipById(Long vacancyId) {
+    //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
+    public Optional<Vacancy> getVacancyById(Long vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
             Optional<Vacancy> vacancyOptional = company.getVacancies().stream()

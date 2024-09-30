@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.schoolactivities.FakeInternshipRepository;
+import nl.hu.inno.hulp.schoolactivities.RestFakeInternshipRepository;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
@@ -22,12 +22,12 @@ public class SchoolService {
 
     private final SchoolRepository schoolRepository;
 
-    private final FakeInternshipRepository fakeInternshipRepository;
+    private final RestFakeInternshipRepository restFakeInternshipRepository;
 
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository, FakeInternshipRepository fakeInternshipRepository) {
+    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository) {
         this.schoolRepository = schoolRepository;
-        this.fakeInternshipRepository = fakeInternshipRepository;
+        this.restFakeInternshipRepository = restFakeInternshipRepository;
     }
 
     public SchoolResponse createSchool(SchoolDTO dto) {
@@ -75,8 +75,8 @@ public class SchoolService {
     }
 
     public int countInternships(Long id) {
-        System.out.println("Count internship service, ID = " + id);
-        List<FakeInternship> allInternships = fakeInternshipRepository.getAllInternships();
+        School school = privateGetSchool(id);
+        List<FakeInternship> allInternships = restFakeInternshipRepository.getAllInternships();
         long count = allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .count();

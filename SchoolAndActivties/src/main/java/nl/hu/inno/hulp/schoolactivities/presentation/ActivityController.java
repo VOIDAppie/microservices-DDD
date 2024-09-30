@@ -28,6 +28,7 @@ public class ActivityController {
     @PostMapping
     public ActivityResponse createActivity(@Valid @RequestBody ActivityDTO dto) {
         try {
+            System.out.println(dto.activity() + " - " + dto.studentId());
             return this.activityService.createActivity(dto.studentId(), dto.activity());
         } catch (Exception exception) {
             throw new ResponseStatusException(
