@@ -84,7 +84,7 @@ public class SchoolService {
     }
 
     public List<FakeInternship> getInternshipsOfSchool(Long id) {
-        List<FakeInternship> allInternships = fakeInternshipRepository.getAllInternships();
+        List<FakeInternship> allInternships = restFakeInternshipRepository.getAllInternships();
         List<FakeInternship> internshipsOfSchool = allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .toList();

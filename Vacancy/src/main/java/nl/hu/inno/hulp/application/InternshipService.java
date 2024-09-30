@@ -142,7 +142,7 @@ public class InternshipService {
         }
 
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{id}", Student.class, studentId);
+        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, Student.class, studentId);
         Student student = Objects.requireNonNull(response.getBody());
 
         ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposal", Proposal[].class);
