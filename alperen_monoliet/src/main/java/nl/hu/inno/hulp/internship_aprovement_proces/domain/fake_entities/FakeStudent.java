@@ -10,6 +10,7 @@ public class FakeStudent {
     }
 
     public FakeStudent(Long student_id, String name, String email) {
+        this.student_id = student_id;
         this.name = name;
         this.email = email;
     }
