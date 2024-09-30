@@ -145,7 +145,7 @@ public class InternshipService {
         ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/{id}", Student.class, studentId);
         Student student = Objects.requireNonNull(response.getBody());
 
-        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposal", Proposal[].class);
+        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals/alllogs", Proposal[].class);
         List<Proposal> allProposals = List.of(Objects.requireNonNull(proposalResponse.getBody()));
 
         Internship internship = vacancy.createInternship(student, allProposals);
