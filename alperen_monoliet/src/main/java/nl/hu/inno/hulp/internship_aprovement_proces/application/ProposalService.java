@@ -69,7 +69,7 @@ public class ProposalService {
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
 
         String action = "Approve_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getStudent_id(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -103,7 +103,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getStudent_id(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }

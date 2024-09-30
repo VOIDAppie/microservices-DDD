@@ -4,6 +4,8 @@ public class FakeVacancy {
     private Long id;
     private String title;
 
+    protected FakeVacancy(){}
+
     public FakeVacancy(Long id, String title) {
         this.id = id;
         this.title = title;
