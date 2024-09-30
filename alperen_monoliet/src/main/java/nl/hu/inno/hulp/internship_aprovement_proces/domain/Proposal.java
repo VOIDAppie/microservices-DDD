@@ -18,7 +18,12 @@ public class Proposal {
     @Enumerated(EnumType.STRING)
     private ProposalStatus status;
 
-    @Transient
+    @AttributeOverrides({
+            @AttributeOverride(name = "id", column = @Column(name = "student_id", insertable = false, updatable = false)),
+            @AttributeOverride(name = "name", column = @Column(name = "student_name")),
+            @AttributeOverride(name = "email", column = @Column(name = "student_email"))
+    })
+    @Embedded
     private FakeStudent intern;
 
     @ManyToOne
@@ -27,7 +32,11 @@ public class Proposal {
     @ManyToOne
     private Client client;
 
-    @Transient
+    @AttributeOverrides({
+            @AttributeOverride(name = "id", column = @Column(name = "vacancy_id", insertable = false, updatable = false)),
+            @AttributeOverride(name = "title", column = @Column(name = "vacancy_title"))
+    })
+    @Embedded
     private FakeVacancy vacancy;
 
     private LocalDateTime studentSignedDate;

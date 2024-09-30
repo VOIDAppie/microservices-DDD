@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "4c27aa7b-0808-4710-8340-77d8ad7ec87e",
-		"name": "Monolit (SchoolActivities) - Xavier",
-		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
-		"_exporter_id": "27801318"
+		"_postman_id": "3b3cb02a-bf41-4d40-b34f-6ced5e0b3a71",
+		"name": "Monolit (SchoolActivities)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29567020"
 	},
 	"item": [
 		{
@@ -26,7 +26,17 @@
 										}
 									}
 								},
-								"url": "http://localhost:8080/school"
+								"url": {
+									"raw": "http://localhost:8081/school",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"school"
+									]
+								}
 							},
 							"response": []
 						},
@@ -47,7 +57,18 @@
 										}
 									}
 								},
-								"url": "http://localhost:8080/school/3"
+								"url": {
+									"raw": "http://localhost:8081/school/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"school",
+										"1"
+									]
+								}
 							},
 							"response": []
 						},
@@ -65,7 +86,18 @@
 										}
 									}
 								},
-								"url": "http://localhost:8080/school/3"
+								"url": {
+									"raw": "http://localhost:8081/school/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"school",
+										"1"
+									]
+								}
 							},
 							"response": []
 						},
@@ -74,7 +106,18 @@
 							"request": {
 								"method": "DELETE",
 								"header": [],
-								"url": "http://localhost:8080/school/3"
+								"url": {
+									"raw": "http://localhost:8081/school/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"school",
+										"1"
+									]
+								}
 							},
 							"response": []
 						}
@@ -88,7 +131,19 @@
 							"request": {
 								"method": "GET",
 								"header": [],
-								"url": "http://localhost:8080/school/1/activities"
+								"url": {
+									"raw": "http://localhost:8081/school/1/activities",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"school",
+										"1",
+										"activities"
+									]
+								}
 							},
 							"response": []
 						},
@@ -97,7 +152,19 @@
 							"request": {
 								"method": "GET",
 								"header": [],
-								"url": "http://localhost:8080/school/1/totalbill"
+								"url": {
+									"raw": "http://localhost:8081/school/1/totalbill",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"school",
+										"1",
+										"totalbill"
+									]
+								}
 							},
 							"response": []
 						},
@@ -106,11 +173,148 @@
 							"request": {
 								"method": "GET",
 								"header": [],
-								"url": "http://localhost:8080/school/1/internships/amount"
+								"url": {
+									"raw": "http://localhost:8080/school/1/internships/amount",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"school",
+										"1",
+										"internships",
+										"amount"
+									]
+								}
 							},
 							"response": []
 						}
 					]
+				},
+				{
+					"name": "Student",
+					"item": [
+						{
+							"name": "New Request",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/student/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"student",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "New Request",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"@\",\r\n    \"email\": \"@\",\r\n    \"schoolId\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/student",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"student"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "New Request",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"hoi\",\r\n    \"email\": \"hoi\",\r\n    \"schoolId\": 2\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/student/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"student",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "New Request",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/student/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"student",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "getAllInternshipsOfSchoo;",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/school/1/internships/amount",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"school",
+								"1",
+								"internships",
+								"amount"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		}

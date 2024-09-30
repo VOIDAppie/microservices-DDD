@@ -67,7 +67,7 @@ public class Vacancy {
 
         //Find out if the proposal exists with the studentId and vacancyId
         for (Proposal possibleProposal : allProposals) {
-            if (possibleProposal.getInternId().equals(student.getId()))
+            if (possibleProposal.getStudent_id().equals(student.getId()))
 //                    && possibleProposal.getInternship().equals(id))
             {
                 proposal = possibleProposal;
