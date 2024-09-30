@@ -150,6 +150,8 @@ public class InternshipService {
 
         Internship internship = vacancy.createInternship(student, allProposals);
 
+        internship.setStudentId(studentId);
+
         internshipRepository.save(internshipCompany);
 
         return internship;

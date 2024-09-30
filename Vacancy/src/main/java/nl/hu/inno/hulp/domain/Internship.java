@@ -14,6 +14,7 @@ public class Internship {
     private String naam;
     private String description;
     private InternshipProgress internshipProgress;
+    private Long studentId;
 
     public Internship(String naam, String description) {
         this.naam = naam;
@@ -54,5 +55,13 @@ public class Internship {
 
     public Long getSchoolId() {
         return schoolId;
+    }
+
+    public Long getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(Long studentId) {
+        this.studentId = studentId;
     }
 }

@@ -1,8 +1,10 @@
 package nl.hu.inno.hulp.monoliet.progressReview.domain;
 
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import nl.hu.inno.hulp.monoliet.progressReview.domain.dto.InternshipId;
 
 import java.time.LocalDate;
 
@@ -14,8 +16,8 @@ public class ProgressReview {
 
     private Long reviewerID;
 
-    private Long internId;
-    private Long internship;
+    @Embedded
+    private InternshipId internshipId;
 
     private LocalDate reviewDate;
     private ProgressStatus progressStatus;
@@ -23,20 +25,18 @@ public class ProgressReview {
 
     private Long ProgressLog = null;
 
-    public ProgressReview(Long reviewerID, Long internId, Long internship, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription, Long progressLog) {
+    public ProgressReview(Long reviewerID, InternshipId internshipId, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription, Long progressLog) {
         this.reviewerID = reviewerID;
-        this.internId = internId;
-        this.internship = internship;
+        this.internshipId = internshipId;
         this.reviewDate = reviewDate;
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
         ProgressLog = progressLog;
     }
 
-    public ProgressReview(Long reviewerID, Long internId, Long internship, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription) {
+    public ProgressReview(Long reviewerID, InternshipId internshipId, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription) {
         this.reviewerID = reviewerID;
-        this.internId = internId;
-        this.internship = internship;
+        this.internshipId = internshipId;
         this.reviewDate = reviewDate;
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
@@ -54,14 +54,6 @@ public class ProgressReview {
         return reviewerID;
     }
 
-    public Long getInternId() {
-        return internId;
-    }
-
-    public Long getInternship() {
-        return internship;
-    }
-
     public LocalDate getReviewDate() {
         return reviewDate;
     }
@@ -76,5 +68,9 @@ public class ProgressReview {
 
     public Long getProgressLog() {
         return ProgressLog;
+    }
+
+    public InternshipId getInternshipId() {
+        return internshipId;
     }
 }
