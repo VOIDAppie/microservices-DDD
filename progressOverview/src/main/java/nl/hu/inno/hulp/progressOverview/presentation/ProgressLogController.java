@@ -24,11 +24,11 @@ public class ProgressLogController {// TODO: add exception handlers
     public List<ProgressLog> getProgressLog(@RequestParam Long internship){
         return progressLogService.getProgressWithInternshipId(internship);
     }
-    @PostMapping
+    @PostMapping("")
     public ProgressLog createNewProgressLog(@RequestBody @Valid NewProgressLog newProgressLog){
         return progressLogService.createNewProgressLog(newProgressLog);
     }
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ProgressLog updateProgressLog(@PathVariable Long id, @RequestBody @Valid UpdatedProgressLog updatedProgressLog){
         return progressLogService.updateProgressLogWithId(id, updatedProgressLog);
     }

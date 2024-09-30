@@ -84,8 +84,11 @@ public class SchoolService {
     }
 
     public List<FakeInternship> getInternshipsOfSchool(Long id) {
-        School school = this.privateGetSchool(id);
-        return school.getInternships();
+        List<FakeInternship> allInternships = fakeInternshipRepository.getAllInternships();
+        List<FakeInternship> internshipsOfSchool = allInternships.stream()
+                .filter(internship -> internship.getSchoolId().equals(id))
+                .toList();
+        return internshipsOfSchool;
     }
 
     // afgekeken van ProposalService

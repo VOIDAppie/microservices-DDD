@@ -16,7 +16,7 @@ public class InternshipServiceRest implements InternshipService{
 
     @Override
     public List<Internship> getAllInternships() {
-        ResponseEntity<Internship[]> response = this.restTemplate.getForEntity("http://localhost:8082/vacancy/internship", Internship[].class);
+        ResponseEntity<Internship[]> response = this.restTemplate.getForEntity("http://localhost:8080/vacancy/internship", Internship[].class);
         if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
             return List.of(response.getBody());
         } else {

@@ -15,6 +15,6 @@ public class ActivityServiceRest implements ActivityService{
     @Override
     public void createActivity(Long studentId, String action) {
         HttpEntity<ActivityDTO> activityDTOHttpEntity = new HttpEntity<>(new ActivityDTO(studentId, action));
-        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081", activityDTOHttpEntity, ActivityResponse.class);
+        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081/activity", activityDTOHttpEntity, ActivityResponse.class);
     }
 }
