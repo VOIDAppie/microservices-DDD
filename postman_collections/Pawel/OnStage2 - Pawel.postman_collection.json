@@ -1,0 +1,94 @@
+{
+	"info": {
+		"_postman_id": "eff7b1c5-4446-4909-b6a3-270c0d30729e",
+		"name": "OnStage - Pawel",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "27801318"
+	},
+	"item": [
+		{
+			"name": "Create new company",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\" : \"hello\",\n    \"streetName\": \"1\",\n    \"streetNumber\" : 1,\n    \"city\" : \"city\",\n    \"country\": \"country\",\n    \"postcode\" : \"postcode\"\n\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/vacancy"
+			},
+			"response": []
+		},
+		{
+			"name": "Get all vacancies",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/vacancy/filtered"
+			},
+			"response": []
+		},
+		{
+			"name": "Get all companies",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:8080/vacancy/company"
+			},
+			"response": []
+		},
+		{
+			"name": "create new vacancy",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\" : \"name\",\n    \"vacancyType\" : \"vacancyType\",\n    \"startInternship\" : \"2024-09-01T07:00:00.000+00:00\",\n    \"finishInternship\" : \"2025-02-01T23:00:00.000+00:00\",\n    \"trainingStructure\" : \"trainingStructure\",\n    \"course\" : \"course\",\n    \"HU_semester\" : \"HU_semester\",\n    \"ICT_major\" : \"ICT_major\",\n    \"academic_year\": \"academic_year\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/vacancy/1"
+			},
+			"response": []
+		},
+		{
+			"name": "start new internship",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\" : 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/vacancy/1/internship"
+			},
+			"response": []
+		}
+	]
+}
