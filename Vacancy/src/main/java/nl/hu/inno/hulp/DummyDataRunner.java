@@ -122,6 +122,14 @@ public class DummyDataRunner implements CommandLineRunner {
         internship5.setSchoolId(2L);
         internship6.setSchoolId(2L);
 
+        internship1.setStudentId(1L);
+        internship2.setStudentId(2L);
+        internship3.setStudentId(5L);
+
+        internship4.setStudentId(3L);
+        internship5.setStudentId(4L);
+        internship6.setStudentId(6L);
+
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Amsterdam"));
         calendar.set(2024, Calendar.SEPTEMBER, 1, 9, 0, 0);
         calendar.set(Calendar.MILLISECOND, 0);
@@ -233,12 +241,6 @@ public class DummyDataRunner implements CommandLineRunner {
         vacancy5.setInternship(internship5);
         vacancy6.setInternship(internship6);
 
-        internship1.setStudentId(1L);
-        internship2.setStudentId(2L);
-        internship3.setStudentId(3L);
-        internship4.setStudentId(4L);
-        internship5.setStudentId(5L);
-        internship1.setStudentId(6L);
 
 
         this.internshipRepository.save(internshipCompany1);
