@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.schoolactivities.RestFakeInternshipRepository;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
+import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
@@ -24,10 +25,13 @@ public class SchoolService {
 
     private final RestFakeInternshipRepository restFakeInternshipRepository;
 
+    private final StudentRepository studentRepository;
+
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository) {
+    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, StudentRepository studentRepository) {
         this.schoolRepository = schoolRepository;
         this.restFakeInternshipRepository = restFakeInternshipRepository;
+        this.studentRepository = studentRepository;
     }
 
     public SchoolResponse createSchool(SchoolDTO dto) {
@@ -60,6 +64,12 @@ public class SchoolService {
 
     public void deleteSchool(Long id) {
         School school = this.privateGetSchool(id);
+
+        for (Student s: school.getStudents())
+        {
+            s.setSchool(null);
+            studentRepository.save(s);
+        }
         this.schoolRepository.delete(school);
     }
 

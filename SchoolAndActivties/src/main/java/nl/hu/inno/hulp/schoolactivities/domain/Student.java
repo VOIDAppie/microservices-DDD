@@ -3,6 +3,8 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.List;
 
@@ -16,7 +18,8 @@ public class Student {
     private String email;
 
     @ManyToOne
-    @JsonBackReference
+    @JoinColumn(name = "school_id", nullable = true)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private School school;
 
     @Transient
