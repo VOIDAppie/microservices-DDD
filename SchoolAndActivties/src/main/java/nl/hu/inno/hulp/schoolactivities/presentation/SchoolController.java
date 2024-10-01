@@ -2,9 +2,9 @@ package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
-import nl.hu.inno.hulp.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -80,7 +80,7 @@ public class SchoolController {
     //
 
     @GetMapping("{id}/activities")
-    public List<Activity> getActivitiesOfSchool(@PathVariable("id") Long id) {
+    public List<ActivityResponse> getActivitiesOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.getActivitiesOfSchool(id);
         } catch (Exception exception) {

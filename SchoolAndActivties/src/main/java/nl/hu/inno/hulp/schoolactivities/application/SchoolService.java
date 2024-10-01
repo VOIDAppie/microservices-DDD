@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.schoolactivities.application;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.RestFakeInternshipRepository;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Validated
 @Service
@@ -73,9 +75,11 @@ public class SchoolService {
         this.schoolRepository.delete(school);
     }
 
-    public List<Activity> getActivitiesOfSchool(Long schoolId) {
+    public List<ActivityResponse> getActivitiesOfSchool(Long schoolId) {
         School school = this.privateGetSchool(schoolId);
-        return school.getActivities();
+        return school.getActivities().stream()
+                .map(a -> new ActivityResponse(a.getId(), a.getStudent().getId(), a.getDate(), a.getTime(), a.getTypeOfAction()))
+                .toList();
     }
 
     public BillResponse totalBillOfSchool(Long schoolId) {
