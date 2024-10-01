@@ -24,7 +24,7 @@ public class School {
     private List<Internship> internships = new ArrayList<>();
 
     @OneToMany(cascade = CascadeType.ALL)
-    @JsonManagedReference
+//    @JsonManagedReference
     private List<Student> students = new ArrayList<>();
 
     @OneToMany(cascade = CascadeType.ALL)

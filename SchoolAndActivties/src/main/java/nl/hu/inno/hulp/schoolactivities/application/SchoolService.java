@@ -51,7 +51,7 @@ public class SchoolService {
         School school = this.privateGetSchool(id);
 
         Adress adress = school.getAdress();
-        adress.updateAdress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
+        adress = adress.newAdress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
 
         school.updateSchool(dto.name(), adress);
         this.schoolRepository.save(school);
