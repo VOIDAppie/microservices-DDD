@@ -9,7 +9,7 @@ import java.time.LocalDate;
 
 public record NewProgressLog(
         @NotNull Long internId,
-        @NotNull Long internship,
+        //@NotNull Long internship,
         //https://stackoverflow.com/questions/30871255/spring-boot-localdate-field-serialization-and-deserialization
         @JsonFormat(pattern = "dd-MM-yyyy")
         @DateTimeFormat(pattern = "dd-MM-yyyy")

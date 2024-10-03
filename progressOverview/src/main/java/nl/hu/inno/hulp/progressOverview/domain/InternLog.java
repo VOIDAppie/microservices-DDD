@@ -1,34 +1,33 @@
 package nl.hu.inno.hulp.progressOverview.domain;
 
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import nl.hu.inno.hulp.progressOverview.domain.dto.InternshipId;
+import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.CascadeType;
 
 import java.time.LocalDate;
 
 @Entity
-public class ProgressLog {
+public class InternLog {
     @Id
     @GeneratedValue
     private Long id;
 
-    @Embedded
-    private InternshipId internshipId;
+    @ManyToOne
+    @Cascade(CascadeType.PERSIST)
+    private Internship internship;//TODO : reverse responsibility to Internship
 
     private LocalDate logDate;
     private String internLog;
     private Integer hoursSpent;
 
-    public ProgressLog(InternshipId internshipId, LocalDate logDate, String internLog, Integer hoursSpent) {
-        this.internshipId = internshipId;
+    public InternLog(Internship internship, LocalDate logDate, String internLog, Integer hoursSpent) {
+        this.internship = internship;
         this.logDate = logDate;
         this.internLog = internLog;
         this.hoursSpent = hoursSpent;
     }
 
-    protected ProgressLog() {
+    protected InternLog() {
 
     }
 
@@ -72,7 +71,7 @@ public class ProgressLog {
         this.internLog = internLog;
     }
 
-    public InternshipId getInternshipId() {
-        return internshipId;
+    public Internship getInternshipId() {
+        return internship;
     }
 }
