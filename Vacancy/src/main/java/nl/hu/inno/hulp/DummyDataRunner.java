@@ -42,8 +42,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
 
         //Addressen
-        Adress adress1 = new Adress();
-        adress1.setData(
+        Adress adress1 = new Adress(
                 "Eerste van Swindenstraat",
                 505,
                 "Amsterdam",
@@ -51,8 +50,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        Adress adress2 = new Adress();
-        adress2.setData(
+        Adress adress2 = new Adress(
                 "Emmastraat",
                 1,
                 "Groningen",
@@ -60,8 +58,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "9722 EW"
         );
 
-        Adress adress3 = new Adress();
-        adress3.setData(
+        Adress adress3 = new Adress(
                 "IJmeerdijk",
                 4,
                 "Almere",
@@ -69,8 +66,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1361 AA"
         );
 
-        Adress adress4 = new Adress();
-        adress4.setData(
+        Adress adress4 = new Adress(
                 "Eerste van Swindenstraat",
                 505,
                 "Amsterdam",
@@ -78,8 +74,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "1093 GB"
         );
 
-        Adress adress5 = new Adress();
-        adress5.setData(
+        Adress adress5 = new Adress(
                 "Eerste van Swindenstraat",
                 505,
                 "Amsterdam",
