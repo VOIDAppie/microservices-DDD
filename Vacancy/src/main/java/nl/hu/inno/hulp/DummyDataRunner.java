@@ -107,12 +107,12 @@ public class DummyDataRunner implements CommandLineRunner {
         internshipCompany5.setContactPersoon(contactPersoon5);
         internshipCompany1.setStage(new ArrayList<>());
 
-        Internship internship1 = new Internship("opdracht1", "beschrijving");
-        Internship internship2 = new Internship("opdracht2", "beschrijving");
-        Internship internship3 = new Internship("opdracht3", "beschrijving");
-        Internship internship4 = new Internship("opdracht4", "beschrijving");
-        Internship internship5 = new Internship("opdracht5", "beschrijving");
-        Internship internship6 = new Internship("opdracht6", "beschrijving");
+        Internship internship1 = new Internship("opdracht1", 1L,"beschrijving");
+        Internship internship2 = new Internship("opdracht2", 2L,"beschrijving");
+        Internship internship3 = new Internship("opdracht3", 3L,"beschrijving");
+        Internship internship4 = new Internship("opdracht4", 4L,"beschrijving");
+        Internship internship5 = new Internship("opdracht5", 5L,"beschrijving");
+        Internship internship6 = new Internship("opdracht6", 6L,"beschrijving");
 
         internship1.setSchoolId(1L);
         internship2.setSchoolId(1L);
@@ -139,10 +139,8 @@ public class DummyDataRunner implements CommandLineRunner {
         calendar.set(Calendar.MILLISECOND, 0);
         Date endDate = calendar.getTime();
 
-        Vacancy vacancy1 = new Vacancy();
-        vacancy1.setData(
+        Vacancy vacancy1 = new Vacancy(
                 "stage1",
-                internship1,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -153,11 +151,12 @@ public class DummyDataRunner implements CommandLineRunner {
                 "academic_year1",
                 Arrays.asList("monday", "tuesday")
         );
+        vacancy1.setInternship(internship1);
 
-        Vacancy vacancy2 = new Vacancy();
-        vacancy2.setData(
+
+
+        Vacancy vacancy2 = new Vacancy(
                 "stage2",
-                internship2,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -166,13 +165,12 @@ public class DummyDataRunner implements CommandLineRunner {
                 "HU_semester2",
                 "ICT_major1",
                 "academic_year1",
-                Arrays.asList("monday", "tuesday", "wednesday")
-        );
+                Arrays.asList("monday", "tuesday", "wednesday"));
+        vacancy2.setInternship(internship2);
 
-        Vacancy vacancy3 = new Vacancy();
-        vacancy3.setData(
+
+        Vacancy vacancy3 = new Vacancy(
                 "stage3",
-                internship3,
                 "vacancyType3",
                 startDate,
                 endDate,
@@ -183,11 +181,10 @@ public class DummyDataRunner implements CommandLineRunner {
                 "academic_year1",
                 Arrays.asList("friday", "saturday", "sunday")
         );
+        vacancy3.setInternship(internship3);
 
-        Vacancy vacancy4 = new Vacancy();
-        vacancy4.setData(
+        Vacancy vacancy4 = new Vacancy(
                 "stage4",
-                internship4,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -196,13 +193,11 @@ public class DummyDataRunner implements CommandLineRunner {
                 "HU_semester1",
                 "ICT_major1",
                 "academic_year2",
-                Arrays.asList("monday", "tuesday")
-        );
+                Arrays.asList("monday", "tuesday"));
+        vacancy4.setInternship(internship4);
 
-        Vacancy vacancy5 = new Vacancy();
-        vacancy5.setData(
+        Vacancy vacancy5 = new Vacancy(
                 "stage5",
-                internship5,
                 "vacancyType1",
                 startDate,
                 endDate,
@@ -211,13 +206,11 @@ public class DummyDataRunner implements CommandLineRunner {
                 "HU_semester2",
                 "ICT_major1",
                 "academic_year2",
-                Arrays.asList("monday", "tuesday", "wednesday")
-        );
+                Arrays.asList("monday", "tuesday", "wednesday"));
+        vacancy5.setInternship(internship5);
 
-        Vacancy vacancy6 = new Vacancy();
-        vacancy6.setData(
+        Vacancy vacancy6 = new Vacancy(
                 "stage6",
-                internship6,
                 "vacancyType3",
                 startDate,
                 endDate,
@@ -228,6 +221,7 @@ public class DummyDataRunner implements CommandLineRunner {
                 "academic_year1",
                 Arrays.asList("friday", "saturday", "sunday")
         );
+        vacancy6.setInternship(internship6);
 
 
         internshipCompany1.setStage(List.of(vacancy1, vacancy4));
