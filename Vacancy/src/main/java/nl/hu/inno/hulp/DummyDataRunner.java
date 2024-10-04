@@ -1,14 +1,12 @@
 package nl.hu.inno.hulp;
 
-import nl.hu.inno.hulp.application.DTO.Proposal;
-import nl.hu.inno.hulp.application.DTO.Student;
+
 import nl.hu.inno.hulp.data.InternshipRepository;
 import nl.hu.inno.hulp.domain.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 import java.util.*;
 
 @Component
