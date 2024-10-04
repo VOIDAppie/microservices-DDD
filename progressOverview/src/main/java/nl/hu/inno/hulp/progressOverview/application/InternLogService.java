@@ -29,26 +29,13 @@ public class InternLogService {
     }
 
     public List<InternLog> getProgressWithInternshipId(Long internshipId) {
-        Optional<Internship> optionalInternship = this.internShipLocalRepository.findAll()
-                .stream()
-                .filter(
-                        internship -> internship.getInternshipId().equals(internshipId)
-                ).findFirst();
+        Optional<Internship> optionalInternship = this.getInternshipById(internshipId);
 
         if (optionalInternship.isPresent()){
             String action = "viewed_progress_overview";
             this.activityService.createActivity(internshipId, action);
 
             return optionalInternship.get().getInternLogs();
-
-        } else if (this.doesInternshipExistExternal(internshipId)){
-            String action = "viewed_progress_overview";
-            this.activityService.createActivity(internshipId, action);
-
-            Optional<Internship> optionalInternshipExternal = this.internshipExternalService.getInternshipById(internshipId);
-            Internship internship = this.internShipLocalRepository.save(optionalInternshipExternal.get());
-
-            return internship.getInternLogs();//this will always be empty
         } else {
             throw new RuntimeException("Internship does not exist");
         }
@@ -83,16 +70,29 @@ public class InternLogService {
     }
 
     private Optional<Internship> getInternshipById(Long internshipId) {
-        List<Internship> internships = internshipExternalService.getAllInternships();
-
-        return internships.stream()
+        Optional<Internship> optionalInternship = this.internShipLocalRepository.findAll()
+                .stream()
                 .filter(
                         internship -> internship.getInternshipId().equals(internshipId)
                 ).findFirst();
+        if (optionalInternship.isPresent()){
+            return optionalInternship;
+
+        } else if (doesInternshipExistExternal(internshipId)){
+            List<Internship> internships = internshipExternalService.getAllInternships();
+
+            return internships.stream()
+                    .filter(
+                            internship -> internship.getInternshipId().equals(internshipId)
+                    ).findFirst();
+        } else {
+            return Optional.empty();
+        }
     }
 
     public InternLog updateProgressLogWithId(Long internshipId, Long logId, @Valid UpdatedProgressLog updatedProgressLog) {
         Optional<Internship> internshipOptional = this.getInternshipById(internshipId);
+
         if (internshipOptional.isPresent()){
             Internship internship = internshipOptional.get();
             Optional<InternLog> progressLogOptional = internship.getInternLogById(logId);
@@ -128,10 +128,6 @@ public class InternLogService {
             throw new RuntimeException("internship has no logs or doesn't exist");//TODO: make more specific exceptions
         }
 
-    }
-
-    private List<Internship> getLocalInternship(){
-        return internShipLocalRepository.findAll();
     }
 
     private boolean doesInternshipExistExternal(Long internshipId){
