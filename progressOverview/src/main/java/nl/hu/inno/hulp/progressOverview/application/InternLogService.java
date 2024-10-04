@@ -4,8 +4,6 @@ import jakarta.validation.Valid;
 import nl.hu.inno.hulp.progressOverview.application.dto.NewProgressLog;
 import nl.hu.inno.hulp.progressOverview.application.dto.UpdatedProgressLog;
 import nl.hu.inno.hulp.progressOverview.data.ActivityService;
-import nl.hu.inno.hulp.progressOverview.data.InternshipExternalService;
-import nl.hu.inno.hulp.progressOverview.data.InternShipLocalRepository;
 import nl.hu.inno.hulp.progressOverview.domain.InternLog;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
 import org.springframework.stereotype.Service;
@@ -17,19 +15,16 @@ import java.util.Optional;
 @Service
 @Transactional
 public class InternLogService {
-    private InternShipLocalRepository internShipLocalRepository;
-
-    private InternshipExternalService internshipExternalService;
+    private InternshipService internshipService;
     private final ActivityService activityService;
 
-    public InternLogService(InternShipLocalRepository internShipLocalRepository, InternshipExternalService internshipExternalService, ActivityService activityService) {
-        this.internShipLocalRepository = internShipLocalRepository;
-        this.internshipExternalService = internshipExternalService;
+    public InternLogService(InternshipService internshipService, ActivityService activityService) {
+        this.internshipService = internshipService;
         this.activityService = activityService;
     }
 
     public List<InternLog> getProgressWithInternshipId(Long internshipId) {
-        Optional<Internship> optionalInternship = this.getInternshipById(internshipId);
+        Optional<Internship> optionalInternship = this.internshipService.getInternshipById(internshipId);
 
         if (optionalInternship.isPresent()){
             String action = "viewed_progress_overview";
@@ -45,7 +40,7 @@ public class InternLogService {
         String action = "created_progress_overview";
         this.activityService.createActivity(newProgressLog.internId(), action);
 
-        Optional<Internship> internshipOptional = this.getInternshipById(internshipId);
+        Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if(internshipOptional.isPresent()){
             InternLog internLog = new InternLog(
@@ -57,7 +52,7 @@ public class InternLogService {
             Internship internship = internshipOptional.get();
 
             internship.addInternLog(internLog);
-            internship = internShipLocalRepository.save(internship);
+            internship = this.internshipService.save(internship);
 
             return internship.getInternLogs().stream()
                     .filter(presentLog -> presentLog.equals(internLog))
@@ -69,29 +64,8 @@ public class InternLogService {
 
     }
 
-    private Optional<Internship> getInternshipById(Long internshipId) {
-        Optional<Internship> optionalInternship = this.internShipLocalRepository.findAll()
-                .stream()
-                .filter(
-                        internship -> internship.getInternshipId().equals(internshipId)
-                ).findFirst();
-        if (optionalInternship.isPresent()){
-            return optionalInternship;
-
-        } else if (doesInternshipExistExternal(internshipId)){
-            List<Internship> internships = internshipExternalService.getAllInternships();
-
-            return internships.stream()
-                    .filter(
-                            internship -> internship.getInternshipId().equals(internshipId)
-                    ).findFirst();
-        } else {
-            return Optional.empty();
-        }
-    }
-
     public InternLog updateProgressLogWithId(Long internshipId, Long logId, @Valid UpdatedProgressLog updatedProgressLog) {
-        Optional<Internship> internshipOptional = this.getInternshipById(internshipId);
+        Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if (internshipOptional.isPresent()){
             Internship internship = internshipOptional.get();
@@ -115,7 +89,7 @@ public class InternLogService {
                         action
                 );
 
-                internship = internShipLocalRepository.save(internship);
+                internship = this.internshipService.save(internship);
                 return internship.getInternLogById(logId).get();
             } else {
                 throw new RuntimeException("log not found");//TODO: make more specific exceptions
@@ -128,15 +102,5 @@ public class InternLogService {
             throw new RuntimeException("internship has no logs or doesn't exist");//TODO: make more specific exceptions
         }
 
-    }
-
-    private boolean doesInternshipExistExternal(Long internshipId){
-        Optional<Internship> optionalInternship = this.internshipExternalService
-                .getAllInternships()
-                .stream()
-                .filter(
-                        internship -> internship.getInternshipId().equals(internshipId)
-                ).findFirst();
-        return optionalInternship.isPresent();
     }
 }
