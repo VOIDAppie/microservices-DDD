@@ -126,12 +126,10 @@ public class DummyDataRunner implements CommandLineRunner {
         internship6.setStudentId(6L);
 
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Amsterdam"));
-        calendar.set(2024, Calendar.SEPTEMBER, 1, 9, 0, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
+        calendar.set(2024, Calendar.SEPTEMBER, 1);
         Date startDate = calendar.getTime();
 
-        calendar.set(2025, Calendar.FEBRUARY, 2, 0, 0, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
+        calendar.set(2025, Calendar.FEBRUARY, 2);
         Date endDate = calendar.getTime();
 
         Vacancy vacancy1 = new Vacancy(
