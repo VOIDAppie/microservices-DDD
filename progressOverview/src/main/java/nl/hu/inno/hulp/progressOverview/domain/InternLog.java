@@ -1,34 +1,27 @@
 package nl.hu.inno.hulp.progressOverview.domain;
 
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import nl.hu.inno.hulp.progressOverview.domain.dto.InternshipId;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Entity
-public class ProgressLog {
+public class InternLog {
     @Id
     @GeneratedValue
     private Long id;
-
-    @Embedded
-    private InternshipId internshipId;
 
     private LocalDate logDate;
     private String internLog;
     private Integer hoursSpent;
 
-    public ProgressLog(InternshipId internshipId, LocalDate logDate, String internLog, Integer hoursSpent) {
-        this.internshipId = internshipId;
+    public InternLog(LocalDate logDate, String internLog, Integer hoursSpent) {
         this.logDate = logDate;
         this.internLog = internLog;
         this.hoursSpent = hoursSpent;
     }
 
-    protected ProgressLog() {
+    protected InternLog() {
 
     }
 
@@ -72,7 +65,20 @@ public class ProgressLog {
         this.internLog = internLog;
     }
 
-    public InternshipId getInternshipId() {
-        return internshipId;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        InternLog internLog1 = (InternLog) o;
+        return Objects.equals(logDate, internLog1.logDate) && Objects.equals(internLog, internLog1.internLog) && Objects.equals(hoursSpent, internLog1.hoursSpent);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hashCode(logDate);
+        result = 31 * result + Objects.hashCode(internLog);
+        result = 31 * result + Objects.hashCode(hoursSpent);
+        return result;
     }
 }
