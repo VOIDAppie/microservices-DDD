@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities;
 
 public class FakeStudent {
-    private Long student_id;
+    private Long studentId;
     private String name;
     private String email;
 
@@ -9,14 +9,14 @@ public class FakeStudent {
 
     }
 
-    public FakeStudent(Long student_id, String name, String email) {
-        this.student_id = student_id;
+    public FakeStudent(Long studentId, String name, String email) {
+        this.studentId = studentId;
         this.name = name;
         this.email = email;
     }
 
-    public Long getStudent_id() {
-        return student_id;
+    public Long getStudentId() {
+        return studentId;
     }
 
     public String getName() {
