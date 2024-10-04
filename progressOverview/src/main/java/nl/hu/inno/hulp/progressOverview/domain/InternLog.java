@@ -1,10 +1,9 @@
 package nl.hu.inno.hulp.progressOverview.domain;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Cascade;
-import org.hibernate.annotations.CascadeType;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Entity
 public class InternLog {
@@ -12,16 +11,11 @@ public class InternLog {
     @GeneratedValue
     private Long id;
 
-    @ManyToOne
-    @Cascade(CascadeType.PERSIST)
-    private Internship internship;//TODO : reverse responsibility to Internship
-
     private LocalDate logDate;
     private String internLog;
     private Integer hoursSpent;
 
-    public InternLog(Internship internship, LocalDate logDate, String internLog, Integer hoursSpent) {
-        this.internship = internship;
+    public InternLog(LocalDate logDate, String internLog, Integer hoursSpent) {
         this.logDate = logDate;
         this.internLog = internLog;
         this.hoursSpent = hoursSpent;
@@ -71,7 +65,20 @@ public class InternLog {
         this.internLog = internLog;
     }
 
-    public Internship getInternshipId() {
-        return internship;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        InternLog internLog1 = (InternLog) o;
+        return Objects.equals(logDate, internLog1.logDate) && Objects.equals(internLog, internLog1.internLog) && Objects.equals(hoursSpent, internLog1.hoursSpent);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hashCode(logDate);
+        result = 31 * result + Objects.hashCode(internLog);
+        result = 31 * result + Objects.hashCode(hoursSpent);
+        return result;
     }
 }
