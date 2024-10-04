@@ -58,7 +58,7 @@ public class ProposalService {
         restActivityRepository.createActivity(proposalRequest.studentId(),action);
 
         FakeVacancy vacancy = optionalVacancy.get();
-        System.out.println("Vacancy: " + vacancy.getId());
+        System.out.println("Vacancy: " + vacancy.getVacancy_id());
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
@@ -134,10 +134,10 @@ public class ProposalService {
                 proposal.getTitle(),
                 proposal.getDescription(),
                 proposal.getStatus().name(),
-                proposal.getIntern().getName(),
+                proposal.getIntern().getStudent_id(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
                 proposal.getClient() != null ? proposal.getClient().getName() :null,
-                proposal.getVacancy().getId(),
+                proposal.getVacancy().getVacancy_id(),
                 proposal.getVacancy().getTitle()
         );
     }

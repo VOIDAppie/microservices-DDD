@@ -65,9 +65,10 @@ public class Vacancy {
 
         Proposal proposal = null;
 
+        findCorrectProposal(allProposals, student.getId());
         //Find out if the proposal exists with the studentId and vacancyId
         for (Proposal possibleProposal : allProposals) {
-            if (possibleProposal.getStudent_id().equals(student.getId()))
+            if (possibleProposal.getStudentId().equals(student.getId()))
 //                    && possibleProposal.getInternship().equals(id))
             {
                 proposal = possibleProposal;
@@ -101,17 +102,29 @@ public class Vacancy {
         }
 
         //Check if the student is already doing an internship
-        List<Internship> internships = student.getInternships();
-        if (!internships.isEmpty()) {
-            for (Internship internship : internships) {
-                if (internship.getInternshipProgress() == InternshipProgress.IN_PROGRESS) {
-                    throw new InternshipCreationException("Student with ID " + student.getId() + " is already doing an internship.");
-                }
-            }
-        }
+//        List<Internship> internships = student.getInternships();
+//        if (!internships.isEmpty()) {
+//            for (Internship internship : internships) {
+//                if (internship.getInternshipProgress() == InternshipProgress.IN_PROGRESS) {
+//                    throw new InternshipCreationException("Student with ID " + student.getId() + " is already doing an internship.");
+//                }
+//            }
+//        }
 
         //Create and return new internship based on the proposal
         return new Internship(name, proposal.getDescription());
+    }
+
+    public Proposal findCorrectProposal(List<Proposal> proposals, Long studentId) {
+
+        for (Proposal possibleProposal : proposals) {
+            if (possibleProposal.getStudentId().equals(studentId))
+//                    && possibleProposal.getInternship().equals(id))
+            {
+               return possibleProposal;
+            }
+        }
+        return null;
     }
 
     public Long getId() {
