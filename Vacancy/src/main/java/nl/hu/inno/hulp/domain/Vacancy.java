@@ -48,6 +48,9 @@ public class Vacancy {
 
     public Internship createInternship(Student student, List<Proposal> allProposals) throws InternshipCreationException {
 
+        //Check if Vacancy has an already active internship
+        checkInternshipStatus();
+
         //Find out if the proposal exists with the studentId and vacancyId
         Proposal proposal = findCorrectProposal(allProposals, student);
 
@@ -63,10 +66,17 @@ public class Vacancy {
         //checkForActiveInternship(student);
 
         //Create and return new internship based on the proposal
-
         this.internship = new Internship(name, student.getId(), proposal.getDescription());
 
         return this.internship;
+    }
+
+    private void checkInternshipStatus() throws InternshipCreationException {
+        if (!(this.internship == null)) {
+            if (this.internship.getInternshipProgress() == InternshipProgress.IN_PROGRESS) {
+                throw new InternshipCreationException("Current vacancy has an already active internship");
+            }
+        }
     }
 
     public void checkForActiveInternship(Student student) throws InternshipCreationException {

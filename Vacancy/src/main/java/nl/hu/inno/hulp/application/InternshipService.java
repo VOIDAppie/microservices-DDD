@@ -4,6 +4,8 @@ import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.application.DTO.Proposal;
 import nl.hu.inno.hulp.application.DTO.Student;
 import nl.hu.inno.hulp.data.InternshipRepository;
+import nl.hu.inno.hulp.data.readOnly.ReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.ReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Adress;
 import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
@@ -20,9 +22,15 @@ import java.util.stream.Collectors;
 @Transactional
 public class InternshipService {
     private static InternshipRepository internshipRepository;
+    private static ReadOnlyStudentRepository readOnlyStudentRepository;
+    private static ReadOnlyProposalRepository readOnlyProposalRepository;
 
-    public InternshipService(InternshipRepository internshipRepository) {
+    public InternshipService(InternshipRepository internshipRepository,
+                             ReadOnlyStudentRepository readOnlyStudentRepository,
+                             ReadOnlyProposalRepository readOnlyProposalRepository) {
         this.internshipRepository = internshipRepository;
+        this.readOnlyStudentRepository = readOnlyStudentRepository;
+        this.readOnlyProposalRepository = readOnlyProposalRepository;
     }
 
     public InternshipCompany createCompany(String name, String streetName, int streetNumber,
@@ -142,12 +150,8 @@ public class InternshipService {
             throw new RuntimeException("No company with the specified vacancy found");
         }
 
-        RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, Student.class, studentId);
-        Student student = Objects.requireNonNull(response.getBody());
-
-        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals/alllogs", Proposal[].class);
-        List<Proposal> allProposals = List.of(Objects.requireNonNull(proposalResponse.getBody()));
+        Student student = readOnlyStudentRepository.findStudentById(studentId);
+        List<Proposal> allProposals = readOnlyProposalRepository.findAll();
 
         Internship internship = vacancy.createInternship(student, allProposals);
 

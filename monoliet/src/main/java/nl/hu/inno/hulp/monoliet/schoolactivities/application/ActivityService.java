@@ -2,7 +2,6 @@ package nl.hu.inno.hulp.monoliet.schoolactivities.application;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.monoliet.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.ActivityRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.monoliet.schoolactivities.domain.Activity;
