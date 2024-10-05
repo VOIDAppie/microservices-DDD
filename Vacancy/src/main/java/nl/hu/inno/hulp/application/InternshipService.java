@@ -153,7 +153,7 @@ public class InternshipService {
         }
 
         StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
-        Student student = new Student(studentDTO.getId(), studentDTO.getName(), studentDTO.getInternships());
+        Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
 
         List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
