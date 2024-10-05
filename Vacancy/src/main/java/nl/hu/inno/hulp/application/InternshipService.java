@@ -88,6 +88,34 @@ public class InternshipService {
         return vacancy;
     }
 
+    public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
+
+        InternshipCompany internshipCompany = findCompanyByVacancyId(vacancyId);
+
+        Optional<Vacancy> vacancyOptional = getVacancyById(vacancyId);
+        Vacancy vacancy = vacancyOptional.orElseThrow(() ->
+                new RuntimeException("No vacancy with id " + vacancyId + " found"));
+
+        StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
+        Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
+
+        List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
+        List<Proposal> proposals = proposalDTOS.stream().map(
+                proposalDTO -> new Proposal(
+                        proposalDTO.getVacancyId(),
+                        proposalDTO.getStudentName(),
+                        proposalDTO.getDescription(),
+                        proposalDTO.getStatus()
+                )
+        ).collect(Collectors.toList());
+
+
+        Internship internship = vacancy.createInternship(student, proposals);
+        internshipRepository.save(internshipCompany);
+
+        return internship;
+    }
+
     //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
     public Optional<Vacancy> getVacancyById(Long vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
@@ -139,34 +167,5 @@ public class InternshipService {
 
     public static List<InternshipCompany> getAllCompanies() {
         return internshipRepository.findAll();
-    }
-
-
-    public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
-
-        InternshipCompany internshipCompany = findCompanyByVacancyId(vacancyId);
-
-        Optional<Vacancy> vacancyOptional = getVacancyById(vacancyId);
-        Vacancy vacancy = vacancyOptional.orElseThrow(() ->
-                new RuntimeException("No vacancy with id " + vacancyId + " found"));
-
-        StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
-        Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
-
-        List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
-        List<Proposal> proposals = proposalDTOS.stream().map(
-                proposalDTO -> new Proposal(
-                        proposalDTO.getVacancyId(),
-                        proposalDTO.getStudentName(),
-                        proposalDTO.getDescription(),
-                        proposalDTO.getStatus()
-                )
-        ).collect(Collectors.toList());
-
-
-        Internship internship = vacancy.createInternship(student, proposals);
-        internshipRepository.save(internshipCompany);
-
-        return internship;
     }
 }
