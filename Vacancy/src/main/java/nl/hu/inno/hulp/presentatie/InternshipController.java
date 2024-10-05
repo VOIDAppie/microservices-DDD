@@ -34,7 +34,8 @@ public class InternshipController {
             InternshipCompany internshipCompany = this.internshipService.createCompany(companyRequest.getName(),
                     companyRequest.getStreetName(), companyRequest.getStreetNumber(), companyRequest.getCountry(),
                     companyRequest.getCity(), companyRequest.getPostcode());
-            return new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName());
+            return new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(), internshipCompany.getVacancies()
+                    .stream().map(Vacancy::getId).collect(Collectors.toList()));
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
@@ -114,7 +115,8 @@ public class InternshipController {
     public List<InternshipCompanyResponse> getAllCompanies() {
         try {
             return this.internshipService.getAllCompanies().stream()
-                    .map(internshipCompany -> new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName()))
+                    .map(internshipCompany -> new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(), internshipCompany.getVacancies()
+                            .stream().map(Vacancy::getId).collect(Collectors.toList())))
                     .collect(Collectors.toList());
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
@@ -171,7 +173,8 @@ public class InternshipController {
                             internship.getCourse(),
                             internship.getHU_semester(),
                             internship.getICT_major(),
-                            internship.getAcademic_year()
+                            internship.getAcademic_year(),
+                            internship.getInternship().getId()
                     )).collect(Collectors.toList());
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(

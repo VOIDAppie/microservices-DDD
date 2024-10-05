@@ -14,9 +14,9 @@ public class VacancyRequest {
     private String ICT_major;
     private String academic_year;
 
-    public VacancyRequest(Long id, String name, String vacancyType,
-                          Date startInternship, Date finishInternship, String trainingStructure,
-                          String course, String HU_semester, String ICT_major, String academic_year) {
+    private Long internshipId;
+
+    public VacancyRequest(Long id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, Long internshipId) {
         this.id = id;
         this.name = name;
         this.vacancyType = vacancyType;
@@ -27,6 +27,7 @@ public class VacancyRequest {
         this.HU_semester = HU_semester;
         this.ICT_major = ICT_major;
         this.academic_year = academic_year;
+        this.internshipId = internshipId;
     }
 
     public Long getId() {
@@ -67,5 +68,9 @@ public class VacancyRequest {
 
     public String getAcademic_year() {
         return academic_year;
+    }
+
+    public Long getInternshipId() {
+        return internshipId;
     }
 }
