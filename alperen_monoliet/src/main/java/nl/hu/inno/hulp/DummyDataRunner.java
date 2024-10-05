@@ -37,7 +37,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Client client2 = new Client("BAS", "@");
 
         FakeVacancy vacancy1 = new FakeVacancy(1L, "titel");
-        FakeVacancy vacancy2 = new FakeVacancy(1L, "titel");
+        FakeVacancy vacancy2 = new FakeVacancy(2L, "titel");
 
         Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1, vacancy1);
         Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2, vacancy2);

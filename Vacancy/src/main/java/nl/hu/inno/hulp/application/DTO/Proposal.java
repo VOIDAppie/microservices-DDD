@@ -2,20 +2,27 @@ package nl.hu.inno.hulp.application.DTO;
 
 public class Proposal {
 
-    private Long student_id;
+    private Long vacancyId;
+
+    private String studentName;
 
     private String description;
 
-    private ProposalStatus proposalStatus;
+    private ProposalStatus status;
 
-    public Proposal(Long student_id, String description, ProposalStatus proposalStatus) {
-        this.student_id = student_id;
+    public Proposal(Long vacancyId, String studentName, String description, ProposalStatus status) {
+        this.vacancyId = vacancyId;
+        this.studentName = studentName;
         this.description = description;
-        this.proposalStatus = proposalStatus;
+        this.status = status;
     }
 
-    public Long getStudent_id() {
-        return student_id;
+    public Long getVacancyId() {
+        return vacancyId;
+    }
+
+    public String getStudentName() {
+        return studentName;
     }
 
     public String getDescription() {
@@ -23,6 +30,6 @@ public class Proposal {
     }
 
     public ProposalStatus getStatus() {
-        return proposalStatus;
+        return status;
     }
 }

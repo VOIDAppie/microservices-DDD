@@ -44,36 +44,12 @@ public class Vacancy {
         this.work_days = work_days;
     }
 
-    public Vacancy() {
+    protected Vacancy() {}
 
-    }
-    public void setData(String name, Internship internship, String vacancyType, Date startInternship,
-                        Date finishInternship, String trainingStructure, String course,
-                        String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
-        this.name = name;
-        this.vacancyType = vacancyType;
-        this.startInternship = startInternship;
-        this.finishInternship = finishInternship;
-        this.trainingStructure = trainingStructure;
-        this.course = course;
-        this.HU_semester = HU_semester;
-        this.ICT_major = ICT_major;
-        this.academic_year = academic_year;
-        this.work_days = work_days;
-    }
     public Internship createInternship(Student student, List<Proposal> allProposals) throws InternshipCreationException {
 
-        Proposal proposal = null;
-
         //Find out if the proposal exists with the studentId and vacancyId
-        for (Proposal possibleProposal : allProposals) {
-            if (possibleProposal.getStudent_id().equals(student.getId()))
-//                    && possibleProposal.getInternship().equals(id))
-            {
-                proposal = possibleProposal;
-                break;
-            }
-        }
+        Proposal proposal = findCorrectProposal(allProposals, student);
 
         //If no matching proposal found, throw an exception
         if (proposal == null) {
@@ -81,26 +57,19 @@ public class Vacancy {
         }
 
         //Check if proposal is signed by all parties involved and is active
-        switch (proposal.getStatus()) {
-            case SUBMITTED:
-                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been approved.");
-            case APPROVED:
-                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been signed.");
-            case REJECTED:
-                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has been rejected. Internship cannot be started.");
-            case SIGNED_BY_INTERN:
-                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been signed by the client and committee member.");
-            case SIGNED_BY_CLIENT:
-                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " has not yet been signed by the committee member.");
-            case SIGNED_BY_COMMITTEE_MEMBER:
-                break;
-            case FINALIZED:
-                throw new InternshipCreationException("Proposal for student with ID " + student.getId() + " is finalized and no longer active.");
-            default:
-                throw new InternshipCreationException("Unknown proposal status for student with ID " + student.getId());
-        }
+        checkProposalStatus(proposal, student.getId());
 
         //Check if the student is already doing an internship
+        //checkForActiveInternship(student);
+
+        //Create and return new internship based on the proposal
+
+        this.internship = new Internship(name, student.getId(), proposal.getDescription());
+
+        return this.internship;
+    }
+
+    public void checkForActiveInternship(Student student) throws InternshipCreationException {
         List<Internship> internships = student.getInternships();
         if (!internships.isEmpty()) {
             for (Internship internship : internships) {
@@ -109,9 +78,39 @@ public class Vacancy {
                 }
             }
         }
+    }
 
-        //Create and return new internship based on the proposal
-        return new Internship(name, proposal.getDescription());
+    public void checkProposalStatus(Proposal proposal, Long studentId) throws InternshipCreationException {
+        switch (proposal.getStatus()) {
+            case SUBMITTED:
+                throw new InternshipCreationException("Proposal for student with ID " + studentId + " has not yet been approved.");
+            case APPROVED:
+                throw new InternshipCreationException("Proposal for student with ID " + studentId + " has not yet been signed.");
+            case REJECTED:
+                throw new InternshipCreationException("Proposal for student with ID " + studentId + " has been rejected. Internship cannot be started.");
+            case SIGNED_BY_INTERN:
+                throw new InternshipCreationException("Proposal for student with ID " + studentId + " has not yet been signed by the client and committee member.");
+            case SIGNED_BY_CLIENT:
+                throw new InternshipCreationException("Proposal for student with ID " + studentId + " has not yet been signed by the committee member.");
+            case SIGNED_BY_COMMITTEE_MEMBER:
+                break;
+            case FINALIZED:
+                throw new InternshipCreationException("Proposal for student with ID " + studentId + " is finalized and no longer active.");
+            default:
+                throw new InternshipCreationException("Unknown proposal status for student with ID " + studentId);
+        }
+    }
+
+    public Proposal findCorrectProposal(List<Proposal> proposals, Student student) {
+
+        for (Proposal possibleProposal : proposals) {
+            if (possibleProposal.getStudentName().equals(student.getName())
+                    && possibleProposal.getVacancyId().equals(id))
+            {
+               return possibleProposal;
+            }
+        }
+        return null;
     }
 
     public Long getId() {
