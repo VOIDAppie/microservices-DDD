@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "3b3cb02a-bf41-4d40-b34f-6ced5e0b3a71",
-		"name": "Monolit (SchoolActivities)",
+		"name": "RPC (SchoolActivities)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "29567020"
 	},
@@ -189,6 +189,14 @@
 								}
 							},
 							"response": []
+						},
+						{
+							"name": "InternshipsDetails",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
 						}
 					]
 				},
@@ -300,7 +308,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8081/school/1/internships/amount",
+							"raw": "http://localhost:8081/school/1/internships",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -309,8 +317,7 @@
 							"path": [
 								"school",
 								"1",
-								"internships",
-								"amount"
+								"internships"
 							]
 						}
 					},

@@ -29,8 +29,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        List<FakeInternship> internshipsForSchool1 = new ArrayList<>(List.of(new FakeInternship(1L, "A", "A", 1L)));
-        List<FakeInternship> internshipsForSchool2 = new ArrayList<>(List.of(new FakeInternship(2L, "A", "A", 2L)));
+        List<FakeInternship> internshipsForSchool1 = new ArrayList<>(List.of(new FakeInternship(1L, "A", "A", 1L, 1L)));
+        List<FakeInternship> internshipsForSchool2 = new ArrayList<>(List.of(new FakeInternship(2L, "A", "A", 2L, 1L)));
 
 
 //        Student student1 = new Student();
@@ -42,16 +42,20 @@ public class DummyDataRunner implements CommandLineRunner {
         Student inter2 = new Student("2", "@");
         Student inter3 = new Student("3", "@");
         Student inter4 = new Student("4", "@");
+        Student inter5 = new Student("5", "@");
+        Student inter6 = new Student("6", "@");
 
 
 
-        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2));
-        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4));
+        List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2, inter5));
+        List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4, inter6));
 
         this.studentRepository.save(inter1);
         this.studentRepository.save(inter2);
         this.studentRepository.save(inter3);
         this.studentRepository.save(inter4);
+        this.studentRepository.save(inter5);
+        this.studentRepository.save(inter6);
 
         Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
 

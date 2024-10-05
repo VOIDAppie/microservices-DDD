@@ -3,7 +3,6 @@ package nl.hu.inno.hulp.application;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.application.DTO.Proposal;
 import nl.hu.inno.hulp.application.DTO.Student;
-import nl.hu.inno.hulp.application.DTO.VacancyFilterRequest;
 import nl.hu.inno.hulp.data.InternshipRepository;
 import nl.hu.inno.hulp.domain.Adress;
 import nl.hu.inno.hulp.domain.Internship;
@@ -33,7 +32,10 @@ public class InternshipService {
         return internshipRepository.save(internshipCompany);
     }
 
-    public List<Vacancy> getFilteredVacancies(VacancyFilterRequest vacancyFilterRequest) {
+    public List<Vacancy> getFilteredVacancies(
+            String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure,
+            String course, String huSemester, String ictMajor, String academicYear
+    ) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         List<Vacancy> allInternships = new ArrayList<>();
 
@@ -43,16 +45,15 @@ public class InternshipService {
 
         return allInternships.stream()
                 .filter(stage ->
-                        (vacancyFilterRequest.getName() == null || stage.getName().contains(vacancyFilterRequest.getName())) &&
-                                (vacancyFilterRequest.getInternshipTaskName() == null || stage.getInternshipTask().getNaam().contains(vacancyFilterRequest.getInternshipTaskName())) &&
-                                (vacancyFilterRequest.getVacancyType() == null || stage.getVacancyType().equals(vacancyFilterRequest.getVacancyType())) &&
-                                (vacancyFilterRequest.getStartInternship() == null || !stage.getStartInternship().before(vacancyFilterRequest.getStartInternship())) &&
-                                (vacancyFilterRequest.getFinishInternship() == null || !stage.getFinishInternship().after(vacancyFilterRequest.getFinishInternship())) &&
-                                (vacancyFilterRequest.getTrainingStructure() == null || stage.getTrainingStructure().equals(vacancyFilterRequest.getTrainingStructure())) &&
-                                (vacancyFilterRequest.getCourse() == null || stage.getCourse().equals(vacancyFilterRequest.getCourse())) &&
-                                (vacancyFilterRequest.getHU_semester() == null || stage.getHU_semester().equals(vacancyFilterRequest.getHU_semester())) &&
-                                (vacancyFilterRequest.getICT_major() == null || stage.getICT_major().equals(vacancyFilterRequest.getICT_major())) &&
-                                (vacancyFilterRequest.getAcademic_year() == null || stage.getAcademic_year().equals(vacancyFilterRequest.getAcademic_year()))
+                        (name == null || stage.getName().contains(name)) &&
+                        (vacancyType == null || stage.getVacancyType().equals(vacancyType)) &&
+                        (startInternship == null || !stage.getStartInternship().before(startInternship)) &&
+                        (finishInternship == null || !stage.getFinishInternship().after(finishInternship)) &&
+                        (trainingStructure == null || stage.getTrainingStructure().equals(trainingStructure)) &&
+                        (course == null || stage.getCourse().equals(course)) &&
+                        (huSemester == null || stage.getHU_semester().equals(huSemester)) &&
+                        (ictMajor == null || stage.getICT_major().equals(ictMajor)) &&
+                         (academicYear == null || stage.getAcademic_year().equals(academicYear))
                 )
                 .collect(Collectors.toList());
     }
@@ -150,10 +151,9 @@ public class InternshipService {
 
         Internship internship = vacancy.createInternship(student, allProposals);
 
-        internship.setStudentId(studentId);
-
         internshipRepository.save(internshipCompany);
 
         return internship;
     }
+
 }

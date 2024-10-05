@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.schoolactivities;
+package nl.hu.inno.hulp.schoolactivities.data;
 
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import org.springframework.context.annotation.Primary;
@@ -10,7 +10,7 @@ import java.util.List;
 
 @Primary
 @Component
-public class RestFakeInternshipRepository implements ReadOnlyInternShipRepository{
+public class RestFakeInternshipRepository implements ReadOnlyInternShipRepository {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
