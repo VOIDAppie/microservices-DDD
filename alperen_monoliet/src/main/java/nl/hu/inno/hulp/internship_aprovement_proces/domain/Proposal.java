@@ -32,10 +32,6 @@ public class Proposal {
     @ManyToOne
     private Client client;
 
-    @AttributeOverrides({
-            @AttributeOverride(name = "id", column = @Column(name = "vacancy_id", insertable = false, updatable = false)),
-            @AttributeOverride(name = "title", column = @Column(name = "vacancy_title"))
-    })
     @Embedded
     private FakeVacancy vacancy;
 

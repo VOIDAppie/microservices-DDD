@@ -59,7 +59,7 @@ public class ProposalService {
         restActivityRepository.createActivity(proposalRequest.studentId(),action);
 
         FakeVacancy vacancy = optionalVacancy.get();
-        System.out.println("Vacancy: " + vacancy.getId());
+        System.out.println("Vacancy: " + vacancy.getVacancy_id());
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(),intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);

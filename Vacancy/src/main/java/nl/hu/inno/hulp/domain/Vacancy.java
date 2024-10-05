@@ -49,7 +49,7 @@ public class Vacancy {
     public Internship createInternship(Student student, List<Proposal> allProposals) throws InternshipCreationException {
 
         //Find out if the proposal exists with the studentId and vacancyId
-        Proposal proposal = findCorrectProposal(allProposals, student.getId());
+        Proposal proposal = findCorrectProposal(allProposals, student);
 
         //If no matching proposal found, throw an exception
         if (proposal == null) {
@@ -101,11 +101,11 @@ public class Vacancy {
         }
     }
 
-    public Proposal findCorrectProposal(List<Proposal> proposals, Long studentId) {
+    public Proposal findCorrectProposal(List<Proposal> proposals, Student student) {
 
         for (Proposal possibleProposal : proposals) {
-            if (possibleProposal.getStudentId().equals(studentId))
-//                    && possibleProposal.getInternship().equals(id))
+            if (possibleProposal.getStudentName().equals(student.getName())
+                    && possibleProposal.getVacancyId().equals(id))
             {
                return possibleProposal;
             }
