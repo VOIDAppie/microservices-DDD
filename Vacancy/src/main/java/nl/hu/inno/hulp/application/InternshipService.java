@@ -17,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import javax.swing.text.html.Option;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -101,6 +102,19 @@ public class InternshipService {
         return Optional.empty();
     }
 
+    public InternshipCompany findCompanyByVacancyId(Long vacancyId) {
+        List<InternshipCompany> allCompanies = getAllCompanies();
+        for (InternshipCompany company : allCompanies) {
+            Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
+                    .filter(vacancyItem -> vacancyItem.getId().equals(vacancyId))
+                    .findFirst();
+            if (vacancyOptional.isPresent()) {
+                return company;
+            }
+        }
+        throw new RuntimeException("No company with the specified vacancy found");
+    }
+
     public List<Internship> getAllInternships() {
         List<InternshipCompany> allCompanies = getAllCompanies();
         List<Internship> internships = new ArrayList<>();
@@ -127,30 +141,14 @@ public class InternshipService {
         return internshipRepository.findAll();
     }
 
+
     public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
 
-        //Get all companies, and then check for if a company with said vacancyId exists
-        List<InternshipCompany> allCompanies = getAllCompanies();
-        InternshipCompany internshipCompany = null;
-        Vacancy vacancy = null;
+        InternshipCompany internshipCompany = findCompanyByVacancyId(vacancyId);
 
-        //Find the company with the specified vacancy based on the vacancyId
-        for (InternshipCompany company : allCompanies) {
-            Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
-                    .filter(vacancyItem -> vacancyItem.getId().equals(vacancyId))
-                    .findFirst();
-            if (vacancyOptional.isPresent()) {
-                //set the vacancy and company objects
-                internshipCompany = company;
-                vacancy = vacancyOptional.orElseThrow(() -> new RuntimeException("Vacancy not found"));
-                break;
-            }
-        }
-
-        //Ensure that the company exists
-        if (internshipCompany == null) {
-            throw new RuntimeException("No company with the specified vacancy found");
-        }
+        Optional<Vacancy> vacancyOptional = getVacancyById(vacancyId);
+        Vacancy vacancy = vacancyOptional.orElseThrow(() ->
+                new RuntimeException("No vacancy with id " + vacancyId + " found"));
 
         StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
         Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
@@ -171,5 +169,4 @@ public class InternshipService {
 
         return internship;
     }
-
 }
