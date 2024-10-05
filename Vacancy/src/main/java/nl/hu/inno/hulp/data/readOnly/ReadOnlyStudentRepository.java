@@ -1,6 +1,6 @@
 package nl.hu.inno.hulp.data.readOnly;
 
-import nl.hu.inno.hulp.application.DTO.Student;
+import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -12,8 +12,8 @@ public class ReadOnlyStudentRepository {
 
     private RestTemplate restTemplate = new RestTemplate();
 
-    public Student findStudentById(Long studentId) {
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, Student.class, studentId);
+    public StudentDTO findStudentById(Long studentId) {
+        ResponseEntity<StudentDTO> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, StudentDTO.class);
         return Objects.requireNonNull(response.getBody());
     }
 

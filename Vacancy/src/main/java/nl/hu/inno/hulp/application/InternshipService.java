@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.application.DTO.Proposal;
 import nl.hu.inno.hulp.application.DTO.Student;
 import nl.hu.inno.hulp.data.InternshipRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
+import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
 import nl.hu.inno.hulp.data.readOnly.ReadOnlyProposalRepository;
 import nl.hu.inno.hulp.data.readOnly.ReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Adress;
@@ -151,7 +152,8 @@ public class InternshipService {
             throw new RuntimeException("No company with the specified vacancy found");
         }
 
-        Student student = readOnlyStudentRepository.findStudentById(studentId);
+        StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
+        Student student = new Student(studentDTO.getId(), studentDTO.getName(), studentDTO.getInternships());
 
         List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
