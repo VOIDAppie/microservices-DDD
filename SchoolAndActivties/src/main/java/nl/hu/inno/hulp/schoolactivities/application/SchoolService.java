@@ -2,15 +2,14 @@ package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
-import nl.hu.inno.hulp.schoolactivities.data.RestFakeInternshipRepository;
+import nl.hu.inno.hulp.schoolactivities.data.*;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
-import nl.hu.inno.hulp.schoolactivities.data.RestFakeVacancyRepository;
-import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
-import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternshipCompany;
+import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeVacancy;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Validated
 @Service
@@ -32,12 +32,15 @@ public class SchoolService {
 
     private final StudentRepository studentRepository;
 
+    private final RestFakeInternshipCompanyRepository restFakeInternshipCompanyRepository;
+
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, RestFakeVacancyRepository restFakeVacancyRepository, StudentRepository studentRepository) {
+    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, RestFakeVacancyRepository restFakeVacancyRepository, StudentRepository studentRepository, RestFakeInternshipCompanyRepository restFakeInternshipCompanyRepository) {
         this.schoolRepository = schoolRepository;
         this.restFakeInternshipRepository = restFakeInternshipRepository;
         this.restFakeVacancyRepository = restFakeVacancyRepository;
         this.studentRepository = studentRepository;
+        this.restFakeInternshipCompanyRepository = restFakeInternshipCompanyRepository;
     }
 
     public SchoolResponse createSchool(SchoolDTO dto) {
@@ -81,8 +84,35 @@ public class SchoolService {
 
     public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId)
     {
-        System.out.println(restFakeVacancyRepository.getFilteredVacancies());
-        return List.of(null);
+        List<FakeInternship> internships = this.getInternshipsOfSchool(schoolId);
+        List<FakeVacancy> vacancies = restFakeVacancyRepository.getFilteredVacancies();
+        List<FakeInternshipCompany> companies = restFakeInternshipCompanyRepository.getAllCompanies();
+
+
+        return internships.stream()
+                .flatMap(internship -> vacancies.stream()
+                        .filter(vacancy -> vacancy.getInternshipId().equals(internship.getId()))
+                        .flatMap(vacancy -> companies.stream()
+                                .filter(company -> company.getVacancieIds().contains(vacancy.getId()))
+                                .map(company -> {
+                                    Long studentId = internship.getStudentId();
+                                    String studentName = studentRepository.getById(studentId).getName();
+                                    return new DetailledInternshipsOfSchoolResponse(
+                                            internship.getId(),
+                                            internship.getName(),
+                                            internship.getDescription(),
+                                            company.getId(),
+                                            company.getName(),
+                                            studentId,
+                                            studentName,
+                                            vacancy.getId(),
+                                            vacancy.getName(),
+                                            vacancy.getVacancyType()
+                                    );
+                                })
+                        )
+                )
+                .collect(Collectors.toList());
     }
 
     public List<ActivityResponse> getActivitiesOfSchool(Long schoolId) {

@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.schoolactivities;
+package nl.hu.inno.hulp.schoolactivities.data;
 
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 

@@ -1,6 +1,5 @@
 package nl.hu.inno.hulp.schoolactivities.data;
 
-import nl.hu.inno.hulp.schoolactivities.data.ReadOnlyInternShipRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.ResponseEntity;

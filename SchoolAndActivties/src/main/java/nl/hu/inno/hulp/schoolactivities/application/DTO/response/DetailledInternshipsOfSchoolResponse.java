@@ -3,9 +3,14 @@ package nl.hu.inno.hulp.schoolactivities.application.DTO.response;
 public record DetailledInternshipsOfSchoolResponse(
 
         long internshipId,
-        String name,
+        String nameOfInternship,
+        String description,
         long companyId,
+        String companyName,
         long studentId,
-        long setUpByVacancyId
+        String studentName,
+        long setUpByVacancyId,
+        String vacancyName,
+        String vacancyType
 
 ) { }
