@@ -1,17 +1,19 @@
 package nl.hu.inno.hulp.data.readOnly.DTO;
 
+import nl.hu.inno.hulp.application.DTO.ProposalStatus;
+
 public class ProposalDTO {
     private Long proposalId;
     private String title;
     private String description;
-    private String status;
+    private ProposalStatus status;
     private String studentName;
     private String committeeMemberName;
     private String clientName;
     private Long vacancyId;
 
     public ProposalDTO(Long proposalId, String title, String description,
-                       String status, String studentName, String committeeMemberName,
+                       ProposalStatus status, String studentName, String committeeMemberName,
                        String clientName, Long vacancyId) {
         this.proposalId = proposalId;
         this.title = title;
@@ -35,7 +37,7 @@ public class ProposalDTO {
         return description;
     }
 
-    public String getStatus() {
+    public ProposalStatus getStatus() {
         return status;
     }
 

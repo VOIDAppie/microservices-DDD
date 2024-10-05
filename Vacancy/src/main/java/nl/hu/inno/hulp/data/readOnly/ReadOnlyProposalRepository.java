@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.data.readOnly;
 
 import nl.hu.inno.hulp.application.DTO.Proposal;
+import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -12,8 +13,8 @@ import java.util.Objects;
 public class ReadOnlyProposalRepository {
     private RestTemplate restTemplate = new RestTemplate();
 
-    public List<Proposal> findAll() {
-        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals/alllogs", Proposal[].class);
+    public List<ProposalDTO> findAll() {
+        ResponseEntity<ProposalDTO[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals/alllogs", ProposalDTO[].class);
         return List.of(Objects.requireNonNull(proposalResponse.getBody()));
     }
 }
