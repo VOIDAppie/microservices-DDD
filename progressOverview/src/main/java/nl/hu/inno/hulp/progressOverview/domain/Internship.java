@@ -34,7 +34,7 @@ public class Internship {
     }
 
     public void addInternLog(InternLog internLog){
-        if (internLog != null && internLogs.contains(internLog)){
+        if (internLog != null && !internLogs.contains(internLog)){
             internLogs.add(internLog);
         }
     }
@@ -47,7 +47,7 @@ public class Internship {
     }
 
     public void addReviewerLog(ReviewerLog reviewerLog){
-        if (reviewerLog != null && reviewerLogs.contains(reviewerLog)){
+        if (reviewerLog != null && !reviewerLogs.contains(reviewerLog)){
             reviewerLogs.add(reviewerLog);
         }
     }
