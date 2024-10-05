@@ -22,11 +22,11 @@ public class School {
     @Transient
     private List<FakeInternship> internships = new ArrayList<>();
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JsonManagedReference
+    @OneToMany()
+//    @JsonManagedReference
     private List<Student> students = new ArrayList<>();
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany()
     private List<Activity> activities;
 
     public School(Long id, String name, Adress adress) {

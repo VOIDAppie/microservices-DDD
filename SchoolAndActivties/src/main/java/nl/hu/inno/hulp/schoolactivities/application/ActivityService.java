@@ -34,11 +34,11 @@ public class ActivityService {
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new EntityNotFoundException("Student not found"));
         Activity activity = new Activity(student, action);
+        activityRepository.save(activity);
 
         School school = student.getSchool();
         school.getActivities().add(activity);
         schoolRepository.save(school);
-        activityRepository.save(activity);
         return new ActivityResponse(activity.getId(), studentId, activity.getDate(), activity.getTime(), activity.getTypeOfAction()) ;
     }
 

@@ -3,8 +3,10 @@ package nl.hu.inno.hulp.schoolactivities.application;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.RestFakeInternshipRepository;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
+import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
@@ -14,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Validated
 @Service
@@ -24,10 +27,13 @@ public class SchoolService {
 
     private final RestFakeInternshipRepository restFakeInternshipRepository;
 
+    private final StudentRepository studentRepository;
+
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository) {
+    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, StudentRepository studentRepository) {
         this.schoolRepository = schoolRepository;
         this.restFakeInternshipRepository = restFakeInternshipRepository;
+        this.studentRepository = studentRepository;
     }
 
     public SchoolResponse createSchool(SchoolDTO dto) {
@@ -51,7 +57,7 @@ public class SchoolService {
         School school = this.privateGetSchool(id);
 
         Adress adress = school.getAdress();
-        adress.updateAdress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
+        adress = adress.newAdress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
 
         school.updateSchool(dto.name(), adress);
         this.schoolRepository.save(school);
@@ -60,12 +66,20 @@ public class SchoolService {
 
     public void deleteSchool(Long id) {
         School school = this.privateGetSchool(id);
+
+        for (Student s: school.getStudents())
+        {
+            s.setSchool(null);
+            studentRepository.save(s);
+        }
         this.schoolRepository.delete(school);
     }
 
-    public List<Activity> getActivitiesOfSchool(Long schoolId) {
+    public List<ActivityResponse> getActivitiesOfSchool(Long schoolId) {
         School school = this.privateGetSchool(schoolId);
-        return school.getActivities();
+        return school.getActivities().stream()
+                .map(a -> new ActivityResponse(a.getId(), a.getStudent().getId(), a.getDate(), a.getTime(), a.getTypeOfAction()))
+                .toList();
     }
 
     public BillResponse totalBillOfSchool(Long schoolId) {

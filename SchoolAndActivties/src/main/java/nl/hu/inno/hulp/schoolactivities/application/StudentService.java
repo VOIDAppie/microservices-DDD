@@ -41,7 +41,8 @@ public class StudentService {
 
     public StudentResponse getStudent(Long id) {
         Student student = this.privateGetStudent(id);
-        return new StudentResponse(student.getId(), student.getName(), student.getEmail(), student.getSchool().getId());
+        Long schoolId = (student.getSchool() != null) ? student.getSchool().getId() : null;
+        return new StudentResponse(student.getId(), student.getName(), student.getEmail(), schoolId);
     }
 
     public StudentResponse updateStudent(Long id, StudentDTO dto) {

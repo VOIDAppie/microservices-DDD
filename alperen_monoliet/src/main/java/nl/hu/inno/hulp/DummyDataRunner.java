@@ -30,8 +30,6 @@ public class DummyDataRunner implements CommandLineRunner {
     public void run(String... args) throws Exception {
         FakeStudent inter1 = new FakeStudent(1L,"1", "@");
         FakeStudent inter2 = new FakeStudent(2L, "2", "@");
-        FakeStudent inter3 = new FakeStudent(3L,"3", "@");
-        FakeStudent inter4 = new FakeStudent(4L,"4", "@");
 
         CommitteeMember commiteeMember1 = new CommitteeMember("1", "@");
 

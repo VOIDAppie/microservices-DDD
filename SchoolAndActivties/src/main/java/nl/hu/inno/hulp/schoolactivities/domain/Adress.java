@@ -2,6 +2,8 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.Embeddable;
 
+import java.util.Objects;
+
 @Embeddable
 public class Adress {
     private String streetName;
@@ -16,58 +18,56 @@ public class Adress {
         this.city = city;
         this.country = country;
         this.postcode = postcode;
+
+        this.validate();
     }
 
     protected Adress() {
 
     }
 
-    public void updateAdress(String streetName, Integer streetNumber, String city, String country, String postcode) {
-        if (streetName != null) this.streetName = streetName;
-        if (streetNumber != null) this.streetNumber = streetNumber;
-        if (city != null) this.city = city;
-        if (country != null) this.country = country;
-        if (postcode != null) this.postcode = postcode;
+    private void validate() {
+        if (streetName == null || streetName.isEmpty()) {
+            throw new IllegalArgumentException("Street name cannot be null or empty");
+        }
+        if (city == null || city.isEmpty()) {
+            throw new IllegalArgumentException("City cannot be null or empty");
+        }
+        if (country == null || country.isEmpty()) {
+            throw new IllegalArgumentException("Country cannot be null or empty");
+        }
+        if (postcode == null || postcode.isEmpty()) {
+            throw new IllegalArgumentException("Postcode cannot be null or empty");
+        }
     }
 
+    public Adress newAdress(String streetName, Integer streetNumber, String city, String country, String postcode)
+    {
+        return new Adress(streetName, streetNumber, city, country, postcode);
+    }
 
     public String getStreetName() {
         return streetName;
     }
-
-    public void setStreetName(String streetName) {
-        this.streetName = streetName;
-    }
-
-    public int getStreetNumber() {
-        return streetNumber;
-    }
-
-    public void setStreetNumber(int streetNumber) {
-        this.streetNumber = streetNumber;
-    }
-
+    public int getStreetNumber() {return streetNumber;}
     public String getCity() {
         return city;
     }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
     public String getCountry() {
         return country;
     }
+    public String getPostcode() {return postcode;}
 
-    public void setCountry(String country) {
-        this.country = country;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Adress adress = (Adress) o;
+        return streetNumber == adress.streetNumber && streetName.equals(adress.streetName) && city.equals(adress.city) && country.equals(adress.country) && postcode.equals(adress.postcode);
     }
 
-    public String getPostcode() {
-        return postcode;
-    }
-
-    public void setPostcode(String postcode) {
-        this.postcode = postcode;
+    @Override
+    public int hashCode() {
+        return Objects.hash(streetName, streetNumber, city, country, postcode);
     }
 }
