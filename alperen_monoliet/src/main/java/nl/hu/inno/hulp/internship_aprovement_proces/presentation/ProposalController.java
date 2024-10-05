@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.internship_aprovement_proces.application.request.Approval
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.response.ProposalResponse;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.Proposal;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.ProposalForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

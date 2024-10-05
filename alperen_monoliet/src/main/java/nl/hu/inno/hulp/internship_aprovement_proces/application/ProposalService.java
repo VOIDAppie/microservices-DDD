@@ -31,6 +31,7 @@ public class ProposalService {
     private final RestActivityRepository restActivityRepository;
     private final RestInternshipRepository restInternshipRepository;
 
+
     public ProposalService(ProposalRepository proposalRepository, ReadOnlyStudentRepository readOnlyStudentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, RestActivityRepository restActivityRepository, ClientRepository clientRepository, RestInternshipRepository restInternshipRepository) {
 
         this.proposalRepository = proposalRepository;
@@ -58,8 +59,8 @@ public class ProposalService {
         restActivityRepository.createActivity(proposalRequest.studentId(),action);
 
         FakeVacancy vacancy = optionalVacancy.get();
-        System.out.println("Vacancy: " + vacancy.getId());
-        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern, vacancy);
+        System.out.println("Vacancy: " + vacancy.getVacancy_id());
+        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(),intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
         return mapToProposalResponse(savedProposal);
     }
@@ -69,7 +70,7 @@ public class ProposalService {
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
 
         String action = "Approve_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getStudent_id(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getStudentId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -103,7 +104,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getStudent_id(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getStudentId(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
@@ -137,8 +138,8 @@ public class ProposalService {
                 proposal.getIntern().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
                 proposal.getClient() != null ? proposal.getClient().getName() :null,
-                proposal.getVacancy().getId(),
-                proposal.getVacancy().getTitle()
+                proposal.getVacancy().getVacancy_id()
+
         );
     }
 

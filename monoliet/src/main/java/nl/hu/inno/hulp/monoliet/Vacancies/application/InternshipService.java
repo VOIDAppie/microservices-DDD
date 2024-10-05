@@ -162,6 +162,7 @@ public class InternshipService {
         return internship;
     }
 
-    public ThreadLocal<Object> getVacancyById(Long vacancyId) {
+    public ThreadLocal<Vacancy> getVacancyById(Long vacancyId) {
+        return null;
     }
 }

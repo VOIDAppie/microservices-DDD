@@ -8,10 +8,12 @@ import nl.hu.inno.hulp.domain.InternshipCompany;
 import nl.hu.inno.hulp.domain.Vacancy;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
 import nl.hu.inno.hulp.domain.exceptions.StageBedrijfCouldNotBeCreated;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -84,7 +86,7 @@ public class InternshipController {
     ) {
         try {
             Internship internship = this.internshipService.startNewInternship(
-                    vacancyId, studentIdRequest.getId()
+                    vacancyId, studentIdRequest.getStudentId()
             );
             return new InternshipResponse(internship.getId(), internship.getNaam(), internship.getDescription(), internship.getSchoolId(), internship.getStudentId());
         } catch (StageBedrijfCouldNotBeCreated exception) {
@@ -145,10 +147,20 @@ public class InternshipController {
 
     @GetMapping("/filtered")
     public List<VacancyRequest> getFilteredInternships(
-            @RequestBody VacancyFilterRequest vacancyFilterRequest
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String vacancyType,
+            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd") Date startInternship,
+            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd") Date finishInternship,
+            @RequestParam(required = false) String trainingStructure,
+            @RequestParam(required = false) String course,
+            @RequestParam(required = false) String huSemester,
+            @RequestParam(required = false) String ictMajor,
+            @RequestParam(required = false) String academicYear
     ) {
         try {
-            return this.internshipService.getFilteredVacancies(vacancyFilterRequest).stream()
+            return this.internshipService.getFilteredVacancies(name,
+                            vacancyType, startInternship, finishInternship,
+                            trainingStructure, course, huSemester, ictMajor, academicYear).stream()
                     .map(internship -> new VacancyRequest(
                             internship.getId(),
                             internship.getName(),

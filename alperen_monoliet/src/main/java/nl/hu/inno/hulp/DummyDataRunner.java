@@ -30,8 +30,6 @@ public class DummyDataRunner implements CommandLineRunner {
     public void run(String... args) throws Exception {
         FakeStudent inter1 = new FakeStudent(1L,"1", "@");
         FakeStudent inter2 = new FakeStudent(2L, "2", "@");
-        FakeStudent inter3 = new FakeStudent(3L,"3", "@");
-        FakeStudent inter4 = new FakeStudent(4L,"4", "@");
 
         CommitteeMember commiteeMember1 = new CommitteeMember("1", "@");
 
@@ -39,7 +37,7 @@ public class DummyDataRunner implements CommandLineRunner {
         Client client2 = new Client("BAS", "@");
 
         FakeVacancy vacancy1 = new FakeVacancy(1L, "titel");
-        FakeVacancy vacancy2 = new FakeVacancy(1L, "titel");
+        FakeVacancy vacancy2 = new FakeVacancy(2L, "titel");
 
         Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1, vacancy1);
         Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2, vacancy2);

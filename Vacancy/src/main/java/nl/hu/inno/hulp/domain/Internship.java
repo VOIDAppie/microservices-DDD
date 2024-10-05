@@ -16,8 +16,9 @@ public class Internship {
     private InternshipProgress internshipProgress;
     private Long studentId;
 
-    public Internship(String naam, String description) {
+    public Internship(String naam, Long studentId, String description) {
         this.naam = naam;
+        this.studentId = studentId;
         this.description = description;
         this.internshipProgress = InternshipProgress.IN_PROGRESS;
     }

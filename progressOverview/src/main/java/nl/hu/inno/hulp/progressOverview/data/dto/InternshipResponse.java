@@ -1,6 +1,6 @@
 package nl.hu.inno.hulp.progressOverview.data.dto;
 
-public class Internship {
+public class InternshipResponse {
     private Long id;
 
     private String name;
@@ -9,7 +9,7 @@ public class Internship {
     private Long schoolId;
     private Long studentId;
 
-    public Internship(Long id, String name, String description, Long schoolId, Long studentId) {
+    public InternshipResponse(Long id, String name, String description, Long schoolId, Long studentId) {
         this.id = id;
         this.name = name;
         this.description = description;
