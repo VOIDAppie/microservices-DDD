@@ -1,10 +1,12 @@
 package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.schoolactivities.RestFakeInternshipRepository;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.data.RestFakeInternshipRepository;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.data.RestFakeVacancyRepository;
 import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
@@ -16,7 +18,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Validated
 @Service
@@ -27,12 +28,15 @@ public class SchoolService {
 
     private final RestFakeInternshipRepository restFakeInternshipRepository;
 
+    private final RestFakeVacancyRepository restFakeVacancyRepository;
+
     private final StudentRepository studentRepository;
 
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, StudentRepository studentRepository) {
+    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, RestFakeVacancyRepository restFakeVacancyRepository, StudentRepository studentRepository) {
         this.schoolRepository = schoolRepository;
         this.restFakeInternshipRepository = restFakeInternshipRepository;
+        this.restFakeVacancyRepository = restFakeVacancyRepository;
         this.studentRepository = studentRepository;
     }
 
@@ -73,6 +77,12 @@ public class SchoolService {
             studentRepository.save(s);
         }
         this.schoolRepository.delete(school);
+    }
+
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId)
+    {
+        System.out.println(restFakeVacancyRepository.getFilteredVacancies());
+        return List.of(null);
     }
 
     public List<ActivityResponse> getActivitiesOfSchool(Long schoolId) {
