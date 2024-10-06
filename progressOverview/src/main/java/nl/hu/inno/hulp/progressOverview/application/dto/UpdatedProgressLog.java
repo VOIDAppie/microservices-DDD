@@ -11,9 +11,7 @@ public record UpdatedProgressLog(
         @JsonFormat(pattern = "dd-MM-yyyy")
         @DateTimeFormat(pattern = "dd-MM-yyyy")
         LocalDate logDate,
-        @NotNull
         String internLog,
-        @NotNull
         Integer hoursSpent
 ){
 }

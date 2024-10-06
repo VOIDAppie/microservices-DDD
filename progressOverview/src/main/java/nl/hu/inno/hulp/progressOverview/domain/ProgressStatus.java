@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.monoliet.progressReview.domain;
+package nl.hu.inno.hulp.progressOverview.domain;
 
 public enum ProgressStatus {
     ONTRACK,

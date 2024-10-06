@@ -17,7 +17,11 @@ public class Internship {
 
     @OneToMany
     @Cascade(CascadeType.ALL)
-    private List<InternLog> internLogs = new ArrayList<>();
+    private final List<InternLog> internLogs = new ArrayList<>();
+
+    @OneToMany
+    @Cascade(CascadeType.ALL)
+    private final List<ReviewerLog> reviewerLogs = new ArrayList<>();
 
     protected Internship(){
         this.internshipId = 0L;
@@ -30,7 +34,7 @@ public class Internship {
     }
 
     public void addInternLog(InternLog internLog){
-        if (internLog!= null){
+        if (internLog != null && !internLogs.contains(internLog)){
             internLogs.add(internLog);
         }
     }
@@ -39,6 +43,19 @@ public class Internship {
         return internLogs.stream()
                 .filter(
                         internLog -> internLog.getId().equals(logId)
+                ).findFirst();
+    }
+
+    public void addReviewerLog(ReviewerLog reviewerLog){
+        if (reviewerLog != null && !reviewerLogs.contains(reviewerLog)){
+            reviewerLogs.add(reviewerLog);
+        }
+    }
+
+    public Optional<ReviewerLog> getReviewerLogById(Long logId){
+        return reviewerLogs.stream()
+                .filter(
+                        reviewerLog -> reviewerLog.getId().equals(logId)
                 ).findFirst();
     }
 
@@ -52,5 +69,9 @@ public class Internship {
 
     public List<InternLog> getInternLogs() {
         return internLogs.stream().toList();
+    }
+
+    public List<ReviewerLog> getReviewerLogs() {
+        return reviewerLogs.stream().toList();
     }
 }

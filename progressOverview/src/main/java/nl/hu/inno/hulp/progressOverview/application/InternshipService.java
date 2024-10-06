@@ -30,28 +30,17 @@ public class InternshipService {
                 .filter(
                         internship -> internship.getInternshipId().equals(internshipId)
                 ).findFirst();
+
         if (optionalInternship.isPresent()){
             return optionalInternship;
 
-        } else if (doesInternshipExistExternal(internshipId)){
+        } else {
             List<Internship> internships = internshipExternalService.getAllInternships();
 
             return internships.stream()
                     .filter(
                             internship -> internship.getInternshipId().equals(internshipId)
                     ).findFirst();
-        } else {
-            return Optional.empty();
         }
-    }
-
-    private boolean doesInternshipExistExternal(Long internshipId){
-        Optional<Internship> optionalInternship = this.internshipExternalService
-                .getAllInternships()
-                .stream()
-                .filter(
-                        internship -> internship.getInternshipId().equals(internshipId)
-                ).findFirst();
-        return optionalInternship.isPresent();
     }
 }
