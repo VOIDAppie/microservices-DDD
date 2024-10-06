@@ -1,5 +1,8 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities;
 
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class FakeStudent {
     private Long studentId;
     private String name;
@@ -25,5 +28,9 @@ public class FakeStudent {
 
     public String getEmail() {
         return email;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }
