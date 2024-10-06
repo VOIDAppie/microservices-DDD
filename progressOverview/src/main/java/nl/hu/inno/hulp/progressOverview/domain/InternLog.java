@@ -70,7 +70,6 @@ public class InternLog {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        System.out.println("1. "+this+"\n2."+o);
         InternLog internLog1 = (InternLog) o;
         return Objects.equals(logDate, internLog1.logDate) && Objects.equals(internLog, internLog1.internLog) && Objects.equals(hoursSpent, internLog1.hoursSpent);
     }

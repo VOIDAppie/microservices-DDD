@@ -2,6 +2,9 @@ package nl.hu.inno.hulp.progressOverview.application;
 
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.progressOverview.application.dto.NewProgressReview;
+import nl.hu.inno.hulp.progressOverview.application.exception.InternLogNotFound;
+import nl.hu.inno.hulp.progressOverview.application.exception.InternshipNotFound;
+import nl.hu.inno.hulp.progressOverview.application.exception.ReviewerLogNotFound;
 import nl.hu.inno.hulp.progressOverview.data.ActivityService;
 import nl.hu.inno.hulp.progressOverview.domain.InternLog;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
@@ -56,7 +59,7 @@ public class ReviewerLogService {
                             .findFirst()
                             .get();
                 } else {
-                    throw new RuntimeException("intern doesn't match with Log");
+                    throw new InternLogNotFound("intern log doesn't match with Intern");
                 }
             } else {
                 ReviewerLog reviewerLog = new ReviewerLog(
@@ -75,7 +78,7 @@ public class ReviewerLogService {
                         .get();
             }
         } else {
-            throw new RuntimeException("internship not found");
+            throw new InternshipNotFound("internship not found");
         }
     }
 
@@ -92,10 +95,10 @@ public class ReviewerLogService {
                 this.activityService.createActivity(internId, action);
                 return progressReviewOptional.get();
             } else {
-                throw new RuntimeException("reviewer log not found");//TODO : better exceptions
+                throw new ReviewerLogNotFound("reviewer log not found");
             }
         } else {
-            throw new RuntimeException("Internship not found");
+            throw new InternshipNotFound("Internship not found");
         }
     }
 
@@ -105,7 +108,7 @@ public class ReviewerLogService {
         if (internshipOptional.isPresent()){
             return internshipOptional.get().getReviewerLogs();
         } else {
-            throw new RuntimeException("Internship not found");
+            throw new InternshipNotFound("Internship not found");
         }
     }
 
