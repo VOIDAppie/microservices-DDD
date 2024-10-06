@@ -72,8 +72,8 @@ public class ProposalService {
 
 
         String action = "Approve_proposal";
-        System.out.println("Student ID before sending to RestActivityRepository: " + proposal.getIntern().getStudentId());
-        restActivityRepository.createActivity(proposal.getIntern().getStudentId(),action);
+        System.out.println("Student ID before sending to RestActivityRepository: " + proposal.getIntern().getId());
+        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -107,7 +107,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getStudentId(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
