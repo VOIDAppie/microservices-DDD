@@ -18,7 +18,9 @@ public class RestStudentRepository implements ReadOnlyStudentRepository {
     public Optional<FakeStudent> findStudentById(Long id) {
         ResponseEntity<FakeStudent> response = this.restTemplate.getForEntity("http://localhost:8081/student/" + id, FakeStudent.class);
         if (response.getStatusCode().is2xxSuccessful()) {
-            return Optional.of(response.getBody());
+            FakeStudent finalStudent = response.getBody();
+            finalStudent.setId(id);
+            return Optional.of(finalStudent);
 
         } else {
             return Optional.empty();

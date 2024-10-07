@@ -19,7 +19,7 @@ public class Proposal {
     private ProposalStatus status;
 
     @AttributeOverrides({
-            @AttributeOverride(name = "id", column = @Column(name = "student_id", insertable = false, updatable = false)),
+            @AttributeOverride(name = "id", column = @Column(name = "student_id")),
             @AttributeOverride(name = "name", column = @Column(name = "student_name")),
             @AttributeOverride(name = "email", column = @Column(name = "student_email"))
     })

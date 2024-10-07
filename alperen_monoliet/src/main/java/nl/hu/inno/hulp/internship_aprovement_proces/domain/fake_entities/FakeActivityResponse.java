@@ -5,7 +5,7 @@ import java.time.LocalTime;
 
 public record FakeActivityResponse(
         Long id,
-        Long StudentId,
+        Long studentId,
         LocalDate date,
         LocalTime time,
         String typeOfAction

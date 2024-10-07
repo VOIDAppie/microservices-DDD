@@ -68,9 +68,12 @@ public class ProposalService {
     public ProposalResponse approveProposal(Long proposalId, ApprovalRequest approvalRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
+        System.out.println("Intern in Proposal: " + proposal.getIntern());
+
 
         String action = "Approve_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getStudentId(),action);
+        System.out.println("Student ID before sending to RestActivityRepository: " + proposal.getIntern().getId());
+        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -104,7 +107,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getStudentId(),action);
+        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
@@ -137,8 +140,7 @@ public class ProposalService {
                 proposal.getStatus().name(),
                 proposal.getIntern().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
-                proposal.getClient() != null ? proposal.getClient().getName() :null,
-                proposal.getVacancy().getVacancy_id()
+                proposal.getClient() != null ? proposal.getClient().getName() :null
 
         );
     }

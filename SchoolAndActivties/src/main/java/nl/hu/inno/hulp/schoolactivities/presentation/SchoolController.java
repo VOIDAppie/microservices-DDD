@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.schoolactivities.presentation;
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
@@ -120,6 +121,20 @@ public class SchoolController {
     public BillResponse totalBillOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.totalBillOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping("{id}/internships/details")
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(@PathVariable("id") Long id)
+    {
+        System.out.println("SchoolController");
+        try {
+            return this.schoolService.getDetailledInternshipsOfSchool(id);
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,

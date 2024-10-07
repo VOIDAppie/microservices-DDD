@@ -3,6 +3,8 @@ package nl.hu.inno.hulp.progressOverview.application;
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.progressOverview.application.dto.NewProgressLog;
 import nl.hu.inno.hulp.progressOverview.application.dto.UpdatedProgressLog;
+import nl.hu.inno.hulp.progressOverview.application.exception.InternLogNotFound;
+import nl.hu.inno.hulp.progressOverview.application.exception.InternshipNotFound;
 import nl.hu.inno.hulp.progressOverview.data.ActivityService;
 import nl.hu.inno.hulp.progressOverview.domain.InternLog;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
@@ -32,7 +34,7 @@ public class InternLogService {
 
             return optionalInternship.get().getInternLogs();
         } else {
-            throw new RuntimeException("Internship does not exist");
+            throw new InternshipNotFound("Internship not found");
         }
     }
 
@@ -59,7 +61,7 @@ public class InternLogService {
                     .findFirst()
                     .get();
         } else {
-            throw new RuntimeException("invalid internship");//TODO: make more specific exceptions
+            throw new InternshipNotFound("internship not found");
         }
 
     }
@@ -92,14 +94,11 @@ public class InternLogService {
                 internship = this.internshipService.save(internship);
                 return internship.getInternLogById(logId).get();
             } else {
-                throw new RuntimeException("log not found");//TODO: make more specific exceptions
+                throw new InternLogNotFound("log not found");
             }
 
         } else {
-            //There is not a check for the existence of the internship because,
-            //a log can only exist if the database knows the internship.
-            //Therefore, there cannot be an internLog to update
-            throw new RuntimeException("internship has no logs or doesn't exist");//TODO: make more specific exceptions
+            throw new InternshipNotFound("internship not found");
         }
 
     }
