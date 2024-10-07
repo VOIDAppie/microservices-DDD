@@ -6,18 +6,15 @@ import nl.hu.inno.hulp.application.DTO.Student;
 import nl.hu.inno.hulp.data.InternshipRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
-import nl.hu.inno.hulp.data.readOnly.ReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.ReadOnlyStudentRepository;
+import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Adress;
 import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
 import nl.hu.inno.hulp.domain.Vacancy;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
-import javax.swing.text.html.Option;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -25,15 +22,15 @@ import java.util.stream.Collectors;
 @Transactional
 public class InternshipService {
     private static InternshipRepository internshipRepository;
-    private static ReadOnlyStudentRepository readOnlyStudentRepository;
-    private static ReadOnlyProposalRepository readOnlyProposalRepository;
+    private static JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
+    private static JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
 
     public InternshipService(InternshipRepository internshipRepository,
-                             ReadOnlyStudentRepository readOnlyStudentRepository,
-                             ReadOnlyProposalRepository readOnlyProposalRepository) {
+                             JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository,
+                             JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository) {
         this.internshipRepository = internshipRepository;
-        this.readOnlyStudentRepository = readOnlyStudentRepository;
-        this.readOnlyProposalRepository = readOnlyProposalRepository;
+        this.jpaReadOnlyStudentRepository = jpaReadOnlyStudentRepository;
+        this.jpaReadOnlyProposalRepository = jpaReadOnlyProposalRepository;
     }
 
     public InternshipCompany createCompany(String name, String streetName, int streetNumber,
@@ -50,6 +47,7 @@ public class InternshipService {
         List<InternshipCompany> allCompanies = getAllCompanies();
         List<Vacancy> allInternships = new ArrayList<>();
 
+//      get all vacancies
         for (InternshipCompany internshipCompany : allCompanies) {
             allInternships.addAll(internshipCompany.getVacancies());
         }
@@ -96,10 +94,10 @@ public class InternshipService {
         Vacancy vacancy = vacancyOptional.orElseThrow(() ->
                 new RuntimeException("No vacancy with id " + vacancyId + " found"));
 
-        StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
+        StudentDTO studentDTO = jpaReadOnlyStudentRepository.findStudentById(studentId);
         Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
 
-        List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
+        List<ProposalDTO> proposalDTOS = jpaReadOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
                 proposalDTO -> new Proposal(
                         proposalDTO.getVacancyId(),
