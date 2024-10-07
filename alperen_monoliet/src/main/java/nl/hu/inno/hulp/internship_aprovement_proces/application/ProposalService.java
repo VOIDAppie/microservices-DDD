@@ -140,8 +140,8 @@ public class ProposalService {
                 proposal.getStatus().name(),
                 proposal.getIntern().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
-                proposal.getClient() != null ? proposal.getClient().getName() :null
-
+                proposal.getClient() != null ? proposal.getClient().getName() :null,
+                proposal.getVacancy().getVacancy_id()
         );
     }
 
