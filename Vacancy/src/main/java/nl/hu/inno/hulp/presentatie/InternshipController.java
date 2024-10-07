@@ -1,7 +1,12 @@
 package nl.hu.inno.hulp.presentatie;
 
 
-import nl.hu.inno.hulp.application.DTO.*;
+import nl.hu.inno.hulp.application.DTO.requests.CompanyRequest;
+import nl.hu.inno.hulp.application.DTO.requests.StudentIdRequest;
+import nl.hu.inno.hulp.application.DTO.requests.VacancyRequest;
+import nl.hu.inno.hulp.application.DTO.responses.InternshipCompanyResponse;
+import nl.hu.inno.hulp.application.DTO.responses.InternshipResponse;
+import nl.hu.inno.hulp.application.DTO.responses.VacancyResponse;
 import nl.hu.inno.hulp.application.InternshipService;
 import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
