@@ -1,6 +1,6 @@
 package nl.hu.inno.hulp.data.readOnly.DTO;
 
-import nl.hu.inno.hulp.application.DTO.ProposalStatus;
+import nl.hu.inno.hulp.domain.ProposalStatus;
 
 public class ProposalDTO {
     private Long proposalId;

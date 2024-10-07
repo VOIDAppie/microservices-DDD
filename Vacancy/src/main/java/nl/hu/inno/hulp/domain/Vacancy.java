@@ -1,8 +1,6 @@
 package nl.hu.inno.hulp.domain;
 
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.application.DTO.Proposal;
-import nl.hu.inno.hulp.application.DTO.Student;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
 
 

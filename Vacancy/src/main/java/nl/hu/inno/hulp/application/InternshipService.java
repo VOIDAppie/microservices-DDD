@@ -1,8 +1,8 @@
 package nl.hu.inno.hulp.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.application.DTO.Proposal;
-import nl.hu.inno.hulp.application.DTO.Student;
+import nl.hu.inno.hulp.domain.Proposal;
+import nl.hu.inno.hulp.domain.Student;
 import nl.hu.inno.hulp.data.InternshipRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
