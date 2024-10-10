@@ -6,6 +6,7 @@ import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 public class Vacancy {
@@ -174,5 +175,26 @@ public class Vacancy {
 
     public void setInternship(Internship internship) {
         this.internship = internship;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Vacancy vacancy = (Vacancy) o;
+        return Objects.equals(name, vacancy.name) &&
+                Objects.equals(vacancyType, vacancy.vacancyType) &&
+                Objects.equals(startInternship, vacancy.startInternship) &&
+                Objects.equals(finishInternship, vacancy.finishInternship) &&
+                Objects.equals(trainingStructure, vacancy.trainingStructure) &&
+                Objects.equals(course, vacancy.course) &&
+                Objects.equals(HU_semester, vacancy.HU_semester) &&
+                Objects.equals(ICT_major, vacancy.ICT_major) &&
+                Objects.equals(academic_year, vacancy.academic_year);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, vacancyType, startInternship, finishInternship, trainingStructure, course, HU_semester, ICT_major, academic_year);
     }
 }
