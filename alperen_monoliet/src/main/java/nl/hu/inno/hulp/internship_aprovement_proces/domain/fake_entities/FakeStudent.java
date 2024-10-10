@@ -30,7 +30,5 @@ public class FakeStudent {
         return email;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+
 }
