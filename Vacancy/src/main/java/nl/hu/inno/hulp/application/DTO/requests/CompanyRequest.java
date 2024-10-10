@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.application.DTO;
+package nl.hu.inno.hulp.application.DTO.requests;
 
 public class CompanyRequest {
 

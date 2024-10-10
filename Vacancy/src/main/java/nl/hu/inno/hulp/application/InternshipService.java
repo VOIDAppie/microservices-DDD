@@ -1,17 +1,19 @@
 package nl.hu.inno.hulp.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.application.DTO.Proposal;
-import nl.hu.inno.hulp.application.DTO.Student;
+import nl.hu.inno.hulp.domain.Proposal;
+import nl.hu.inno.hulp.domain.Student;
 import nl.hu.inno.hulp.data.InternshipRepository;
+import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
+import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
+import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Adress;
 import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
 import nl.hu.inno.hulp.domain.Vacancy;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -20,9 +22,15 @@ import java.util.stream.Collectors;
 @Transactional
 public class InternshipService {
     private static InternshipRepository internshipRepository;
+    private static JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
+    private static JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
 
-    public InternshipService(InternshipRepository internshipRepository) {
+    public InternshipService(InternshipRepository internshipRepository,
+                             JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository,
+                             JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository) {
         this.internshipRepository = internshipRepository;
+        this.jpaReadOnlyStudentRepository = jpaReadOnlyStudentRepository;
+        this.jpaReadOnlyProposalRepository = jpaReadOnlyProposalRepository;
     }
 
     public InternshipCompany createCompany(String name, String streetName, int streetNumber,
@@ -39,6 +47,7 @@ public class InternshipService {
         List<InternshipCompany> allCompanies = getAllCompanies();
         List<Vacancy> allInternships = new ArrayList<>();
 
+//      get all vacancies
         for (InternshipCompany internshipCompany : allCompanies) {
             allInternships.addAll(internshipCompany.getVacancies());
         }
@@ -77,6 +86,34 @@ public class InternshipService {
         return vacancy;
     }
 
+    public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
+
+        InternshipCompany internshipCompany = findCompanyByVacancyId(vacancyId);
+
+        Optional<Vacancy> vacancyOptional = getVacancyById(vacancyId);
+        Vacancy vacancy = vacancyOptional.orElseThrow(() ->
+                new RuntimeException("No vacancy with id " + vacancyId + " found"));
+
+        StudentDTO studentDTO = jpaReadOnlyStudentRepository.findStudentById(studentId);
+        Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
+
+        List<ProposalDTO> proposalDTOS = jpaReadOnlyProposalRepository.findAll();
+        List<Proposal> proposals = proposalDTOS.stream().map(
+                proposalDTO -> new Proposal(
+                        proposalDTO.getVacancyId(),
+                        proposalDTO.getStudentName(),
+                        proposalDTO.getDescription(),
+                        proposalDTO.getStatus()
+                )
+        ).collect(Collectors.toList());
+
+
+        Internship internship = vacancy.createInternship(student, proposals);
+        internshipRepository.save(internshipCompany);
+
+        return internship;
+    }
+
     //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
     public Optional<Vacancy> getVacancyById(Long vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
@@ -89,6 +126,19 @@ public class InternshipService {
             }
         }
         return Optional.empty();
+    }
+
+    public InternshipCompany findCompanyByVacancyId(Long vacancyId) {
+        List<InternshipCompany> allCompanies = getAllCompanies();
+        for (InternshipCompany company : allCompanies) {
+            Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
+                    .filter(vacancyItem -> vacancyItem.getId().equals(vacancyId))
+                    .findFirst();
+            if (vacancyOptional.isPresent()) {
+                return company;
+            }
+        }
+        throw new RuntimeException("No company with the specified vacancy found");
     }
 
     public List<Internship> getAllInternships() {
@@ -116,44 +166,4 @@ public class InternshipService {
     public static List<InternshipCompany> getAllCompanies() {
         return internshipRepository.findAll();
     }
-
-    public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
-
-        //Get all companies, and then check for if a company with said vacancyId exists
-        List<InternshipCompany> allCompanies = getAllCompanies();
-        InternshipCompany internshipCompany = null;
-        Vacancy vacancy = null;
-
-        //Find the company with the specified vacancy based on the vacancyId
-        for (InternshipCompany company : allCompanies) {
-            Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
-                    .filter(vacancyItem -> vacancyItem.getId().equals(vacancyId))
-                    .findFirst();
-            if (vacancyOptional.isPresent()) {
-                //set the vacancy and company objects
-                internshipCompany = company;
-                vacancy = vacancyOptional.orElseThrow(() -> new RuntimeException("Vacancy not found"));
-                break;
-            }
-        }
-
-        //Ensure that the company exists
-        if (internshipCompany == null) {
-            throw new RuntimeException("No company with the specified vacancy found");
-        }
-
-        RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<Student> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, Student.class, studentId);
-        Student student = Objects.requireNonNull(response.getBody());
-
-        ResponseEntity<Proposal[]> proposalResponse = restTemplate.getForEntity("http://localhost:8083/proposals/alllogs", Proposal[].class);
-        List<Proposal> allProposals = List.of(Objects.requireNonNull(proposalResponse.getBody()));
-
-        Internship internship = vacancy.createInternship(student, allProposals);
-
-        internshipRepository.save(internshipCompany);
-
-        return internship;
-    }
-
 }
