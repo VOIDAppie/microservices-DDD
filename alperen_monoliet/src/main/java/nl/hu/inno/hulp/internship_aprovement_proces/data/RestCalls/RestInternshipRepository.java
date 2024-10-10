@@ -17,10 +17,13 @@ public class RestInternshipRepository implements ReadOnlyInternshipServiceReposi
     @Override
     public Optional<FakeVacancy> getVacancyById(Long vacancyId) {
         ResponseEntity<FakeVacancy> response = this.restTemplate.getForEntity("http://localhost:8080/vacancy/" + vacancyId, FakeVacancy.class);
+        System.out.println(vacancyId);
         if (response.getStatusCode().is2xxSuccessful()) {
+
             return Optional.of(response.getBody());
         } else {
             return Optional.empty();
         }
+
     }
 }

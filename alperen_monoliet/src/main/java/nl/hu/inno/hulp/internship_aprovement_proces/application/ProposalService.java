@@ -62,6 +62,10 @@ public class ProposalService {
         System.out.println("Vacancy: " + vacancy.getVacancy_id());
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(),intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
+//        System.out.println(mapToProposalResponse(savedProposal));
+//        System.out.println(proposal);
+//        System.out.println(vacancy);
+        System.out.println(proposal.getVacancy().getVacancy_id());
         return mapToProposalResponse(savedProposal);
     }
     // approving a proposal, done with the committee-member
@@ -140,7 +144,9 @@ public class ProposalService {
                 proposal.getStatus().name(),
                 proposal.getIntern().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
-                proposal.getClient() != null ? proposal.getClient().getName() :null
+                proposal.getClient() != null ? proposal.getClient().getName() :null,
+                proposal.getVacancy().getVacancy_id(),
+                proposal.getVacancy().getVacancyTitle()
 
         );
     }

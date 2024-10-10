@@ -1,7 +1,13 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class FakeVacancy {
+    @JsonProperty("id")
     private Long vacancy_id;
+    @JsonProperty("name")
     private String vacancyTitle;
 
     protected FakeVacancy(){}
