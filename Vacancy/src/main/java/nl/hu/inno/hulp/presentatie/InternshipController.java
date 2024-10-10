@@ -179,7 +179,7 @@ public class InternshipController {
                             internship.getHU_semester(),
                             internship.getICT_major(),
                             internship.getAcademic_year(),
-                            internship.getInternship().getId()
+                            internship.getInternship() != null ? internship.getInternship().getId() : null
                     )).collect(Collectors.toList());
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(

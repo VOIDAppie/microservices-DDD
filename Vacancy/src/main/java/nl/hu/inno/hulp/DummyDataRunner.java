@@ -101,10 +101,10 @@ public class DummyDataRunner implements CommandLineRunner {
         internshipCompany1.setVacancy(new ArrayList<>());
 
 
-        Internship internship3 = new Internship("opdracht3", 3L,"beschrijving");
-        Internship internship4 = new Internship("opdracht4", 4L,"beschrijving");
-        Internship internship5 = new Internship("opdracht5", 5L,"beschrijving");
-        Internship internship6 = new Internship("opdracht6", 6L,"beschrijving");
+        Internship internship3 = new Internship("opdracht3", 3L, 1L,"beschrijving");
+        Internship internship4 = new Internship("opdracht4", 4L, 1L,"beschrijving");
+        Internship internship5 = new Internship("opdracht5", 5L, 1L,"beschrijving");
+        Internship internship6 = new Internship("opdracht6", 6L, 1L,"beschrijving");
 
 
         internship3.setSchoolId(1L);

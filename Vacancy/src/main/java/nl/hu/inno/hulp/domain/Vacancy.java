@@ -53,19 +53,14 @@ public class Vacancy {
         //Find out if the proposal exists with the studentId and vacancyId
         Proposal proposal = findCorrectProposal(allProposals, student);
 
-        //If no matching proposal found, throw an exception
-        if (proposal == null) {
-            throw new InternshipCreationException("No valid proposal found for student with ID " + student.getId());
-        }
-
         //Check if proposal is signed by all parties involved and is active
         checkProposalStatus(proposal, student.getId());
 
         //Check if the student is already doing an internship
-        //checkForActiveInternship(student);
+        checkForActiveInternship(student);
 
         //Create and return new internship based on the proposal
-        this.internship = new Internship(name, student.getId(), proposal.getDescription());
+        this.internship = new Internship(name, student.getId(), student.getSchoolId(), proposal.getDescription());
 
         return this.internship;
     }
@@ -80,10 +75,12 @@ public class Vacancy {
 
     public void checkForActiveInternship(Student student) throws InternshipCreationException {
         List<Internship> internships = student.getInternships();
-        if (!internships.isEmpty()) {
-            for (Internship internship : internships) {
-                if (internship.getInternshipProgress() == InternshipProgress.IN_PROGRESS) {
-                    throw new InternshipCreationException("Student with ID " + student.getId() + " is already doing an internship.");
+        if (internships != null) {
+            if (!internships.isEmpty()) {
+                for (Internship internship : internships) {
+                    if (internship.getInternshipProgress() == InternshipProgress.IN_PROGRESS) {
+                        throw new InternshipCreationException("Student with ID " + student.getId() + " is already doing an internship.");
+                    }
                 }
             }
         }
@@ -110,13 +107,15 @@ public class Vacancy {
         }
     }
 
-    public Proposal findCorrectProposal(List<Proposal> proposals, Student student) {
+    public Proposal findCorrectProposal(List<Proposal> proposals, Student student) throws InternshipCreationException {
 
         for (Proposal possibleProposal : proposals) {
             if (possibleProposal.getStudentName().equals(student.getName())
                     && possibleProposal.getVacancyId().equals(id))
             {
                return possibleProposal;
+            } else {
+                throw new InternshipCreationException("No valid proposal found for student with ID " + student.getId());
             }
         }
         return null;
@@ -128,9 +127,6 @@ public class Vacancy {
 
     public String getName() {
         return name;
-    }
-    public Internship getInternshipTask() {
-        return internship;
     }
 
     public String getVacancyType() {

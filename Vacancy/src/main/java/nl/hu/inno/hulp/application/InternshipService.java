@@ -95,7 +95,7 @@ public class InternshipService {
                 new RuntimeException("No vacancy with id " + vacancyId + " found"));
 
         StudentDTO studentDTO = jpaReadOnlyStudentRepository.findStudentById(studentId);
-        Student student = new Student(studentDTO.getId(), studentDTO.getName(), null);
+        Student student = new Student(studentDTO.getId(), studentDTO.getName(), studentDTO.getSchoolId(), null);
 
         List<ProposalDTO> proposalDTOS = jpaReadOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
