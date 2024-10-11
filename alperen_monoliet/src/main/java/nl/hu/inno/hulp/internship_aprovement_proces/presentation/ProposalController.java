@@ -48,8 +48,9 @@ public class ProposalController {
     }
 
     @GetMapping("/alllogs")
-    public List<ProposalResponse> getAllProposals() {
-        return proposalService.getAllProposals();
+    public ResponseEntity<List<ProposalResponse>> getAllProposals() {
+        List<ProposalResponse> logs = proposalService.getAllProposals();
+        return ResponseEntity.ok(logs);
     }
 
 }
