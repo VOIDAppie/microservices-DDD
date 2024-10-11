@@ -3,7 +3,7 @@ package nl.hu.inno.hulp.schoolactivities.application;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
-import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
 import nl.hu.inno.hulp.schoolactivities.exception.StudentNotFoundException;

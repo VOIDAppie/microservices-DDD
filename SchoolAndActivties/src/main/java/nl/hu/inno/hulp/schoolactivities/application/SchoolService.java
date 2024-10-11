@@ -6,15 +6,15 @@ import nl.hu.inno.hulp.schoolactivities.data.*;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternshipCompany;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeVacancy;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,21 +26,21 @@ public class SchoolService {
 
     private final SchoolRepository schoolRepository;
 
-    private final RestFakeInternshipRepository restFakeInternshipRepository;
+    private final InternshipRepository internshipRepository;
 
-    private final RestFakeVacancyRepository restFakeVacancyRepository;
+    private final VacancyRepository vacancyRepository;
 
     private final StudentRepository studentRepository;
 
-    private final RestFakeInternshipCompanyRepository restFakeInternshipCompanyRepository;
+    private final InternshipCompanyRepository internshipCompanyRepository;
 
     @Autowired
-    public SchoolService(SchoolRepository schoolRepository, RestFakeInternshipRepository restFakeInternshipRepository, RestFakeVacancyRepository restFakeVacancyRepository, StudentRepository studentRepository, RestFakeInternshipCompanyRepository restFakeInternshipCompanyRepository) {
+    public SchoolService(SchoolRepository schoolRepository, InternshipRepository internshipRepository, VacancyRepository vacancyRepository, StudentRepository studentRepository, InternshipCompanyRepository internshipCompanyRepository) {
         this.schoolRepository = schoolRepository;
-        this.restFakeInternshipRepository = restFakeInternshipRepository;
-        this.restFakeVacancyRepository = restFakeVacancyRepository;
+        this.internshipRepository = internshipRepository;
+        this.vacancyRepository = vacancyRepository;
         this.studentRepository = studentRepository;
-        this.restFakeInternshipCompanyRepository = restFakeInternshipCompanyRepository;
+        this.internshipCompanyRepository = internshipCompanyRepository;
     }
 
     public SchoolResponse createSchool(SchoolDTO dto) {
@@ -84,9 +84,9 @@ public class SchoolService {
 
     public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId)
     {
-        List<FakeInternship> internships = this.getInternshipsOfSchool(schoolId);
-        List<FakeVacancy> vacancies = restFakeVacancyRepository.getFilteredVacancies();
-        List<FakeInternshipCompany> companies = restFakeInternshipCompanyRepository.getAllCompanies();
+        List<Internship> internships = this.getInternshipsOfSchool(schoolId);
+        List<Vacancy> vacancies = vacancyRepository.getFilteredVacancies();
+        List<InternshipCompany> companies = internshipCompanyRepository.getAllCompanies();
 
 
         return internships.stream()
@@ -130,19 +130,18 @@ public class SchoolService {
 
     public int countInternships(Long id) {
         School school = privateGetSchool(id);
-        List<FakeInternship> allInternships = restFakeInternshipRepository.getAllInternships();
+        List<Internship> allInternships = internshipRepository.getAllInternships();
         long count = allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .count();
         return (int) count;
     }
 
-    public List<FakeInternship> getInternshipsOfSchool(Long id) {
-        List<FakeInternship> allInternships = restFakeInternshipRepository.getAllInternships();
-        List<FakeInternship> internshipsOfSchool = allInternships.stream()
+    public List<Internship> getInternshipsOfSchool(Long id) {
+        List<Internship> allInternships = internshipRepository.getAllInternships();
+        return allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .toList();
-        return internshipsOfSchool;
     }
 
     // afgekeken van ProposalService

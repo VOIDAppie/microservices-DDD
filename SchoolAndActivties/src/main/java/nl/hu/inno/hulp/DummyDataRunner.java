@@ -1,16 +1,15 @@
 package nl.hu.inno.hulp;
 
-import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
-import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Adress;
+import nl.hu.inno.hulp.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 import java.util.*;
 
 @Component
@@ -29,8 +28,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        List<FakeInternship> internshipsForSchool1 = new ArrayList<>(List.of(new FakeInternship(1L, "A", "A", 1L, 1L)));
-        List<FakeInternship> internshipsForSchool2 = new ArrayList<>(List.of(new FakeInternship(2L, "A", "A", 2L, 1L)));
+        List<Internship> internshipsForSchool1 = new ArrayList<>(List.of(new Internship(1L, "A", "A", 1L, 1L)));
+        List<Internship> internshipsForSchool2 = new ArrayList<>(List.of(new Internship(2L, "A", "A", 2L, 1L)));
 
 
 //        Student student1 = new Student();

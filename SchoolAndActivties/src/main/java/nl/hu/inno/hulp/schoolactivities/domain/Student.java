@@ -2,7 +2,6 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -23,7 +22,7 @@ public class Student {
     private School school;
 
     @Transient
-    private List<FakeInternship> internships;
+    private List<Internship> internships;
 
     public Student() {
     }
@@ -33,7 +32,7 @@ public class Student {
         this.email = email;
     }
 
-    public void addInternship(FakeInternship internship) {
+    public void addInternship(Internship internship) {
         this.internships.add(internship);
     }
       
@@ -55,7 +54,7 @@ public class Student {
         }
     }
 
-    public List<FakeInternship> getInternships() {
+    public List<Internship> getInternships() {
         return internships;
     }
 

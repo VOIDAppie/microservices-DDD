@@ -1,6 +1,6 @@
-package nl.hu.inno.hulp.schoolactivities.domain.fakeEntities;
+package nl.hu.inno.hulp.schoolactivities.data.DTO;
 
-public class FakeInternship {
+public class InternshipResponse {
 
     private Long id;
     private String name;
@@ -10,7 +10,7 @@ public class FakeInternship {
 
     private Long studentId;
 
-    public FakeInternship(Long id, String name, String description, Long schoolId, Long studentId) {
+    public InternshipResponse(Long id, String name, String description, Long schoolId, Long studentId) {
         this.id = id;
         this.name = name;
         this.description = description;

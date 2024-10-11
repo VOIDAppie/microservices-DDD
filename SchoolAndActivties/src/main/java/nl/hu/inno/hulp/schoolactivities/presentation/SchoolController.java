@@ -6,7 +6,7 @@ import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityRespons
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
+import nl.hu.inno.hulp.schoolactivities.domain.Internship;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -93,7 +93,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships")
-    public List<FakeInternship> getInternshipsOfSchool(@PathVariable("id") Long id) {
+    public List<Internship> getInternshipsOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.getInternshipsOfSchool(id);
         } catch (Exception exception) {

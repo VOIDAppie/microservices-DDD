@@ -1,8 +1,6 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +18,7 @@ public class School {
     private Adress adress;
 
     @Transient
-    private List<FakeInternship> internships = new ArrayList<>();
+    private List<Internship> internships = new ArrayList<>();
 
     @OneToMany()
 //    @JsonManagedReference
@@ -42,14 +40,14 @@ public class School {
         this.activities = new ArrayList<>();
     }
 
-    public School(String name, Adress adress, List<FakeInternship> internships) {
+    public School(String name, Adress adress, List<Internship> internships) {
         this.name = name;
         this.adress = adress;
         this.internships = internships;
         this.activities = new ArrayList<>();
     }
 
-    public School(String name, Adress adress, List<FakeInternship> internships, List<Student> students) {
+    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
         this.name = name;
         this.adress = adress;
         this.internships = internships;
@@ -75,7 +73,7 @@ public class School {
         }
     }
 
-    public void addInternship(FakeInternship internship) {
+    public void addInternship(Internship internship) {
         if (!this.internships.contains(internship)) {
             this.internships.add(internship);
         }
@@ -85,7 +83,7 @@ public class School {
         return this.internships.size();
     }
 
-    public void removeInternship(FakeInternship internship) {
+    public void removeInternship(Internship internship) {
         this.internships.remove(internship);
     }
 
@@ -101,7 +99,7 @@ public class School {
         return adress;
     }
 
-    public List<FakeInternship> getInternships() {
+    public List<Internship> getInternships() {
         return internships;
     }
 
