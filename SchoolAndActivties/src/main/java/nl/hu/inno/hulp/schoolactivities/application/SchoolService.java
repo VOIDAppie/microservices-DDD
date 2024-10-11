@@ -2,9 +2,9 @@ package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
-import nl.hu.inno.hulp.schoolactivities.data.*;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
@@ -84,7 +84,7 @@ public class SchoolService {
 
     public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId)
     {
-        List<Internship> internships = this.getInternshipsOfSchool(schoolId);
+        List<Internship> internships = this.privateGetInternshipsOfSchool(schoolId);
         List<Vacancy> vacancies = vacancyRepository.getFilteredVacancies();
         List<InternshipCompany> companies = internshipCompanyRepository.getAllCompanies();
 
@@ -137,12 +137,26 @@ public class SchoolService {
         return (int) count;
     }
 
-    public List<Internship> getInternshipsOfSchool(Long id) {
+    private List<Internship> privateGetInternshipsOfSchool(Long id) {
         List<Internship> allInternships = internshipRepository.getAllInternships();
         return allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .toList();
     }
+    public List<InternshipResponse> getInternshipsOfSchool(Long id) {
+        List<Internship> allInternships = internshipRepository.getAllInternships();
+        return allInternships.stream()
+                .filter(internship -> internship.getSchoolId().equals(id))
+                .map(internship -> new InternshipResponse(
+                        internship.getId(),
+                        internship.getName(),
+                        internship.getDescription(),
+                        internship.getSchoolId(),
+                        internship.getStudentId()
+                ))
+                .toList();
+    }
+
 
     // afgekeken van ProposalService
     public BillResponse mapToBillResponse(Bill bill) {
