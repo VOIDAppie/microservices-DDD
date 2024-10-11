@@ -100,20 +100,26 @@ public class DummyDataRunner implements CommandLineRunner {
         internshipCompany5.setContactPersoon(contactPersoon5);
         internshipCompany1.setVacancy(new ArrayList<>());
 
-
+        Internship internship1 = new Internship("opdracht1", 1L, 1L, "beschrijving");
+        Internship internship2 = new Internship("opdracht2", 2L, 1L, "beschrijving");
         Internship internship3 = new Internship("opdracht3", 3L, 1L,"beschrijving");
         Internship internship4 = new Internship("opdracht4", 4L, 1L,"beschrijving");
         Internship internship5 = new Internship("opdracht5", 5L, 1L,"beschrijving");
         Internship internship6 = new Internship("opdracht6", 6L, 1L,"beschrijving");
 
 
+        internship1.setSchoolId(1L);
+        internship2.setSchoolId(1L);
         internship3.setSchoolId(1L);
+
         internship4.setSchoolId(2L);
         internship5.setSchoolId(2L);
         internship6.setSchoolId(2L);
 
-
+        internship1.setStudentId(1L);
+        internship2.setStudentId(2L);
         internship3.setStudentId(5L);
+
         internship4.setStudentId(3L);
         internship5.setStudentId(4L);
         internship6.setStudentId(6L);
@@ -214,6 +220,13 @@ public class DummyDataRunner implements CommandLineRunner {
         internshipCompany1.setVacancy(List.of(vacancy1, vacancy4));
         internshipCompany2.setVacancy(List.of(vacancy2, vacancy5));
         internshipCompany3.setVacancy(List.of(vacancy3, vacancy6));
+
+        vacancy1.setInternship(internship1);
+        vacancy2.setInternship(internship2);
+        vacancy3.setInternship(internship3);
+        vacancy4.setInternship(internship4);
+        vacancy5.setInternship(internship5);
+        vacancy6.setInternship(internship6);
 
 
         this.internshipRepository.save(internshipCompany1);
