@@ -13,7 +13,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"title\": \"Proposal for New Project\",\n  \"description\": \"new project idea.\",\n  \"studentId\": 1,\n  \"internshipId\": 5\n}",
+					"raw": "{\n  \"title\": \"Proposal for New Project\",\n  \"description\": \"new project idea.\",\n  \"studentId\": 3,\n  \"internshipId\": 1\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -21,15 +21,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8083/proposals/submit",
+					"raw": "http://localhost:8083/proposals",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "8083",
 					"path": [
-						"proposals",
-						"submit"
+						"proposals"
 					]
 				}
 			},
@@ -38,7 +37,7 @@
 		{
 			"name": "Approve",
 			"request": {
-				"method": "POST",
+				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
@@ -50,7 +49,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8083/proposals/1/approve",
+					"raw": "http://localhost:8083/proposals/3/approve",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -58,7 +57,7 @@
 					"port": "8083",
 					"path": [
 						"proposals",
-						"1",
+						"3",
 						"approve"
 					]
 				}
@@ -68,7 +67,7 @@
 		{
 			"name": "Sign",
 			"request": {
-				"method": "POST",
+				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
@@ -80,15 +79,15 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/proposals/1/sign",
+					"raw": "http://localhost:8083/proposals/3/sign",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "8080",
+					"port": "8083",
 					"path": [
 						"proposals",
-						"1",
+						"3",
 						"sign"
 					]
 				}
@@ -130,6 +129,74 @@
 					"path": [
 						"proposals",
 						"alllogs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Activity Logger",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"studentId\" : 3,\n    \"activity\" : \"Approve_proposal\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/activity",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"activity"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get student",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/student/3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"student",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Vacancy",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/vacancy/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"vacancy",
+						"1"
 					]
 				}
 			},

@@ -20,21 +20,21 @@ public class ProposalController {
     @Autowired
     private ProposalService proposalService;
 //https://www.baeldung.com/spring-response-entity looked up how the ResponseEntity class actually works
-    @PostMapping("/submit")
+    @PostMapping()
     public ResponseEntity<ProposalResponse> submitProposal(@RequestBody ProposalRequest proposalRequest) {
         ProposalResponse proposalResponse = proposalService.submitProposal(proposalRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(proposalResponse);
     }
 
     //https://www.baeldung.com/spring-pathvariable tutorial for the pathvariable
-    @PostMapping("/{id}/approve")
+    @PutMapping("/{id}/approve")
     public ResponseEntity<ProposalResponse> approveProposal(@PathVariable Long id,
                                                             @RequestBody ApprovalRequest approvalRequest) {
         ProposalResponse proposalResponse = proposalService.approveProposal(id, approvalRequest);
         return ResponseEntity.ok(proposalResponse);
     }
 
-    @PostMapping("/{id}/sign")
+    @PutMapping("/{id}/sign")
     public ResponseEntity<ProposalResponse> signProposal(@PathVariable Long id,
                                                          @RequestBody SignatureRequest signatureRequest) {
         ProposalResponse proposalResponse = proposalService.signProposal(id, signatureRequest);
