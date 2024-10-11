@@ -1,15 +1,16 @@
-package nl.hu.inno.hulp.schoolactivities.domain.fakeEntities;
+package nl.hu.inno.hulp.schoolactivities.domain;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+
 
 import java.util.Date;
 
-public class FakeVacancy
-{
-    private Long id;
+@Entity
+public class Vacancy {
+
+
+    private final @Id Long id;
     private String name;
     private String vacancyType;
     private Date startInternship;
@@ -22,7 +23,7 @@ public class FakeVacancy
 
     private Long internshipId;
 
-    public FakeVacancy(Long id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, Long internshipId) {
+    public Vacancy(Long id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, Long internshipId) {
         this.id = id;
         this.name = name;
         this.vacancyType = vacancyType;
@@ -36,7 +37,8 @@ public class FakeVacancy
         this.internshipId = internshipId;
     }
 
-    public FakeVacancy() {
+    protected Vacancy() {
+        this.id = 0L;
     }
 
     public Long getId() {
