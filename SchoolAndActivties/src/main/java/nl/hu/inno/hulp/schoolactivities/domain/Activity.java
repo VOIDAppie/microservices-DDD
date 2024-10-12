@@ -32,7 +32,7 @@ public class Activity {
     public Activity(Student student, String typeOfAction) {
         this.student = student;
         this.date = LocalDate.now();
-        this.time = LocalTime.now();
+        this.time = LocalTime.now().withNano(0);
         this.typeOfAction = typeOfAction;
         this.price = this.setPriceBasedOnAction(typeOfAction);
     }

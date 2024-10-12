@@ -1,24 +1,25 @@
-//package nl.hu.inno.hulp.schoolactivities.rabbitmq;
-//
-//import org.springframework.boot.CommandLineRunner;
-//import org.springframework.boot.SpringApplication;
-//import org.springframework.stereotype.Component;
-//
-//@Component
-//public class RabbitMQTest implements CommandLineRunner {
-//
-//    private final RabbitMQProducer rabbitMQProducer;
-//
-//    public RabbitMQTest(RabbitMQProducer rabbitMQProducer) {
-//        this.rabbitMQProducer = rabbitMQProducer;
-//    }
-//
-//    public static void main(String[] args){
-//        SpringApplication.run(RabbitMQTest.class, args);
-//    }
-//
-//    @Override
-//    public void run(String... args) throws Exception {
-//        rabbitMQProducer.sendMessage("Connected!");
-//    }
-//}
+package nl.hu.inno.hulp.schoolactivities.rabbitmq;
+
+import nl.hu.inno.hulp.schoolactivities.application.ActivityService;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.stereotype.Component;
+
+@Component
+public class RabbitMQTest implements CommandLineRunner {
+
+    private final RabbitMQProducer rabbitMQProducer;
+
+    public RabbitMQTest(RabbitMQProducer rabbitMQProducer) {
+        this.rabbitMQProducer = rabbitMQProducer;
+    }
+
+    public static void main(String[] args){
+        SpringApplication.run(RabbitMQTest.class, args);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        rabbitMQProducer.sendMessage("Connected!");
+    }
+}
