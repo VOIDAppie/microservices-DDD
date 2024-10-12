@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
 import nl.hu.inno.hulp.schoolactivities.application.StudentService;
+import nl.hu.inno.hulp.schoolactivities.rabbitmq.RabbitMQProducer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -17,16 +18,19 @@ public class StudentController {
 
     private final StudentService studentService;
 
+    private final RabbitMQProducer rabbitMQProducer;
+
     // CRUD OPERATIONS
 
-    @Autowired
-    public StudentController(StudentService studentService) {
+    public StudentController(StudentService studentService, RabbitMQProducer rabbitMQProducer) {
         this.studentService = studentService;
+        this.rabbitMQProducer = rabbitMQProducer;
     }
 
     @PostMapping
     public StudentResponse createStudent(@Valid @RequestBody StudentDTO dto) {
         try {
+            rabbitMQProducer.sendMessage("Student created");
             return this.studentService.createStudent(dto);
         } catch (Exception exception) {
             throw new ResponseStatusException(

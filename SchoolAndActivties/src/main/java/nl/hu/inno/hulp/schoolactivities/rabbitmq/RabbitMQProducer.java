@@ -12,6 +12,6 @@ public class RabbitMQProducer
 
     public void sendMessage(String message)
     {
-        rabbitTemplate.convertAndSend("exchange-name", "routing-key", message);
+        rabbitTemplate.convertAndSend("Exchange1", "RoutingKey1", message);
     }
 }
