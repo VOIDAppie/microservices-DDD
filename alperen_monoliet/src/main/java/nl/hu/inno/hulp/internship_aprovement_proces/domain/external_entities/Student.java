@@ -1,18 +1,18 @@
-package nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities;
+package nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities;
 
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class FakeStudent {
+public class Student {
     private Long id;
     private String name;
     private String email;
 
-    protected FakeStudent(){
+    protected Student(){
 
     }
 
-    public FakeStudent(Long id, String name, String email) {
+    public Student(Long id, String name, String email) {
         this.id = id;
         this.name = name;
         this.email = email;

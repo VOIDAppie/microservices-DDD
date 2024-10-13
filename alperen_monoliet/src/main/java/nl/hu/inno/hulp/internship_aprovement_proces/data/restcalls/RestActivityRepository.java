@@ -1,8 +1,8 @@
-package nl.hu.inno.hulp.internship_aprovement_proces.data.RestCalls;
+package nl.hu.inno.hulp.internship_aprovement_proces.data.restcalls;
 
 import nl.hu.inno.hulp.internship_aprovement_proces.application.ProposalService;
-import nl.hu.inno.hulp.internship_aprovement_proces.data.fake_repositories.ReadOnlyActivityServiceRepository;
-import nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities.FakeActivityResponse;
+import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.ActivityServiceRepository;
+import nl.hu.inno.hulp.internship_aprovement_proces.application.response.ActivityResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Primary;
@@ -20,13 +20,13 @@ import java.util.Optional;
 
 @Primary
 @Component
-public class RestActivityRepository implements ReadOnlyActivityServiceRepository {
+public class RestActivityRepository implements ActivityServiceRepository {
     private final RestTemplate restTemplate = new RestTemplate();
     Logger logger = LoggerFactory.getLogger(ProposalService.class);
 
 
     @Override
-    public Optional<FakeActivityResponse> createActivity(Long studentId, String action) {
+    public Optional<ActivityResponse> createActivity(Long studentId, String action) {
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put("studentId", studentId);
         requestBody.put("activity", action);
@@ -38,7 +38,7 @@ public class RestActivityRepository implements ReadOnlyActivityServiceRepository
 
         logger.debug(Objects.requireNonNull(requestEntity.getBody()).get("studentId") + " - " + requestEntity.getBody().get("action"));
 
-        ResponseEntity<FakeActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081/activity", requestEntity,FakeActivityResponse.class);
+        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081/activity", requestEntity, ActivityResponse.class);
         if (response.getStatusCode().is2xxSuccessful()) {
             return Optional.of(response.getBody());
         } else {

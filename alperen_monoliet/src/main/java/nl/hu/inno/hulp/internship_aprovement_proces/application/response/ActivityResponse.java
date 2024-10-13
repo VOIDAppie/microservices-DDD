@@ -1,9 +1,9 @@
-package nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities;
+package nl.hu.inno.hulp.internship_aprovement_proces.application.response;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public record FakeActivityResponse(
+public record ActivityResponse(
         Long id,
         Long studentId,
         LocalDate date,

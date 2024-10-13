@@ -8,13 +8,15 @@ import nl.hu.inno.hulp.internship_aprovement_proces.data.ClientRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.CommitteeMemberRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.ProposalRepository;
-import nl.hu.inno.hulp.internship_aprovement_proces.data.RestCalls.RestActivityRepository;
-import nl.hu.inno.hulp.internship_aprovement_proces.data.RestCalls.RestInternshipRepository;
-import nl.hu.inno.hulp.internship_aprovement_proces.data.fake_repositories.ReadOnlyStudentRepository;
+import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.ActivityServiceRepository;
+import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.InternshipServiceRepository;
+import nl.hu.inno.hulp.internship_aprovement_proces.data.restcalls.RestActivityRepository;
+import nl.hu.inno.hulp.internship_aprovement_proces.data.restcalls.RestInternshipRepository;
+import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.StudentRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.*;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.exception.*;
-import nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities.FakeStudent;
-import nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities.FakeVacancy;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Student;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vacancy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -24,41 +26,44 @@ import java.util.Optional;
 @Service
 public class ProposalService {
     private final ProposalRepository proposalRepository;
-    private final ReadOnlyStudentRepository readOnlyStudentRepository;
+    private final StudentRepository studentRepository;
     private final CommitteeMemberRepository committeeMemberRepository;
     private final ProposalFormRepository proposalFormRepository;
     private final ClientRepository clientRepository;
-    private final RestActivityRepository restActivityRepository;
-    private final RestInternshipRepository restInternshipRepository;
+    private final ActivityServiceRepository activityRepository;
+    private final InternshipServiceRepository internshipServiceRepository;
 
 
-    public ProposalService(ProposalRepository proposalRepository, ReadOnlyStudentRepository readOnlyStudentRepository, CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository, RestActivityRepository restActivityRepository, ClientRepository clientRepository, RestInternshipRepository restInternshipRepository) {
+    public ProposalService(ProposalRepository proposalRepository, StudentRepository studentRepository,
+                           CommitteeMemberRepository committeeMemberRepository, ProposalFormRepository proposalFormRepository,
+                           ClientRepository clientRepository, ActivityServiceRepository activityRepository,
+                           InternshipServiceRepository internshipServiceRepository) {
 
         this.proposalRepository = proposalRepository;
-        this.readOnlyStudentRepository = readOnlyStudentRepository;
+        this.studentRepository = studentRepository;
         this.committeeMemberRepository = committeeMemberRepository;
         this.proposalFormRepository = proposalFormRepository;
-        this.restActivityRepository = restActivityRepository;
+        this.activityRepository = activityRepository;
         this.clientRepository = clientRepository;
-        this.restInternshipRepository = restInternshipRepository;
+        this.internshipServiceRepository = internshipServiceRepository;
     }
 
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
         Long internshipId = proposalRequest.internshipId();
         System.out.println("service submit proposal: ID " + internshipId);
-        Optional<FakeVacancy> optionalVacancy = restInternshipRepository.getVacancyById(internshipId);
+        Optional<Vacancy> optionalVacancy = internshipServiceRepository.getVacancyById(internshipId);
         if (optionalVacancy.isEmpty()) {
             throw new InternshipNotFoundException("Vacancy not found with ID: " + internshipId);
         }
-        FakeStudent intern = readOnlyStudentRepository.findStudentById(proposalRequest.studentId())
+        Student intern = studentRepository.findStudentById(proposalRequest.studentId())
                 .orElseThrow(() -> new StudentNotFoundException("Intern not found"));
 
 
         String action = "Submit_proposal";
-        restActivityRepository.createActivity(proposalRequest.studentId(),action);
+        activityRepository.createActivity(proposalRequest.studentId(),action);
 
-        FakeVacancy vacancy = optionalVacancy.get();
+        Vacancy vacancy = optionalVacancy.get();
         System.out.println("Vacancy: " + vacancy.getVacancy_id());
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(),intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
@@ -77,7 +82,7 @@ public class ProposalService {
 
         String action = "Approve_proposal";
         System.out.println("Student ID before sending to RestActivityRepository: " + proposal.getIntern().getId());
-        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
+        activityRepository.createActivity(proposal.getIntern().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -111,7 +116,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        restActivityRepository.createActivity(proposal.getIntern().getId(),action);
+        activityRepository.createActivity(proposal.getIntern().getId(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }

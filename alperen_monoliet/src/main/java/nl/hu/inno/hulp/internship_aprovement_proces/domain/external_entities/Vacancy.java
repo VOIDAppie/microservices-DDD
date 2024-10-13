@@ -1,18 +1,18 @@
-package nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities;
+package nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class FakeVacancy {
+public class Vacancy {
     @JsonProperty("id")
     private Long vacancy_id;
     @JsonProperty("name")
     private String vacancyTitle;
 
-    protected FakeVacancy(){}
+    protected Vacancy(){}
 
-    public FakeVacancy(Long vacancy_id, String vacancyTitle) {
+    public Vacancy(Long vacancy_id, String vacancyTitle) {
         this.vacancy_id = vacancy_id;
         this.vacancyTitle = vacancyTitle;
     }
