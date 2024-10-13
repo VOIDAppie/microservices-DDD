@@ -20,6 +20,7 @@ public class RabbitMQActivityConsumer {
 //            "activity": "activity1"
 //    }
 
+    // Command
     @RabbitListener(queues = "ActivityQueue")
     public void createActivity(ActivityDTO activityDTO)
     {
