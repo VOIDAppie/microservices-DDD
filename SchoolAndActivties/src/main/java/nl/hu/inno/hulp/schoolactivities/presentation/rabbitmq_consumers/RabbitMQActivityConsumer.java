@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_listeners;
+package nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_consumers;
 
 import nl.hu.inno.hulp.schoolactivities.application.ActivityService;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityDTO;
@@ -14,15 +14,16 @@ public class RabbitMQActivityConsumer {
         this.activityService = activityService;
     }
 
+    // payload:
+//    {
+//        "studentId": 1,
+//            "activity": "activity1"
+//    }
+
     @RabbitListener(queues = "ActivityQueue")
-    public void handleMessage(ActivityDTO activityDTO)
+    public void createActivity(ActivityDTO activityDTO)
     {
-        try {
-            System.out.println("ActivityQueue aangeroepen");
-            activityService.createActivity(activityDTO.studentId(), activityDTO.activity());
-        } catch (Exception e)
-        {
-            System.out.println("Error handling message: " + e.getMessage());
-        }
+        System.out.println("ActivityQueue aangeroepen");
+        activityService.createActivity(activityDTO.studentId(), activityDTO.activity());
     }
 }

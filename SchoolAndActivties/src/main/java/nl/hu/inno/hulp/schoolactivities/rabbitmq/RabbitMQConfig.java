@@ -5,6 +5,7 @@ import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -12,57 +13,43 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig
 {
+    @Value("${rabbitmq.activity.exchange.name}")
+    private String activityExchange;
 
-    private final String queue = "Queue1";
+    @Value("${rabbitmq.activity.queue.name}")
+    private String activityQueue;
 
-    private final String exchange = "Exchange1";
-
-    private final String routingKey = "RoutingKey1";
-
-    // ------------------------------------------------
-
-    private final String activityQueue = "ActivityQueue";
-
-    private final String activityKey = "ActivityKey";
-
-    @Bean public Queue queue()
-    {
-        return new Queue(queue, false);
-    }
+    @Value("${rabbitmq.activity.routing.key}")
+    private String activityKey;
 
     @Bean public Queue activityQue()
     {
         return new Queue(activityQueue, false);
     }
 
-    @Bean public Exchange exchange()
+    @Bean public Exchange activityExchange()
     {
-        return new DirectExchange(exchange);
+        return new DirectExchange(activityExchange);
     }
 
-    @Bean public Binding binding()
+    @Bean public Binding bindingActivity()
     {
-        return BindingBuilder.bind(this.queue())
-                .to(this.exchange())
-                .with(routingKey)
-                .noargs();
-    }
-
-    @Bean public Binding bindingActivity() {
         return BindingBuilder.bind(this.activityQue())
-                .to(this.exchange())
+                .to(this.activityExchange())
                 .with(activityKey)
                 .noargs();
     }
 
     @Bean
-    public MessageConverter messageConverter(){
+    public MessageConverter messageConverter()
+    {
         return new Jackson2JsonMessageConverter();
     }
 
 
     @Bean
-    public AmqpTemplate amqpTemplate(ConnectionFactory connectionFactory){
+    public AmqpTemplate amqpTemplate(ConnectionFactory connectionFactory)
+    {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
         rabbitTemplate.setMessageConverter(messageConverter());
         return rabbitTemplate;
