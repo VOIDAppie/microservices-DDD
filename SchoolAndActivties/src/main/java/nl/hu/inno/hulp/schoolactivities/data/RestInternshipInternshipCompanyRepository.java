@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Primary
 @Component
 public class RestInternshipInternshipCompanyRepository implements InternshipCompanyRepository {
 

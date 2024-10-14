@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.data.cache;
 
 import nl.hu.inno.hulp.schoolactivities.data.DTO.VacancyResponse;
 import nl.hu.inno.hulp.schoolactivities.data.RestVacancyRepository;
+import nl.hu.inno.hulp.schoolactivities.data.enums.Event;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.VacancyRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Vacancy;
 import org.slf4j.LoggerFactory;
@@ -41,17 +42,14 @@ public class CachedVacancyRepository implements VacancyRepository
 
     public void refresh()
     {
-        logger.info("Refresh method called: {}", "-");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(20)))
         {
             this.cachedVacancies = vacancyRepository.getFilteredVacancies();
             this.lastUpdate = LocalDateTime.now();
-            logger.info("Refresh method called vacancy-repo: {}", "-");
-
         }
     }
 
-    private enum Event { ADDED, DELETED, UPDATED }
+//    private enum Event { ADDED, DELETED, UPDATED }
     private record VacancyEventDTO(Event e, VacancyResponse vacancyResponse){}
 
     private Vacancy eventDtoToVacancy(VacancyEventDTO eventDTO)
