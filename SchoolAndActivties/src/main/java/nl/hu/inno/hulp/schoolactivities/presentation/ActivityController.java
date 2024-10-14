@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.ActivityService;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
-import nl.hu.inno.hulp.schoolactivities.rabbitmq.RabbitMQConsumer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -21,11 +20,8 @@ public class ActivityController {
 
     private final ActivityService activityService;
 
-    private final RabbitMQConsumer rabbitMQConsumer;
-
-    public ActivityController(ActivityService activityService, RabbitMQConsumer rabbitMQConsumer) {
+    public ActivityController(ActivityService activityService) {
         this.activityService = activityService;
-        this.rabbitMQConsumer = rabbitMQConsumer;
     }
 
     @PostMapping
