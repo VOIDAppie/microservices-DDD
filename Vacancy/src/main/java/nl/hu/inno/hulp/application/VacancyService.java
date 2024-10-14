@@ -3,7 +3,7 @@ package nl.hu.inno.hulp.application;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.domain.Proposal;
 import nl.hu.inno.hulp.domain.Student;
-import nl.hu.inno.hulp.data.InternshipRepository;
+import nl.hu.inno.hulp.data.CompanyRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
 import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
@@ -20,15 +20,15 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional
-public class InternshipService {
-    private static InternshipRepository internshipRepository;
+public class VacancyService {
+    private static CompanyRepository companyRepository;
     private static JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
     private static JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
 
-    public InternshipService(InternshipRepository internshipRepository,
-                             JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository,
-                             JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository) {
-        this.internshipRepository = internshipRepository;
+    public VacancyService(CompanyRepository companyRepository,
+                          JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository,
+                          JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository) {
+        this.companyRepository = companyRepository;
         this.jpaReadOnlyStudentRepository = jpaReadOnlyStudentRepository;
         this.jpaReadOnlyProposalRepository = jpaReadOnlyProposalRepository;
     }
@@ -37,7 +37,7 @@ public class InternshipService {
                                            String country, String city, String postcode) {
         Adress adress = new Adress(streetName, streetNumber, country, city  , postcode);
         InternshipCompany internshipCompany = new InternshipCompany(name, adress);
-        return internshipRepository.save(internshipCompany);
+        return companyRepository.save(internshipCompany);
     }
 
     public List<Vacancy> getFilteredVacancies(
@@ -82,7 +82,7 @@ public class InternshipService {
 
         internshipCompany.addVacancy(vacancy);
 
-        internshipRepository.save(internshipCompany);
+        companyRepository.save(internshipCompany);
         return vacancy;
     }
 
@@ -109,7 +109,7 @@ public class InternshipService {
 
 
         Internship internship = vacancy.createInternship(student, proposals);
-        internshipRepository.save(internshipCompany);
+        companyRepository.save(internshipCompany);
 
         return internship;
     }
@@ -160,10 +160,10 @@ public class InternshipService {
     }
 
     public Optional<InternshipCompany> getCompanyById(Long id) {
-        return internshipRepository.findById(id);
+        return companyRepository.findById(id);
     }
 
     public static List<InternshipCompany> getAllCompanies() {
-        return internshipRepository.findAll();
+        return companyRepository.findAll();
     }
 }
