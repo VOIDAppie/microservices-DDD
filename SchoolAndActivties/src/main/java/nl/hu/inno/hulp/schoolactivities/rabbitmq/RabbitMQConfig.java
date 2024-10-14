@@ -24,7 +24,7 @@ public class RabbitMQConfig
 
     @Bean public Queue activityQue()
     {
-        return new Queue(activityQueue, true);
+        return new Queue(activityQueue, false);
     }
 
     @Bean public Exchange activityExchange()
