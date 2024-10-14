@@ -2,10 +2,11 @@ package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
-import nl.hu.inno.hulp.schoolactivities.domain.Activity;
-import nl.hu.inno.hulp.schoolactivities.domain.fakeEntities.FakeInternship;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -80,7 +81,7 @@ public class SchoolController {
     //
 
     @GetMapping("{id}/activities")
-    public List<Activity> getActivitiesOfSchool(@PathVariable("id") Long id) {
+    public List<ActivityResponse> getActivitiesOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.getActivitiesOfSchool(id);
         } catch (Exception exception) {
@@ -92,7 +93,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships")
-    public List<FakeInternship> getInternshipsOfSchool(@PathVariable("id") Long id) {
+    public List<InternshipResponse> getInternshipsOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.getInternshipsOfSchool(id);
         } catch (Exception exception) {
@@ -120,6 +121,20 @@ public class SchoolController {
     public BillResponse totalBillOfSchool(@PathVariable("id") Long id) {
         try {
             return this.schoolService.totalBillOfSchool(id);
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @GetMapping("{id}/internships/details")
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(@PathVariable("id") Long id)
+    {
+        System.out.println("SchoolController");
+        try {
+            return this.schoolService.getDetailledInternshipsOfSchool(id);
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,

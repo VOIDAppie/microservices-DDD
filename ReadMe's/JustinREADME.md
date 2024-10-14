@@ -8,12 +8,12 @@
 ## Gebouwde Functionaliteit
 De volgende modules is gebouwd:
 
-- **progressReview Module:**
-    - Bestand: `monoliet/src/main/java/nl/hu/inno/hulp/monoliet/progressReview`
+- **reviewerLog Module:**
+    - Bestand: `monoliet/src/main/java/nl/hu/inno/hulp/monoliet/reviewerLog`
     - Deze module laat een student een log bijhouden.
 
-- **progressReview Module:**
-    - Bestand: `monoliet/src/main/java/nl/hu/inno/hulp/monoliet/progressReview`
+- **reviewerLog Module:**
+    - Bestand: `monoliet/src/main/java/nl/hu/inno/hulp/monoliet/reviewerLog`
     - Deze module laat een de docent en bedrijfsbegeleider feedback geven over de voortgang van de student.
 
 ## Waar heb ik de aandacht aan besteedt

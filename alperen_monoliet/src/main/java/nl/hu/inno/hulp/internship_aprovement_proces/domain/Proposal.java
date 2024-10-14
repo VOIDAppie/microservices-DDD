@@ -1,8 +1,8 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.domain;
 
 import jakarta.persistence.*;
-import nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities.FakeStudent;
-import nl.hu.inno.hulp.internship_aprovement_proces.domain.fake_entities.FakeVacancy;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Student;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vacancy;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
 
 import java.time.LocalDateTime;
@@ -19,12 +19,12 @@ public class Proposal {
     private ProposalStatus status;
 
     @AttributeOverrides({
-            @AttributeOverride(name = "id", column = @Column(name = "student_id", insertable = false, updatable = false)),
+            @AttributeOverride(name = "id", column = @Column(name = "student_id")),
             @AttributeOverride(name = "name", column = @Column(name = "student_name")),
             @AttributeOverride(name = "email", column = @Column(name = "student_email"))
     })
     @Embedded
-    private FakeStudent intern;
+    private Student intern;
 
     @ManyToOne
     private CommitteeMember committeeMember;
@@ -32,12 +32,8 @@ public class Proposal {
     @ManyToOne
     private Client client;
 
-    @AttributeOverrides({
-            @AttributeOverride(name = "id", column = @Column(name = "vacancy_id", insertable = false, updatable = false)),
-            @AttributeOverride(name = "title", column = @Column(name = "vacancy_title"))
-    })
     @Embedded
-    private FakeVacancy vacancy;
+    private Vacancy vacancy;
 
     private LocalDateTime studentSignedDate;
     private LocalDateTime clientSignedDate;
@@ -45,7 +41,7 @@ public class Proposal {
 
     protected Proposal() {}
 
-    public Proposal(String title, String description, FakeStudent intern, FakeVacancy vacancy) {
+    public Proposal(String title, String description, Student intern, Vacancy vacancy) {
         this.title = title;
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
@@ -117,7 +113,7 @@ public class Proposal {
         return status;
     }
 
-    public FakeStudent getIntern() {
+    public Student getIntern() {
         return intern;
     }
 
@@ -125,7 +121,7 @@ public class Proposal {
         return committeeMember;
     }
 
-    public FakeVacancy getVacancy() {
+    public Vacancy getVacancy() {
         return vacancy;
     }
 

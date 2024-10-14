@@ -60,7 +60,7 @@ public class InternshipCompany {
     public List<Vacancy> getVacancies() {
         return vacancy;
     }
-    public void setStage(List<Vacancy> vacancies) {
+    public void setVacancy(List<Vacancy> vacancies) {
         this.vacancy = new ArrayList<>(vacancies);
     }
 }

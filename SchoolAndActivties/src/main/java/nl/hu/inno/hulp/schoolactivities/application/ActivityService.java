@@ -3,9 +3,9 @@ package nl.hu.inno.hulp.schoolactivities.application;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
-import nl.hu.inno.hulp.schoolactivities.data.ActivityRepository;
-import nl.hu.inno.hulp.schoolactivities.data.SchoolRepository;
-import nl.hu.inno.hulp.schoolactivities.data.StudentRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.ActivityRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
@@ -34,11 +34,11 @@ public class ActivityService {
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new EntityNotFoundException("Student not found"));
         Activity activity = new Activity(student, action);
+        activityRepository.save(activity);
 
         School school = student.getSchool();
         school.getActivities().add(activity);
         schoolRepository.save(school);
-        activityRepository.save(activity);
         return new ActivityResponse(activity.getId(), studentId, activity.getDate(), activity.getTime(), activity.getTypeOfAction()) ;
     }
 
