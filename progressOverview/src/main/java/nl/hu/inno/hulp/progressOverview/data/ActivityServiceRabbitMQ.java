@@ -10,8 +10,12 @@ import org.springframework.stereotype.Component;
 public class ActivityServiceRabbitMQ implements ActivityService{
     private RabbitTemplate rabbitTemplate;
 
+    public ActivityServiceRabbitMQ(RabbitTemplate rabbitTemplate) {
+        this.rabbitTemplate = rabbitTemplate;
+    }
+
     @Override
     public void createActivity(Long studentId, String action) {
-        rabbitTemplate.convertAndSend("ActivityKey", new ActivityDTO(studentId, action));
+        rabbitTemplate.convertAndSend("ActivityExchange","ActivityKey", new ActivityDTO(studentId, action));
     }
 }
