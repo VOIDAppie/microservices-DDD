@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentDTO;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
 import nl.hu.inno.hulp.schoolactivities.application.StudentService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +18,7 @@ public class StudentController {
 
     // CRUD OPERATIONS
 
-    @Autowired
+
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
@@ -39,7 +38,7 @@ public class StudentController {
     @GetMapping("/{id}")
     public StudentResponse getStudent(@PathVariable("id") Long id) {
         try {
-            return this.studentService.getStudent(id);
+            return studentService.getStudent(id);
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,
