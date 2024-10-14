@@ -19,7 +19,6 @@
 	</properties>
 	
 	<modules>
-		<module>monoliet</module>
 		<module>SchoolAndActivties</module>
 		<module>Vacancy</module>
     <module>progressOverview</module>
