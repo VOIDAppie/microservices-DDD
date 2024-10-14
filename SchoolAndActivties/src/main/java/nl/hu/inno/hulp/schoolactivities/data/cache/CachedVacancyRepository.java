@@ -46,6 +46,8 @@ public class CachedVacancyRepository implements VacancyRepository
         {
             this.cachedVacancies = vacancyRepository.getFilteredVacancies();
             this.lastUpdate = LocalDateTime.now();
+            logger.info("Refresh method called vacancy-repo: {}", "-");
+
         }
     }
 
