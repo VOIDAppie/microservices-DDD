@@ -6,8 +6,8 @@ import nl.hu.inno.hulp.domain.Student;
 import nl.hu.inno.hulp.data.CompanyRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyStudentRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Adress;
 import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
@@ -22,15 +22,15 @@ import java.util.stream.Collectors;
 @Transactional
 public class VacancyService {
     private static CompanyRepository companyRepository;
-    private static JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
-    private static JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
+    private static RestReadOnlyStudentRepository restReadOnlyStudentRepository;
+    private static RestReadOnlyProposalRepository restReadOnlyProposalRepository;
 
     public VacancyService(CompanyRepository companyRepository,
-                          JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository,
-                          JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository) {
+                          RestReadOnlyStudentRepository restReadOnlyStudentRepository,
+                          RestReadOnlyProposalRepository restReadOnlyProposalRepository) {
         this.companyRepository = companyRepository;
-        this.jpaReadOnlyStudentRepository = jpaReadOnlyStudentRepository;
-        this.jpaReadOnlyProposalRepository = jpaReadOnlyProposalRepository;
+        this.restReadOnlyStudentRepository = restReadOnlyStudentRepository;
+        this.restReadOnlyProposalRepository = restReadOnlyProposalRepository;
     }
 
     public InternshipCompany createCompany(String name, String streetName, int streetNumber,
@@ -94,10 +94,10 @@ public class VacancyService {
         Vacancy vacancy = vacancyOptional.orElseThrow(() ->
                 new RuntimeException("No vacancy with id " + vacancyId + " found"));
 
-        StudentDTO studentDTO = jpaReadOnlyStudentRepository.findStudentById(studentId);
+        StudentDTO studentDTO = restReadOnlyStudentRepository.findStudentById(studentId);
         Student student = new Student(studentDTO.getId(), studentDTO.getName(), studentDTO.getSchoolId(), null);
 
-        List<ProposalDTO> proposalDTOS = jpaReadOnlyProposalRepository.findAll();
+        List<ProposalDTO> proposalDTOS = restReadOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
                 proposalDTO -> new Proposal(
                         proposalDTO.getVacancyId(),
