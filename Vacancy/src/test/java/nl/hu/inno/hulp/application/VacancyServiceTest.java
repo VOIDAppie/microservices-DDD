@@ -3,8 +3,8 @@ package nl.hu.inno.hulp.application;
 import nl.hu.inno.hulp.data.CompanyRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyStudentRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.dateNormalizer.DateUtils;
 import nl.hu.inno.hulp.domain.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,10 +34,10 @@ class VacancyServiceTest {
     private VacancyService vacancyService;
 
     @Mock
-    private JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
+    private RestReadOnlyStudentRepository restReadOnlyStudentRepository;
 
     @Mock
-    private JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
+    private RestReadOnlyProposalRepository restReadOnlyProposalRepository;
 
 
     @BeforeEach
@@ -47,8 +47,8 @@ class VacancyServiceTest {
         companyRepository = mock(CompanyRepository.class);
         vacancyService = new VacancyService(
                 companyRepository,
-                jpaReadOnlyStudentRepository,
-                jpaReadOnlyProposalRepository
+                restReadOnlyStudentRepository,
+                restReadOnlyProposalRepository
         );
 
         ContactPersoon contactPersoon1 = new ContactPersoon();
@@ -297,9 +297,9 @@ class VacancyServiceTest {
         List<InternshipCompany> allCompanies = List.of(internshipCompany1, internshipCompany2, internshipCompany3);
 
         when(companyRepository.findAll()).thenReturn(allCompanies);
-        when(jpaReadOnlyProposalRepository.findAll()).thenReturn(List.of(readyToGoProposal, submittedProposal, incorrectProposal));
-        when(jpaReadOnlyStudentRepository.findStudentById(1L)).thenReturn(student1);
-        when(jpaReadOnlyStudentRepository.findStudentById(2L)).thenReturn(student2);
+        when(restReadOnlyProposalRepository.findAll()).thenReturn(List.of(readyToGoProposal, submittedProposal, incorrectProposal));
+        when(restReadOnlyStudentRepository.findStudentById(1L)).thenReturn(student1);
+        when(restReadOnlyStudentRepository.findStudentById(2L)).thenReturn(student2);
     }
 
     static Stream<Arguments> filterExamples() {
