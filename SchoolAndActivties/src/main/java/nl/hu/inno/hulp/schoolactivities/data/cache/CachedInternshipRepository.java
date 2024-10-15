@@ -61,7 +61,7 @@ public class CachedInternshipRepository implements InternshipRepository {
         );
     }
 
-//    @RabbitListener(queues = "placeholder")
+    @RabbitListener(queues = "${rabbitmq.internship.queue.name}")
     public void handleInternshipEvent(InternshipEventDTO internshipEventDTO)
     {
         switch (internshipEventDTO.e())

@@ -56,7 +56,7 @@ public class CachedInternshipCompanyRepository implements InternshipCompanyRepos
                 eventDTO.internshipCompanyResponse.getVacancieIds());
     }
 
-//    @RabbitListener(queues = "template")
+    @RabbitListener(queues = "${rabbitmq.internshipcompany.queue.name}")
     public void handleInternshipCompanyEvent(InternshipCompanyEventDTO internshipCompanyEventDTO)
     {
         logger.info("Received internshipcompany event: {}", internshipCompanyEventDTO.e());
