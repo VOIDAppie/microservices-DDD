@@ -44,8 +44,12 @@ public class CachedVacancyRepository implements VacancyRepository
     {
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(20)))
         {
-            this.cachedVacancies = vacancyRepository.getFilteredVacancies();
-            this.lastUpdate = LocalDateTime.now();
+            List<Vacancy> vacancies = vacancyRepository.getFilteredVacancies();
+            if (!vacancies.isEmpty())
+            {
+                this.cachedVacancies = vacancies;
+                this.lastUpdate = LocalDateTime.now();
+            }
         }
     }
 

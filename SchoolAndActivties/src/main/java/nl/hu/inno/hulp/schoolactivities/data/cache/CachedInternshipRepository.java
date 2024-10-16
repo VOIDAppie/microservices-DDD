@@ -43,8 +43,12 @@ public class CachedInternshipRepository implements InternshipRepository {
         System.out.println("refresh van cacheinternshiprepo");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(20)))
         {
-            this.cachedInternships = internshipRepository.getAllInternships();
-            this.lastUpdate = LocalDateTime.now();
+            List<Internship> internships = internshipRepository.getAllInternships();
+            if (!internships.isEmpty())
+            {
+                this.cachedInternships = internships;
+                this.lastUpdate = LocalDateTime.now();
+            }
         }
     }
 
