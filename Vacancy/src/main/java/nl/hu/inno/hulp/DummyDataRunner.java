@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp;
 
 
-import nl.hu.inno.hulp.data.InternshipRepository;
+import nl.hu.inno.hulp.data.CompanyRepository;
 import nl.hu.inno.hulp.domain.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -12,12 +12,12 @@ import java.util.*;
 @Component
 public class DummyDataRunner implements CommandLineRunner {
 
-    private InternshipRepository internshipRepository;
+    private CompanyRepository companyRepository;
 
 
     @Autowired
-    public DummyDataRunner(InternshipRepository internshipRepository) {
-        this.internshipRepository = internshipRepository;
+    public DummyDataRunner(CompanyRepository companyRepository) {
+        this.companyRepository = companyRepository;
     }
     @Override
     public void run(String... args) throws Exception {
@@ -229,10 +229,10 @@ public class DummyDataRunner implements CommandLineRunner {
         vacancy6.setInternship(internship6);
 
 
-        this.internshipRepository.save(internshipCompany1);
-        this.internshipRepository.save(internshipCompany2);
-        this.internshipRepository.save(internshipCompany3);
-        this.internshipRepository.save(internshipCompany4);
-        this.internshipRepository.save(internshipCompany5);
+        this.companyRepository.save(internshipCompany1);
+        this.companyRepository.save(internshipCompany2);
+        this.companyRepository.save(internshipCompany3);
+        this.companyRepository.save(internshipCompany4);
+        this.companyRepository.save(internshipCompany5);
     }
 }
