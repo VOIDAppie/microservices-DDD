@@ -41,8 +41,12 @@ public class CachedInternshipCompanyRepository implements InternshipCompanyRepos
     {
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(20)))
         {
-            this.cachedInternshipCompanies = internshipCompanyRepository.getAllCompanies();
-            this.lastUpdate = LocalDateTime.now();
+            List<InternshipCompany> internshipCompanies = internshipCompanyRepository.getAllCompanies();
+            if (!internshipCompanies.isEmpty())
+            {
+                this.cachedInternshipCompanies = internshipCompanies;
+                this.lastUpdate = LocalDateTime.now();
+            }
         }
     }
 
