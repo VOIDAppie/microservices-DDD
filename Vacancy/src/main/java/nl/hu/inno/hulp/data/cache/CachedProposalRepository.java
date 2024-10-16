@@ -1,13 +1,8 @@
 package nl.hu.inno.hulp.data.cache;
-import nl.hu.inno.hulp.data.cache.eventDTO.ProposalEventDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
-import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
 import nl.hu.inno.hulp.data.readOnly.RestReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Proposal;
-import nl.hu.inno.hulp.domain.Student;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -26,7 +21,7 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
 
     private final RestReadOnlyProposalRepository readOnlyProposalRepository;
 
-    private List<Proposal> cachedProposals;
+    private List<ProposalDTO> cachedProposals;
 
     private LocalDateTime lastUpdate = LocalDateTime.MIN;
 
@@ -37,24 +32,13 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
     @Override
     public List<ProposalDTO> findAll() {
         refresh();
-//        return cachedProposals.stream()
-//                .map(p -> new ProposalDTO(p.getVacancyId(), p.getStudentName(), p.getDescription(), p.getStatus()))
-//                .collect(Collectors.toList());
-        return null;
+        return cachedProposals;
     }
 
     public void refresh() {
         logger.info("Refresh method called: {}", "-");
-        if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(100))) {
-            List<ProposalDTO> proposalDTOs = readOnlyProposalRepository.findAll();
-            List<Proposal> proposals = proposalDTOs.stream()
-                    .map(p -> new Proposal(
-                            p.getVacancyId(),
-                            p.getStudentName(),
-                            p.getDescription(),
-                            p.getStatus()
-                    )).toList();
-            cachedProposals.addAll(proposals);
+        if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(5))) {
+            this.cachedProposals = readOnlyProposalRepository.findAll();
 
             this.lastUpdate = LocalDateTime.now();
             logger.info("Refresh method called readOnlyStudentRepository: {}", "-");
@@ -68,13 +52,8 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
 
     }
 
-    private Proposal eventToProposalClass(proposalEventDTO proposalEventDTO) {
-        return new Proposal(
-                proposalEventDTO.proposalDTO.getVacancyId(),
-                proposalEventDTO.proposalDTO.getStudentName(),
-                proposalEventDTO.proposalDTO.getDescription(),
-                proposalEventDTO.proposalDTO.getStatus()
-        );
+    private ProposalDTO eventToProposalClass(proposalEventDTO proposalEventDTO) {
+        return proposalEventDTO.proposalDTO;
     }
 
     @RabbitListener(queues = "${rabbitmq.proposal.queue.name}")
