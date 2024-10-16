@@ -22,10 +22,22 @@ public class RabbitMQConfig
     @Value("${rabbitmq.activity.routing.key}")
     private String activityKey;
 
-    @Bean public Queue activityQue()
-    {
-        return new Queue(activityQueue, true);
-    }
+    @Value("${rabbitmq.internship.queue.name}")
+    private String internshipQueue;
+
+    @Value("${rabbitmq.internshipcompany.queue.name}")
+    private String internshipCompanyQueue;
+
+    @Value("${rabbitmq.vacancy.queue.name}")
+    private String vacancyQueue;
+
+    @Bean public Queue activityQue() {return new Queue(activityQueue, true);}
+
+    @Bean public Queue internshipQue() { return new Queue(internshipQueue, true);}
+
+    @Bean public Queue internshipCompanyQue() { return new Queue(internshipCompanyQueue, true);}
+
+    @Bean public Queue vacancyQue() { return new Queue(vacancyQueue, true);}
 
     @Bean public Exchange activityExchange()
     {
