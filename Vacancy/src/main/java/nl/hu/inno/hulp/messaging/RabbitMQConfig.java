@@ -22,10 +22,20 @@ public class RabbitMQConfig
     @Value("${rabbitmq.activity.routing.key}")
     private String activityKey;
 
+    @Value("${rabbitmq.student.queue.name}")
+    private String studentQueue;
+
+    @Value("${rabbitmq.proposal.queue.name}")
+    private String proposalQueue;
+
     @Bean public Queue activityQue()
     {
-        return new Queue(activityQueue, false);
+        return new Queue(activityQueue, true);
     }
+
+    @Bean public Queue studentQueue(){return new Queue(studentQueue, true);}
+
+    @Bean public Queue proposalQueue(){return new Queue(proposalQueue, true);}
 
     @Bean public Exchange activityExchange()
     {
@@ -39,6 +49,7 @@ public class RabbitMQConfig
                 .with(activityKey)
                 .noargs();
     }
+
 
     @Bean
     public MessageConverter messageConverter()
