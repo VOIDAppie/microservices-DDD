@@ -38,12 +38,15 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
     @Override
     public List<ProposalDTO> findAll() {
         refresh();
-        return cachedProposals;
+//        return cachedProposals.stream()
+//                .map(p -> new ProposalDTO(p.getVacancyId(), p.getStudentName(), p.getDescription(), p.getStatus()))
+//                .collect(Collectors.toList());
+        return null;
     }
 
     public void refresh() {
         logger.info("Refresh method called: {}", "-");
-        if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(100))){
+        if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(100))) {
             List<ProposalDTO> proposalDTOs = readOnlyProposalRepository.findAll();
             List<Proposal> proposals = proposalDTOs.stream()
                     .map(p -> new Proposal(
@@ -60,38 +63,38 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
     }
 
 
+    private enum Event {ADDED, DELETED, UPDATED}
 
-    private enum Event { ADDED, DELETED, UPDATED }
-
-    private record studentEventDTO(Event e, StudentDTO studentDTO) {
+    private record proposalEventDTO(Event e, ProposalDTO proposalDTO) {
 
     }
 
-    private Student eventToStudentClass(studentEventDTO studentEventDTO) {
-        return new Student(
-                studentEventDTO.studentDTO.getId(),
-                studentEventDTO.studentDTO.getName(),
-                studentEventDTO.studentDTO.getSchoolId(),
-                null
+    private Proposal eventToProposalClass(proposalEventDTO proposalEventDTO) {
+        return new Proposal(
+                proposalEventDTO.proposalDTO.getVacancyId(),
+                proposalEventDTO.proposalDTO.getStudentName(),
+                proposalEventDTO.proposalDTO.getDescription(),
+                proposalEventDTO.proposalDTO.getStatus()
         );
     }
 
-    @RabbitListener(queues = "${rabbitmq.student.queue.name}")
-    public void handleStudentEvent(studentEventDTO studentEventDTO) {
-        logger.info("Received student event: {}", studentEventDTO.e());
-        switch (studentEventDTO.e()){
+    @RabbitListener(queues = "${rabbitmq.proposal.queue.name}")
+    public void handleStudentEvent(proposalEventDTO proposalEventDTO) {
+        logger.info("Received student event: {}", proposalEventDTO.e());
+        switch (proposalEventDTO.e()) {
             case ADDED -> {
-                this.cachedProposals.add(this.eventToStudentClass(studentEventDTO));
-                logger.info("Student added: {}", studentEventDTO.studentDTO.getId());
+                this.cachedProposals.add(this.eventToProposalClass(proposalEventDTO));
+                logger.info("Student added: {}", proposalEventDTO.proposalDTO.getProposalId());
             }
             case DELETED -> {
-                this.cachedProposals.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
-                logger.info("Student deleted: {}", studentEventDTO.studentDTO.getId());
+                this.cachedProposals.removeIf(p -> Objects.equals(p.getDescription(), proposalEventDTO.proposalDTO.getDescription()));
+                logger.info("Student deleted: {}", proposalEventDTO.proposalDTO.getProposalId());
             }
             case UPDATED -> {
-                this.cachedProposals.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
-                this.cachedProposals.add(this.eventToStudentClass(studentEventDTO));
-                logger.info("Student updated: {}", studentEventDTO.studentDTO.getId());
+                this.cachedProposals.removeIf(p -> Objects.equals(p.getDescription(), proposalEventDTO.proposalDTO.getDescription()));
+                this.cachedProposals.add(this.eventToProposalClass(proposalEventDTO));
+                logger.info("Student updated: {}", proposalEventDTO.proposalDTO.getProposalId());
             }
         }
     }
+}
