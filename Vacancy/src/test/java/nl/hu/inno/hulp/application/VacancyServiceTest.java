@@ -7,6 +7,7 @@ import nl.hu.inno.hulp.data.readOnly.RestReadOnlyProposalRepository;
 import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.dateNormalizer.DateUtils;
 import nl.hu.inno.hulp.domain.*;
+import nl.hu.inno.hulp.messaging.EventPublisherService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -28,6 +29,9 @@ import static org.mockito.Mockito.when;
 class VacancyServiceTest {
 
     @Mock
+    private EventPublisherService eventPublisherService;
+
+    @Mock
     private CompanyRepository companyRepository;
 
     @InjectMocks
@@ -46,6 +50,7 @@ class VacancyServiceTest {
 
         companyRepository = mock(CompanyRepository.class);
         vacancyService = new VacancyService(
+                eventPublisherService,
                 companyRepository,
                 restReadOnlyStudentRepository,
                 restReadOnlyProposalRepository

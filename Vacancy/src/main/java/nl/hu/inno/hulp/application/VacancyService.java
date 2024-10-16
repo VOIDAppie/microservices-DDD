@@ -1,6 +1,9 @@
 package nl.hu.inno.hulp.application;
 
 import jakarta.transaction.Transactional;
+import nl.hu.inno.hulp.application.DTO.responses.InternshipCompanyResponse;
+import nl.hu.inno.hulp.application.DTO.responses.InternshipResponse;
+import nl.hu.inno.hulp.application.DTO.responses.VacancyResponse;
 import nl.hu.inno.hulp.domain.Proposal;
 import nl.hu.inno.hulp.domain.Student;
 import nl.hu.inno.hulp.data.CompanyRepository;
@@ -13,6 +16,8 @@ import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
 import nl.hu.inno.hulp.domain.Vacancy;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
+import nl.hu.inno.hulp.messaging.Event;
+import nl.hu.inno.hulp.messaging.EventPublisherService;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -21,13 +26,16 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class VacancyService {
+    private final EventPublisherService eventPublisherService;
     private static CompanyRepository companyRepository;
     private static RestReadOnlyStudentRepository restReadOnlyStudentRepository;
     private static RestReadOnlyProposalRepository restReadOnlyProposalRepository;
 
-    public VacancyService(CompanyRepository companyRepository,
+    public VacancyService(EventPublisherService eventPublisherService,
+            CompanyRepository companyRepository,
                           RestReadOnlyStudentRepository restReadOnlyStudentRepository,
                           RestReadOnlyProposalRepository restReadOnlyProposalRepository) {
+        this.eventPublisherService = eventPublisherService;
         this.companyRepository = companyRepository;
         this.restReadOnlyStudentRepository = restReadOnlyStudentRepository;
         this.restReadOnlyProposalRepository = restReadOnlyProposalRepository;
@@ -37,6 +45,10 @@ public class VacancyService {
                                            String country, String city, String postcode) {
         Adress adress = new Adress(streetName, streetNumber, country, city  , postcode);
         InternshipCompany internshipCompany = new InternshipCompany(name, adress);
+
+        eventPublisherService.sendInternshipCompanyEvent(Event.ADDED,
+                new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(),
+                        internshipCompany.getVacancies().stream().map(Vacancy::getId).collect(Collectors.toList())));
         return companyRepository.save(internshipCompany);
     }
 
@@ -83,6 +95,8 @@ public class VacancyService {
         internshipCompany.addVacancy(vacancy);
 
         companyRepository.save(internshipCompany);
+
+        eventPublisherService.sendVacancyEvent(Event.ADDED, new VacancyResponse(vacancy.getId(), vacancy.getName()));
         return vacancy;
     }
 
@@ -111,6 +125,12 @@ public class VacancyService {
         Internship internship = vacancy.createInternship(student, proposals);
         companyRepository.save(internshipCompany);
 
+        eventPublisherService.sendInternshipEvent(Event.ADDED, new InternshipResponse(
+                internship.getId(),
+                internship.getNaam(),
+                internship.getDescription(),
+                internship.getSchoolId(),
+                internship.getStudentId()));
         return internship;
     }
 
