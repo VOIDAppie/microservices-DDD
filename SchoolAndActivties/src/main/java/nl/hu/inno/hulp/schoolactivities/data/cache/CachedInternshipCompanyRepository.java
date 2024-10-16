@@ -67,6 +67,7 @@ public class CachedInternshipCompanyRepository implements InternshipCompanyRepos
         switch (internshipCompanyEventDTO.e()) {
             case ADDED -> {
                 this.cachedInternshipCompanies.add(this.eventDtoToInternshipCompany(internshipCompanyEventDTO));
+                System.out.println(internshipCompanyEventDTO.internshipCompanyResponse.getId()  + "" + internshipCompanyEventDTO.internshipCompanyResponse.getName());
                 logger.info("InternshipCompany added: {}", internshipCompanyEventDTO.internshipCompanyResponse.getId());
             }
             case DELETED -> {
