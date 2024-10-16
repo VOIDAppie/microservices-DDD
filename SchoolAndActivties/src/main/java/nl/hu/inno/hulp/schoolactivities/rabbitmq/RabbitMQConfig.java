@@ -31,13 +31,13 @@ public class RabbitMQConfig
     @Value("${rabbitmq.vacancy.queue.name}")
     private String vacancyQueue;
 
-    @Bean public Queue activityQue() {return new Queue(activityQueue, false);}
+    @Bean public Queue activityQue() {return new Queue(activityQueue, true);}
 
-    @Bean public Queue internshipQue() { return new Queue(internshipQueue, false);}
+    @Bean public Queue internshipQue() { return new Queue(internshipQueue, true);}
 
-    @Bean public Queue internshipCompanyQue() { return new Queue(internshipCompanyQueue, false);}
+    @Bean public Queue internshipCompanyQue() { return new Queue(internshipCompanyQueue, true);}
 
-    @Bean public Queue vacancyQue() { return new Queue(vacancyQueue, false);}
+    @Bean public Queue vacancyQue() { return new Queue(vacancyQueue, true);}
 
     @Bean public Exchange activityExchange()
     {
