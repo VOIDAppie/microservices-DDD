@@ -21,7 +21,7 @@ public class ProposalPublisher {
     private record ProposalEventDTO(Long proposalId, ProposalEvent proposalEvent) {}
 
     public void publishSubmitProposal(ProposalResponse proposal) {
-        this.rabbitTemplate.convertAndSend("proposal-queue", new ProposalEventDTO(proposal.proposalId(), ProposalEvent.ADD));
+        this.rabbitTemplate.convertAndSend("ProposalKey", new ProposalEventDTO(proposal.proposalId(), ProposalEvent.ADD));
     }
 
     public void approveProposal(Proposal proposal) {

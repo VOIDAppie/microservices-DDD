@@ -44,7 +44,6 @@ public class RabbitConfig {
         return new Jackson2JsonMessageConverter();
     }
 
-
     @Bean
     public AmqpTemplate amqpTemplate(ConnectionFactory connectionFactory)
     {
