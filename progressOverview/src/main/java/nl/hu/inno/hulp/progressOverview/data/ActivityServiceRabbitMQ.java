@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 @Primary
 @Component
-public class ActivityServiceRabbitMQ implements ActivityService{
+public class ActivityServiceRabbitMQ implements ActivityService {
     private RabbitTemplate rabbitTemplate;
 
     public ActivityServiceRabbitMQ(RabbitTemplate rabbitTemplate) {
@@ -16,6 +16,10 @@ public class ActivityServiceRabbitMQ implements ActivityService{
 
     @Override
     public void createActivity(Long studentId, String action) {
-        rabbitTemplate.convertAndSend("ActivityExchange","ActivityKey", new ActivityDTO(studentId, action));
+        rabbitTemplate.convertAndSend(
+                "ActivityExchange",
+                "ActivityKey",
+                new ActivityDTO(studentId, action)
+        );
     }
 }
