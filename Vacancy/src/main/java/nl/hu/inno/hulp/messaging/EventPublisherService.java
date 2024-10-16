@@ -7,21 +7,31 @@ import nl.hu.inno.hulp.messaging.recordDTO.InternshipEventDTO;
 import nl.hu.inno.hulp.messaging.recordDTO.VacancyEventDTO;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class EventPublisherService {
 
     private final RabbitTemplate rabbitTemplate;
 
-    @Value("${rabbitmq.vacancy.queue.name}")
-    private String vacancyQueueName;
+    //vacancy
+    @Value("${rabbitmq.vacancy.exchange.name}")
+    private String vacancyExchange;
+    @Value("${rabbitmq.vacancy.routing.key}")
+    private String vacancyRoutingKey;
 
-    @Value("${rabbitmq.internship.queue.name}")
-    private String internshipQueueName;
+    //internship
+    @Value("${rabbitmq.internship.exchange.name}")
+    private String internshipExchange;
+    @Value("${rabbitmq.internship.routing.key}")
+    private String internshipRoutingKey;
 
-    @Value("${rabbitmq.internshipcompany.queue.name}")
-    private String internshipCompanyQueueName;
+
+    //company
+    @Value("${rabbitmq.internshipcompany.exchange.name}")
+    private String internshipcompanyExchange;
+    @Value("${rabbitmq.internshipcompany.routing.key}")
+    private String internshipcompanyRoutingKey;
 
     public EventPublisherService(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
@@ -29,16 +39,16 @@ public class EventPublisherService {
 
     public void sendVacancyEvent(Event event, VacancyResponse vacancyResponse) {
         VacancyEventDTO vacancyEvent = new VacancyEventDTO(event, vacancyResponse);
-        rabbitTemplate.convertAndSend(vacancyQueueName, vacancyEvent);
+        rabbitTemplate.convertAndSend(vacancyExchange, vacancyRoutingKey, vacancyEvent);
     }
 
     public void sendInternshipEvent(Event event, InternshipResponse internshipResponse) {
         InternshipEventDTO internshipEvent = new InternshipEventDTO(event, internshipResponse);
-        rabbitTemplate.convertAndSend(internshipQueueName, internshipEvent);
+        rabbitTemplate.convertAndSend(internshipExchange, internshipRoutingKey, internshipEvent);
     }
 
     public void sendInternshipCompanyEvent(Event event, InternshipCompanyResponse companyResponse) {
         InternshipCompanyEventDTO companyEvent = new InternshipCompanyEventDTO(event, companyResponse);
-        rabbitTemplate.convertAndSend(internshipCompanyQueueName, companyEvent);
+        rabbitTemplate.convertAndSend(internshipcompanyExchange, internshipcompanyRoutingKey, companyEvent);
     }
 }

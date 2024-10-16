@@ -23,7 +23,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     private final RestReadOnlyStudentRepository readOnlyStudentRepository;
 
-    private List<Student> cachedStudents;
+    private List<StudentDTO> cachedStudents;
 
     private LocalDateTime lastUpdate = LocalDateTime.MIN;
 
@@ -33,6 +33,14 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     @Override
     public StudentDTO findStudentById(Long studentId) {
+        refresh(studentId);
+        if(cachedStudents != null) {
+            for (StudentDTO studentDTO : cachedStudents) {
+                if (Objects.equals(studentDTO.getId(), studentId)) {
+                    return studentDTO;
+                }
+            }
+        }
         return null;
     }
 
@@ -40,14 +48,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
         logger.info("Refresh method called: {}", "-");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(100))){
             StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
-            this.cachedStudents.add(
-                    new Student(
-                    studentDTO.getId(),
-                    studentDTO.getName(),
-                    studentDTO.getSchoolId(),
-                    null
-                    )
-            );
+            this.cachedStudents.add(studentDTO);
             this.lastUpdate = LocalDateTime.now();
             logger.info("Refresh method called readOnlyStudentRepository: {}", "-");
         }
@@ -59,13 +60,8 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     }
 
-    private Student eventToStudentClass(studentEventDTO studentEventDTO) {
-        return new Student(
-                studentEventDTO.studentDTO.getId(),
-                studentEventDTO.studentDTO.getName(),
-                studentEventDTO.studentDTO.getSchoolId(),
-                null
-        );
+    private StudentDTO eventToStudentClass(studentEventDTO studentEventDTO) {
+        return studentEventDTO.studentDTO;
     }
 
     @RabbitListener(queues = "${rabbitmq.student.queue.name}")
