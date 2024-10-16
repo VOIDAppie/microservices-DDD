@@ -11,87 +11,30 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RabbitConfig {
-    @Value("${rabbitmq.activity.exchange.name}")
-    private String activityExchange;
 
-    @Value("${rabbitmq.activity.queue.name}")
-    private String activityQueue;
+    @Value("${rabbitmq.proposal.queue.name}")
+    private String proposalQueue;
 
-    @Value("${rabbitmq.activity.routing.key}")
-    private String activityKey;
+    @Value("${rabbitmq.proposal.exchange.name}")
+    private String proposalExchange;
 
-    @Value("${rabbitmq.student.exchange.name}")
-    private String studentExchange;
-
-    @Value("${rabbitmq.student.queue.name}")
-    private String studentQueue;
-
-    @Value("${rabbitmq.student.routing.key}")
-    private String studentRoutingKey;
-
-    @Value("${rabbitmq.vacancy.exchange.name}")
-    private String vacancyExchange;
-
-    @Value("${rabbitmq.vacancy.queue.name}")
-    private String vacancyQueue;
-
-    @Value("${rabbitmq.vacancy.routing.key}")
-    private String vacancyRoutingKey;
+    @Value("${rabbitmq.proposal.routing.key}")
+    private String proposalKey;
 
     @Bean
-    public Queue activityQue()
-    {
-        return new Queue(activityQueue, false);
-    }
-
-    @Bean public Exchange activityExchange()
-    {
-        return new DirectExchange(activityExchange);
-    }
-
-    //student Queue and Exchange setup
-    @Bean
-    public Queue studentQueue() {
-        return new Queue(studentQueue, false);
+    public Queue proposalQueue() {
+        return QueueBuilder.durable(proposalQueue).build();
     }
 
     @Bean
-    public Exchange studentExchange() {
-        return new DirectExchange(studentExchange);
+    public Exchange proposalExchange() {
+        return new DirectExchange(proposalExchange);
     }
 
-    @Bean
-    public Binding studentBinding() {
-        return BindingBuilder.bind(this.studentQueue())
-                .to(this.studentExchange())
-                .with(studentRoutingKey)
-                .noargs();
-    }
-
-    // Internship Queue and Exchange setup
-    @Bean
-    public Queue internshipQueue() {
-        return new Queue(vacancyQueue, false);
-    }
-
-    @Bean
-    public Exchange internshipExchange() {
-        return new DirectExchange(vacancyExchange);
-    }
-
-    @Bean
-    public Binding internshipBinding() {
-        return BindingBuilder.bind(this.internshipQueue())
-                .to(this.internshipExchange())
-                .with(vacancyRoutingKey)
-                .noargs();
-    }
-
-    @Bean public Binding bindingActivity()
-    {
-        return BindingBuilder.bind(this.activityQue())
-                .to(this.activityExchange())
-                .with(activityKey)
+    @Bean public Binding bindingProposal() {
+        return BindingBuilder.bind(this.proposalQueue())
+                .to(this.proposalExchange())
+                .with(proposalKey)
                 .noargs();
     }
 
