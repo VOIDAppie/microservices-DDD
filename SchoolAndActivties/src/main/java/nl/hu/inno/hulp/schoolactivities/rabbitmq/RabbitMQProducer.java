@@ -12,6 +12,6 @@
 //
 //    public void sendMessage(String message)
 //    {
-//        rabbitTemplate.convertAndSend("Exchange1", "RoutingKey1", message);
+//        rabbitTemplate.convertAndSend("Exchange", "RoutingKey", message);
 //    }
 //}
