@@ -4,6 +4,8 @@ import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.application.DTO.responses.InternshipCompanyResponse;
 import nl.hu.inno.hulp.application.DTO.responses.InternshipResponse;
 import nl.hu.inno.hulp.application.DTO.responses.VacancyResponse;
+import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Proposal;
 import nl.hu.inno.hulp.domain.Student;
 import nl.hu.inno.hulp.data.CompanyRepository;
@@ -28,17 +30,17 @@ import java.util.stream.Collectors;
 public class VacancyService {
     private final EventPublisherService eventPublisherService;
     private static CompanyRepository companyRepository;
-    private static RestReadOnlyStudentRepository restReadOnlyStudentRepository;
-    private static RestReadOnlyProposalRepository restReadOnlyProposalRepository;
+    private static ReadOnlyStudentRepository readOnlyStudentRepository;
+    private static ReadOnlyProposalRepository readOnlyProposalRepository;
 
     public VacancyService(EventPublisherService eventPublisherService,
             CompanyRepository companyRepository,
-                          RestReadOnlyStudentRepository restReadOnlyStudentRepository,
-                          RestReadOnlyProposalRepository restReadOnlyProposalRepository) {
+                          ReadOnlyStudentRepository readOnlyStudentRepository,
+                          ReadOnlyProposalRepository restReadOnlyProposalRepository) {
         this.eventPublisherService = eventPublisherService;
         this.companyRepository = companyRepository;
-        this.restReadOnlyStudentRepository = restReadOnlyStudentRepository;
-        this.restReadOnlyProposalRepository = restReadOnlyProposalRepository;
+        this.readOnlyStudentRepository = readOnlyStudentRepository;
+        this.readOnlyProposalRepository = restReadOnlyProposalRepository;
     }
 
     public InternshipCompany createCompany(String name, String streetName, int streetNumber,
@@ -108,10 +110,10 @@ public class VacancyService {
         Vacancy vacancy = vacancyOptional.orElseThrow(() ->
                 new RuntimeException("No vacancy with id " + vacancyId + " found"));
 
-        StudentDTO studentDTO = restReadOnlyStudentRepository.findStudentById(studentId);
+        StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
         Student student = new Student(studentDTO.getId(), studentDTO.getName(), studentDTO.getSchoolId(), null);
 
-        List<ProposalDTO> proposalDTOS = restReadOnlyProposalRepository.findAll();
+        List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
                 proposalDTO -> new Proposal(
                         proposalDTO.getVacancyId(),

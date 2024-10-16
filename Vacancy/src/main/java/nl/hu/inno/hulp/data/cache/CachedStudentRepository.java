@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -23,7 +24,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     private final RestReadOnlyStudentRepository readOnlyStudentRepository;
 
-    private List<StudentDTO> cachedStudents;
+    private List<StudentDTO> cachedStudents = new ArrayList<>();
 
     private LocalDateTime lastUpdate = LocalDateTime.MIN;
 
@@ -33,6 +34,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     @Override
     public StudentDTO findStudentById(Long studentId) {
+        System.out.println("dit zijn de studenten" + cachedStudents);
         refresh(studentId);
         if(cachedStudents != null) {
             for (StudentDTO studentDTO : cachedStudents) {
@@ -46,9 +48,11 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     public void refresh(Long studentId) {
         logger.info("Refresh method called: {}", "-");
-        if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(100))){
+        if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(5))){
             StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
-            this.cachedStudents.add(studentDTO);
+            if (studentDTO != null) {
+                this.cachedStudents.add(studentDTO);
+            }
             this.lastUpdate = LocalDateTime.now();
             logger.info("Refresh method called readOnlyStudentRepository: {}", "-");
         }

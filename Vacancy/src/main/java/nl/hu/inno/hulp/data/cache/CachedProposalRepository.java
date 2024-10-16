@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -21,7 +22,7 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
 
     private final RestReadOnlyProposalRepository readOnlyProposalRepository;
 
-    private List<ProposalDTO> cachedProposals;
+    private List<ProposalDTO> cachedProposals = new ArrayList<>();
 
     private LocalDateTime lastUpdate = LocalDateTime.MIN;
 
@@ -31,6 +32,7 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
 
     @Override
     public List<ProposalDTO> findAll() {
+        System.out.println("dit zijn de proposals: " + cachedProposals);
         refresh();
         return cachedProposals;
     }
@@ -38,8 +40,10 @@ public class CachedProposalRepository implements ReadOnlyProposalRepository {
     public void refresh() {
         logger.info("Refresh method called: {}", "-");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(5))) {
-            this.cachedProposals = readOnlyProposalRepository.findAll();
-
+            List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
+            if (!proposalDTOS.isEmpty()) {
+                this.cachedProposals = readOnlyProposalRepository.findAll();
+            }
             this.lastUpdate = LocalDateTime.now();
             logger.info("Refresh method called readOnlyStudentRepository: {}", "-");
         }
