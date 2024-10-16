@@ -49,8 +49,7 @@ public class VacancyService {
         InternshipCompany internshipCompany = new InternshipCompany(name, adress);
 
         eventPublisherService.sendInternshipCompanyEvent(Event.ADDED,
-                new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(),
-                        internshipCompany.getVacancies().stream().map(Vacancy::getId).collect(Collectors.toList())));
+                new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(), new ArrayList<>()));
         return companyRepository.save(internshipCompany);
     }
 

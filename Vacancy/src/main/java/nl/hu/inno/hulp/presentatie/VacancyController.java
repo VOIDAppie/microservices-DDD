@@ -18,9 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -39,8 +37,8 @@ public class VacancyController {
             InternshipCompany internshipCompany = this.vacancyService.createCompany(companyRequest.getName(),
                     companyRequest.getStreetName(), companyRequest.getStreetNumber(), companyRequest.getCountry(),
                     companyRequest.getCity(), companyRequest.getPostcode());
-            return new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(), internshipCompany.getVacancies()
-                    .stream().map(Vacancy::getId).collect(Collectors.toList()));
+            return new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(),
+                    new ArrayList<>());
         } catch (StageBedrijfCouldNotBeCreated exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
