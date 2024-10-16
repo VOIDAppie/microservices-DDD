@@ -74,6 +74,7 @@ public class CachedVacancyRepository implements VacancyRepository
 
     @RabbitListener(queues = "${rabbitmq.vacancy.queue.name}")
     public void handleVacancyEvent(VacancyEventDTO vacancyEventDTO) {
+        System.out.println("List of vacancies before: " + this.cachedVacancies);
         logger.info("Received vacancy event: {}", vacancyEventDTO.e());
         switch (vacancyEventDTO.e()) {
             case ADDED -> {
@@ -90,5 +91,6 @@ public class CachedVacancyRepository implements VacancyRepository
                 logger.info("Vacancy updated: {}", vacancyEventDTO.vacancyResponse.getId());
             }
         }
+        System.out.println("List of internships after: " + this.cachedVacancies);
     }
 }

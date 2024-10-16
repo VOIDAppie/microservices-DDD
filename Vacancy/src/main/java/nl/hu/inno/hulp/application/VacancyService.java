@@ -47,10 +47,10 @@ public class VacancyService {
                                            String country, String city, String postcode) {
         Adress adress = new Adress(streetName, streetNumber, country, city  , postcode);
         InternshipCompany internshipCompany = new InternshipCompany(name, adress);
-
+        companyRepository.save(internshipCompany);
         eventPublisherService.sendInternshipCompanyEvent(Event.ADDED,
                 new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(), new ArrayList<>()));
-        return companyRepository.save(internshipCompany);
+        return internshipCompany;
     }
 
     public List<Vacancy> getFilteredVacancies(

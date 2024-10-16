@@ -68,6 +68,8 @@ public class CachedInternshipRepository implements InternshipRepository {
     @RabbitListener(queues = "${rabbitmq.internship.queue.name}")
     public void handleInternshipEvent(InternshipEventDTO internshipEventDTO)
     {
+        System.out.println("List of internships before: " + this.cachedInternships);
+        logger.info("Received internship event: {}", internshipEventDTO.e());
         switch (internshipEventDTO.e())
         {
             case ADDED -> {
@@ -84,5 +86,7 @@ public class CachedInternshipRepository implements InternshipRepository {
                 logger.info("Internship updated: {}", internshipEventDTO.internshipResponse.getId());
             }
         }
+        System.out.println("List of internships after: " + this.cachedInternships);
+
     }
 }

@@ -89,16 +89,6 @@ public class Vacancy {
     public String toString() {
         return "FakeVacancy{" +
                 "id=" + id +
-                ", name='" + name + '\'' +
-                ", vacancyType='" + vacancyType + '\'' +
-                ", startInternship=" + startInternship +
-                ", finishInternship=" + finishInternship +
-                ", trainingStructure='" + trainingStructure + '\'' +
-                ", course='" + course + '\'' +
-                ", HU_semester='" + HU_semester + '\'' +
-                ", ICT_major='" + ICT_major + '\'' +
-                ", academic_year='" + academic_year + '\'' +
-                ", internshipId=" + internshipId +
-                '}';
+                ", name='" + name + '\'';
     }
 }
