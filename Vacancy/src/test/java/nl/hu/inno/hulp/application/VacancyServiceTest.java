@@ -1,16 +1,15 @@
 package nl.hu.inno.hulp.application;
 
-import nl.hu.inno.hulp.data.InternshipRepository;
+import nl.hu.inno.hulp.data.CompanyRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyStudentRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.dateNormalizer.DateUtils;
 import nl.hu.inno.hulp.domain.*;
-import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
+import nl.hu.inno.hulp.messaging.EventPublisherService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -27,30 +26,34 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 
-class InternshipServiceTest {
+class VacancyServiceTest {
 
     @Mock
-    private InternshipRepository internshipRepository;
+    private EventPublisherService eventPublisherService;
+
+    @Mock
+    private CompanyRepository companyRepository;
 
     @InjectMocks
-    private InternshipService internshipService;
+    private VacancyService vacancyService;
 
     @Mock
-    private JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
+    private RestReadOnlyStudentRepository restReadOnlyStudentRepository;
 
     @Mock
-    private JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
+    private RestReadOnlyProposalRepository restReadOnlyProposalRepository;
 
 
     @BeforeEach
     void init() {
         MockitoAnnotations.openMocks(this);
 
-        internshipRepository = mock(InternshipRepository.class);
-        internshipService = new InternshipService(
-                internshipRepository,
-                jpaReadOnlyStudentRepository,
-                jpaReadOnlyProposalRepository
+        companyRepository = mock(CompanyRepository.class);
+        vacancyService = new VacancyService(
+                eventPublisherService,
+                companyRepository,
+                restReadOnlyStudentRepository,
+                restReadOnlyProposalRepository
         );
 
         ContactPersoon contactPersoon1 = new ContactPersoon();
@@ -289,19 +292,19 @@ class InternshipServiceTest {
         internshipCompany3.setVacancy(List.of(vacancy3, vacancy6));
 
 
-        this.internshipRepository.save(internshipCompany1);
-        this.internshipRepository.save(internshipCompany2);
-        this.internshipRepository.save(internshipCompany3);
-        this.internshipRepository.save(internshipCompany4);
-        this.internshipRepository.save(internshipCompany5);
+        this.companyRepository.save(internshipCompany1);
+        this.companyRepository.save(internshipCompany2);
+        this.companyRepository.save(internshipCompany3);
+        this.companyRepository.save(internshipCompany4);
+        this.companyRepository.save(internshipCompany5);
 
 
         List<InternshipCompany> allCompanies = List.of(internshipCompany1, internshipCompany2, internshipCompany3);
 
-        when(internshipRepository.findAll()).thenReturn(allCompanies);
-        when(jpaReadOnlyProposalRepository.findAll()).thenReturn(List.of(readyToGoProposal, submittedProposal, incorrectProposal));
-        when(jpaReadOnlyStudentRepository.findStudentById(1L)).thenReturn(student1);
-        when(jpaReadOnlyStudentRepository.findStudentById(2L)).thenReturn(student2);
+        when(companyRepository.findAll()).thenReturn(allCompanies);
+        when(restReadOnlyProposalRepository.findAll()).thenReturn(List.of(readyToGoProposal, submittedProposal, incorrectProposal));
+        when(restReadOnlyStudentRepository.findStudentById(1L)).thenReturn(student1);
+        when(restReadOnlyStudentRepository.findStudentById(2L)).thenReturn(student2);
     }
 
     static Stream<Arguments> filterExamples() {
@@ -335,7 +338,7 @@ class InternshipServiceTest {
                                   String trainingStructure, String course, String huSemester, String ictMajor,
                                   String academicYear, List<String> expectedVacancies) {
 
-        List<Vacancy> roughResult = internshipService.getFilteredVacancies(
+        List<Vacancy> roughResult = vacancyService.getFilteredVacancies(
                 name, vacancyType, startInternship, finishInternship, trainingStructure,
                 course, huSemester, ictMajor, academicYear
         );

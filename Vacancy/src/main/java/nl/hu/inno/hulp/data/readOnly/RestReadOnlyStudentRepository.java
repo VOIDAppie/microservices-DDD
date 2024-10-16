@@ -9,7 +9,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.Objects;
 
 @Component
-public class JpaReadOnlyStudentRepository implements ReadOnlyStudentRepository {
+public class RestReadOnlyStudentRepository implements ReadOnlyStudentRepository {
 
     private RestTemplate restTemplate = new RestTemplate();
 
