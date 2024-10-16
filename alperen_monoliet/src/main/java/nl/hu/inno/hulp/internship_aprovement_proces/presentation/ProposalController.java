@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.presentation;
 
 import nl.hu.inno.hulp.internship_aprovement_proces.application.ProposalService;
+import nl.hu.inno.hulp.internship_aprovement_proces.application.publisher.ProposalPublisher;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.ApprovalRequest;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.SignatureRequest;
@@ -19,10 +20,17 @@ import java.util.List;
 public class ProposalController {
     @Autowired
     private ProposalService proposalService;
-//https://www.baeldung.com/spring-response-entity looked up how the ResponseEntity class actually works
+    private ProposalPublisher proposalPublisher;
+
+    public ProposalController(ProposalPublisher proposalPublisher) {
+        this.proposalPublisher = proposalPublisher;
+    }
+
+    //https://www.baeldung.com/spring-response-entity looked up how the ResponseEntity class actually works
     @PostMapping()
     public ResponseEntity<ProposalResponse> submitProposal(@RequestBody ProposalRequest proposalRequest) {
         ProposalResponse proposalResponse = proposalService.submitProposal(proposalRequest);
+        this.proposalPublisher.publishSubmitProposal(proposalResponse);
         return ResponseEntity.status(HttpStatus.CREATED).body(proposalResponse);
     }
 
