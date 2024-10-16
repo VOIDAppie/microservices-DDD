@@ -7,9 +7,9 @@ import nl.hu.inno.hulp.messaging.recordDTO.InternshipEventDTO;
 import nl.hu.inno.hulp.messaging.recordDTO.VacancyEventDTO;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class EventPublisherService {
 
     private final RabbitTemplate rabbitTemplate;
