@@ -15,7 +15,7 @@ public class ActivityServiceRabbitMQ implements ActivityService {
     }
 
     @Override
-    public void createActivity(Long studentId, String action) {
+    public void shareLogActivity(Long studentId, String action) {
         rabbitTemplate.convertAndSend(
                 "ActivityExchange",
                 "ActivityKey",

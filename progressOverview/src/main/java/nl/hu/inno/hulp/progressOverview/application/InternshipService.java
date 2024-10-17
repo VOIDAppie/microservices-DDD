@@ -47,6 +47,9 @@ public class InternshipService {
 
     public void register(NewInternship newInternship) {
         if (!this.internShipRepository.existsById(newInternship.internshipId())){
+            //This check is to ensure that registering a new internship
+            // with no logs can't overwrite a preexisting internship with logs
+
             //This does not check the external service,
             // because if this method gets called while processing a rabbitMQ message and the external service is down.
             //Then there will be a loop until the service is back online

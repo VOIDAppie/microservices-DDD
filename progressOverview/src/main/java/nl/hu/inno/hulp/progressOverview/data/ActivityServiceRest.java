@@ -14,7 +14,7 @@ public class ActivityServiceRest implements ActivityService {
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public void createActivity(Long studentId, String action) {
+    public void shareLogActivity(Long studentId, String action) {
         HttpEntity<ActivityDTO> activityDTOHttpEntity = new HttpEntity<>(new ActivityDTO(studentId, action));
         ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity(
                 "http://localhost:8081/activity",
