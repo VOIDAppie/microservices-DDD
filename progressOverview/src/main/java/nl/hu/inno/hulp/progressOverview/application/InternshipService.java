@@ -26,22 +26,13 @@ public class InternshipService {
     }
 
     public Optional<Internship> getInternshipById(Long internshipId) {
-        Optional<Internship> optionalInternship = this.internShipRepository.findAll()
-                .stream()
-                .filter(
-                        internship -> internship.getInternshipId().equals(internshipId)
-                ).findFirst();
+        Optional<Internship> optionalInternship = this.internShipRepository.findById(internshipId);
 
         if (optionalInternship.isPresent()){
             return optionalInternship;
 
         } else {
-            List<Internship> internships = internshipExternalService.getAllInternships();
-
-            return internships.stream()
-                    .filter(
-                            internship -> internship.getInternshipId().equals(internshipId)
-                    ).findFirst();
+            return internshipExternalService.getInternshipById(internshipId);
         }
     }
 
