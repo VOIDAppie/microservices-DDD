@@ -112,16 +112,4 @@ public class ReviewerLogService {
         }
     }
 
-
-//    public ProgressReview getProgressReviewsByParameter(MultiValueMap<String, String> params) {
-//        /*
-//        TODO: optimize this with example
-//        https://stackoverflow.com/questions/69687817/how-to-have-filtering-of-multiple-parameters-passed-as-requestparams-in-spring-d
-//        https://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/domain/Example.html
-//         */
-//        Stream<ProgressReview> progressReviewList = this.progressReviewRepository.findAll().stream();
-//
-//        params.forEach();
-//
-//    }
 }

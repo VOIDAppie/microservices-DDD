@@ -22,6 +22,11 @@ public class InternshipService {
     }
 
     public Internship save(Internship internship){
+        /* TODO : ask about consistency problems
+        * Ik wil dat je niet een lege internship kan opslaan over een al bestaande internship met logs.
+        * Ik kan niet zomaar de internship nemen met de meeste logs want,
+        * dan later niet functionaliteit toevoegen om een log te verwijderen
+        * */
         return this.internShipRepository.save(internship);
     }
 
