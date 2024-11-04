@@ -22,7 +22,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/vacancy")
+@RequestMapping("/company")
 public class VacancyController {
 
     private final VacancyService vacancyService;
@@ -46,7 +46,7 @@ public class VacancyController {
         }
     }
 
-    @GetMapping("/{vacancyId}")
+    @GetMapping("/vacancy/{vacancyId}")
     public VacancyResponse getVacancy(@PathVariable Long vacancyId) {
         try {
             Optional<Vacancy> vacancy = Optional.of(vacancyService.getVacancyById(vacancyId).get());
@@ -58,7 +58,7 @@ public class VacancyController {
         }
     }
 
-    @PostMapping("/{companyId}")
+    @PostMapping("/{companyId}/vacancy")
     public VacancyResponse createVacancy(@PathVariable Long companyId, @RequestBody VacancyRequest vacancyRequest) {
         try {
             Vacancy vacancy = this.vacancyService.createVacancy(
@@ -83,7 +83,7 @@ public class VacancyController {
         }
     }
 
-    @PostMapping("/{vacancyId}/internship")
+    @PostMapping("/vacancy/{vacancyId}/internship")
     InternshipResponse startNewInternship(
             @PathVariable Long vacancyId,
             @RequestBody StudentIdRequest studentIdRequest
@@ -102,7 +102,7 @@ public class VacancyController {
         }
     }
 
-    @GetMapping("/company/{id}")
+    @GetMapping("/{id}")
     public InternshipCompany findCompanyById(@PathVariable Long id) {
         try {
             Optional<InternshipCompany> companyOptional = this.vacancyService.getCompanyById(id);
@@ -114,7 +114,7 @@ public class VacancyController {
         }
     }
 
-    @GetMapping("/company")
+    @GetMapping()
     public List<InternshipCompanyResponse> getAllCompanies() {
         try {
             return this.vacancyService.getAllCompanies().stream()
@@ -150,7 +150,7 @@ public class VacancyController {
         }
     }
 
-    @GetMapping("/filtered")
+    @GetMapping("/vacancy")
     public List<VacancyRequest> getFilteredInternships(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String vacancyType,
