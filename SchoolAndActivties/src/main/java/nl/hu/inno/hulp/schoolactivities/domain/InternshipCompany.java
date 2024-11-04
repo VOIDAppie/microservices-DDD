@@ -37,4 +37,11 @@ public class InternshipCompany {
     public List<Long> getVacancieIds() {
         return vacancieIds;
     }
+
+    @Override
+    public String toString() {
+        return "InternshipCompany{" +
+                "id=" + id +
+                ", name='" + name + '\'';
+    }
 }

@@ -8,13 +8,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
-@Primary
+//@Primary
 @Component
-public class ActivityServiceRest implements ActivityService{
+public class ActivityServiceRest implements ActivityService {
     private final RestTemplate restTemplate = new RestTemplate();
+
     @Override
     public void createActivity(Long studentId, String action) {
         HttpEntity<ActivityDTO> activityDTOHttpEntity = new HttpEntity<>(new ActivityDTO(studentId, action));
-        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081/activity", activityDTOHttpEntity, ActivityResponse.class);
+        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity(
+                "http://localhost:8081/activity",
+                activityDTOHttpEntity,
+                ActivityResponse.class
+        );
     }
 }

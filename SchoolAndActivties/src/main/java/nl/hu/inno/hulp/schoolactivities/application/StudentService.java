@@ -7,6 +7,9 @@ import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
 import nl.hu.inno.hulp.schoolactivities.exception.StudentNotFoundException;
+import nl.hu.inno.hulp.schoolactivities.presentation.dto.StudentEventDTO;
+import nl.hu.inno.hulp.schoolactivities.presentation.enums.Event;
+import nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_producers.RabbitMQStudentProducer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -20,17 +23,21 @@ public class StudentService {
 
     private final SchoolService schoolService;
 
-    @Autowired
-    public StudentService(StudentRepository studentRepository, SchoolService schoolService) {
+    private final RabbitMQStudentProducer rabbitMQStudentProducer;
+
+    public StudentService(StudentRepository studentRepository, SchoolService schoolService, RabbitMQStudentProducer rabbitMQStudentProducer) {
         this.studentRepository = studentRepository;
         this.schoolService = schoolService;
+        this.rabbitMQStudentProducer = rabbitMQStudentProducer;
     }
 
     public StudentResponse createStudent(StudentDTO dto) {
         School school = schoolService.privateGetSchool(dto.schoolId());
         Student student = new Student(dto.name(), dto.email(), school);
         this.studentRepository.save(student);
-        return new StudentResponse(student.getId(), student.getName(), student.getEmail(), school.getId());
+        StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), school.getId());
+        this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.ADDED, studentResponse));
+        return studentResponse;
     }
 
     public Student privateGetStudent(Long id) {
@@ -50,11 +57,16 @@ public class StudentService {
         School school = schoolService.privateGetSchool(dto.schoolId());
         student.updateStudent(dto.name(), dto.email(), school);
         this.studentRepository.save(student);
-        return new StudentResponse(student.getId(), student.getName(), student.getEmail(), student.getSchool().getId());
+        StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), school.getId());
+        this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.UPDATED, studentResponse));
+        return studentResponse;
     }
 
     public void deleteStudent(Long id) {
         Student student = this.privateGetStudent(id);
+        Long studentId = student.getId();
         this.studentRepository.delete(student);
+        StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), studentId);
+        this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.ADDED, studentResponse));
     }
 }

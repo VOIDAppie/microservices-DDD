@@ -46,4 +46,11 @@ public class Internship {
     public Long getStudentId() {
         return studentId;
     }
+
+    @Override
+    public String toString() {
+        return "Internship{" +
+                "id=" + id +
+                ", name='" + name + '\'';
+    }
 }

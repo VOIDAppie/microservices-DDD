@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.data.cache;
 
 import nl.hu.inno.hulp.schoolactivities.data.DTO.VacancyResponse;
 import nl.hu.inno.hulp.schoolactivities.data.RestVacancyRepository;
+import nl.hu.inno.hulp.schoolactivities.data.enums.Event;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.VacancyRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Vacancy;
 import org.slf4j.LoggerFactory;
@@ -41,15 +42,18 @@ public class CachedVacancyRepository implements VacancyRepository
 
     public void refresh()
     {
-        logger.info("Refresh method called: {}", "-");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(20)))
         {
-            this.cachedVacancies = vacancyRepository.getFilteredVacancies();
-            this.lastUpdate = LocalDateTime.now();
+            List<Vacancy> vacancies = vacancyRepository.getFilteredVacancies();
+            if (!vacancies.isEmpty())
+            {
+                this.cachedVacancies = vacancies;
+                this.lastUpdate = LocalDateTime.now();
+            }
         }
     }
 
-    private enum Event { ADDED, DELETED, UPDATED }
+//    private enum Event { ADDED, DELETED, UPDATED }
     private record VacancyEventDTO(Event e, VacancyResponse vacancyResponse){}
 
     private Vacancy eventDtoToVacancy(VacancyEventDTO eventDTO)
@@ -70,6 +74,7 @@ public class CachedVacancyRepository implements VacancyRepository
 
     @RabbitListener(queues = "${rabbitmq.vacancy.queue.name}")
     public void handleVacancyEvent(VacancyEventDTO vacancyEventDTO) {
+        System.out.println("List of vacancies before: " + this.cachedVacancies);
         logger.info("Received vacancy event: {}", vacancyEventDTO.e());
         switch (vacancyEventDTO.e()) {
             case ADDED -> {
@@ -86,5 +91,6 @@ public class CachedVacancyRepository implements VacancyRepository
                 logger.info("Vacancy updated: {}", vacancyEventDTO.vacancyResponse.getId());
             }
         }
+        System.out.println("List of internships after: " + this.cachedVacancies);
     }
 }
