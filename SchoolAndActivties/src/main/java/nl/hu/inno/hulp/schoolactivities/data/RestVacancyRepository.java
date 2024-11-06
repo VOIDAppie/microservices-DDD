@@ -19,7 +19,7 @@ public class RestVacancyRepository implements VacancyRepository {
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public List<Vacancy> getFilteredVacancies()
+    public List<Vacancy> getAllVacancies()
     {
         try {
             ResponseEntity<VacancyResponse[]> response = restTemplate.getForEntity("http://localhost:8080/vacancy/filtered", VacancyResponse[].class);
@@ -39,9 +39,21 @@ public class RestVacancyRepository implements VacancyRepository {
                                 r.getInternshipId()
                         )).collect(Collectors.toList());
             }
-        }  catch (RestClientException e) {
+        }   catch (RestClientException e) {
             System.out.println("Fout bij het ophalen van de stages: " + e.getMessage());
         }
         return new ArrayList<>();
     }
+
+    @Override
+    public List<Vacancy> getVanciesForInternships(List<Long> internshipIds)
+    {
+        return this.getAllVacancies().stream()
+                .filter(v -> internshipIds.contains(v.getInternshipId()))
+                .map(v -> new Vacancy(v.getId(), v.getName(), v.getVacancyType(), v.getStartInternship(),
+                        v.getFinishInternship(), v.getTrainingStructure(), v.getCourse(),
+                        v.getHU_semester(), v.getICT_major(), v.getAcademic_year(), v.getInternshipId()))
+                .collect(Collectors.toList());
+    }
 }
+
