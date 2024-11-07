@@ -18,14 +18,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/company")
+@RequestMapping("/vacancy")
 public class VacancyControllerOld {
 
     private final VacancyService vacancyService;
@@ -49,7 +46,7 @@ public class VacancyControllerOld {
         }
     }
 
-    @GetMapping("/vacancy/{vacancyId}")
+    @GetMapping("/{vacancyId}")
     public VacancyResponse getVacancy(@PathVariable Long vacancyId) {
         try {
             Optional<Vacancy> vacancy = Optional.of(vacancyService.getVacancyById(vacancyId).get());
@@ -61,7 +58,7 @@ public class VacancyControllerOld {
         }
     }
 
-    @PostMapping("/{companyId}/vacancy")
+    @PostMapping("/{companyId}")
     public VacancyResponse createVacancy(@PathVariable Long companyId, @RequestBody VacancyRequest vacancyRequest) {
         try {
             Vacancy vacancy = this.vacancyService.createVacancy(
@@ -86,7 +83,7 @@ public class VacancyControllerOld {
         }
     }
 
-    @PostMapping("/vacancy/{vacancyId}/internship")
+    @PostMapping("/{vacancyId}/internship")
     InternshipResponse startNewInternship(
             @PathVariable Long vacancyId,
             @RequestBody StudentIdRequest studentIdRequest
@@ -105,7 +102,7 @@ public class VacancyControllerOld {
         }
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/company/{id}")
     public InternshipCompany findCompanyById(@PathVariable Long id) {
         try {
             Optional<InternshipCompany> companyOptional = this.vacancyService.getCompanyById(id);
@@ -117,7 +114,7 @@ public class VacancyControllerOld {
         }
     }
 
-    @GetMapping()
+    @GetMapping("/company")
     public List<InternshipCompanyResponse> getAllCompanies() {
         try {
             return this.vacancyService.getAllCompanies().stream()
@@ -153,7 +150,7 @@ public class VacancyControllerOld {
         }
     }
 
-    @GetMapping("/vacancy")
+    @GetMapping("/filtered")
     public List<VacancyRequest> getFilteredInternships(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String vacancyType,
