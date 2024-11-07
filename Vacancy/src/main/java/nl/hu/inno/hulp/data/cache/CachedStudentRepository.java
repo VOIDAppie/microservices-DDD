@@ -68,23 +68,23 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
         return studentEventDTO.studentDTO;
     }
 
-    @RabbitListener(queues = "${rabbitmq.student.queue.name}")
-    public void handleStudentEvent(studentEventDTO studentEventDTO) {
-        logger.info("Received student event: {}", studentEventDTO.e());
-        switch (studentEventDTO.e()){
-            case ADDED -> {
-                this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
-                logger.info("Student added: {}", studentEventDTO.studentDTO.getId());
-            }
-            case DELETED -> {
-                this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
-                logger.info("Student deleted: {}", studentEventDTO.studentDTO.getId());
-            }
-            case UPDATED -> {
-                this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
-                this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
-                logger.info("Student updated: {}", studentEventDTO.studentDTO.getId());
-            }
-        }
-    }
+//    @RabbitListener(queues = "${rabbitmq.student.queue.name}")
+//    public void handleStudentEvent(studentEventDTO studentEventDTO) {
+//        logger.info("Received student event: {}", studentEventDTO.e());
+//        switch (studentEventDTO.e()){
+//            case ADDED -> {
+//                this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
+//                logger.info("Student added: {}", studentEventDTO.studentDTO.getId());
+//            }
+//            case DELETED -> {
+//                this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
+//                logger.info("Student deleted: {}", studentEventDTO.studentDTO.getId());
+//            }
+//            case UPDATED -> {
+//                this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
+//                this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
+//                logger.info("Student updated: {}", studentEventDTO.studentDTO.getId());
+//            }
+//        }
+//    }
 }

@@ -20,20 +20,26 @@ public class RestInternshipInternshipCompanyRepository implements InternshipComp
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public List<InternshipCompany> getAllCompanies() {
+    public List<InternshipCompany> getAllInternshipCompanies()
+    {
         try {
             ResponseEntity<InternshipCompanyResponse[]> response = restTemplate.getForEntity("http://localhost:8080/vacancy/company", InternshipCompanyResponse[].class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 return Arrays.stream(response.getBody())
-                        .map(r -> new InternshipCompany(
-                                r.getId(),
-                                r.getName(),
-                                r.getVacancieIds()
-                        )).collect(Collectors.toList());
+                        .map(i -> new InternshipCompany(i.getId(), i.getName(), i.getVacancieIds()))
+                        .collect(Collectors.toList());
             }
         } catch (RestClientException e) {
             System.out.println("Fout bij het ophalen van de stages: " + e.getMessage());
         }
         return new ArrayList<>();
+    }
+
+    @Override
+    public List<InternshipCompany> getCompaniesForVacancies(List<Long> vacancyIds) {
+            return this.getAllInternshipCompanies().stream()
+                    .filter(company -> company.getVacancieIds().stream().anyMatch(vacancyIds::contains))
+                    .map(i -> new InternshipCompany(i.getId(), i.getName(), i.getVacancieIds()))
+                    .collect(Collectors.toList());
     }
 }

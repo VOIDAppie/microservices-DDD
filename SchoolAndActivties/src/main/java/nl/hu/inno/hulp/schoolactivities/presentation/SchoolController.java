@@ -7,6 +7,7 @@ import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledIntern
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
+import nl.hu.inno.hulp.schoolactivities.application.DetailledInternshipsOfSchoolService;
 import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,12 +23,12 @@ import java.util.List;
 public class SchoolController {
 
     private final SchoolService schoolService;
-
-    // CRUD OPERATIONS
+    private final DetailledInternshipsOfSchoolService detailledInternshipsOfSchoolService;
 
     @Autowired
-    public SchoolController(SchoolService schoolService) {
+    public SchoolController(SchoolService schoolService, DetailledInternshipsOfSchoolService detailledInternshipsOfSchoolService) {
         this.schoolService = schoolService;
+        this.detailledInternshipsOfSchoolService = detailledInternshipsOfSchoolService;
     }
 
     @PostMapping
@@ -134,7 +135,7 @@ public class SchoolController {
     {
         System.out.println("SchoolController");
         try {
-            return this.schoolService.getDetailledInternshipsOfSchool(id);
+            return this.detailledInternshipsOfSchoolService.getDetailledInternshipsOfSchool(id);
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,

@@ -84,10 +84,13 @@ public class SchoolService {
 
     public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId)
     {
-        List<Internship> internships = this.privateGetInternshipsOfSchool(schoolId);
-        List<Vacancy> vacancies = vacancyRepository.getFilteredVacancies();
-        List<InternshipCompany> companies = internshipCompanyRepository.getAllCompanies();
+        List<Internship> internships = internshipRepository.getAllInternshipsForSchool(schoolId);
+        List<Long> internshipIds = internships.stream().map(Internship::getId).collect(Collectors.toList());
 
+        List<Vacancy> vacancies = vacancyRepository.getVanciesForInternships(internshipIds);
+        List<Long> vacancyIds = vacancies.stream().map(Vacancy::getId).collect(Collectors.toList());
+
+        List<InternshipCompany> companies = internshipCompanyRepository.getCompaniesForVacancies(vacancyIds);
 
         return internships.stream()
                 .flatMap(internship -> vacancies.stream()
@@ -129,8 +132,8 @@ public class SchoolService {
     }
 
     public int countInternships(Long id) {
-        School school = privateGetSchool(id);
-        List<Internship> allInternships = internshipRepository.getAllInternships();
+//        School school = privateGetSchool(id);
+        List<Internship> allInternships = internshipRepository.getAllInternshipsForSchool(id);
         long count = allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .count();
@@ -138,13 +141,13 @@ public class SchoolService {
     }
 
     private List<Internship> privateGetInternshipsOfSchool(Long id) {
-        List<Internship> allInternships = internshipRepository.getAllInternships();
+        List<Internship> allInternships = internshipRepository.getAllInternshipsForSchool(id);
         return allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .toList();
     }
     public List<InternshipResponse> getInternshipsOfSchool(Long id) {
-        List<Internship> allInternships = internshipRepository.getAllInternships();
+        List<Internship> allInternships = internshipRepository.getAllInternshipsForSchool(id);
         return allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .map(internship -> new InternshipResponse(
