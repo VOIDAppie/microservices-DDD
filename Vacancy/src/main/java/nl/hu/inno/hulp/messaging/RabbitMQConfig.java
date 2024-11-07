@@ -90,7 +90,8 @@ public class RabbitMQConfig {
     }
 
     // Internship Queue and Exchange
-    @Bean public Queue internshipQueue() {
+    @Bean
+    public Queue internshipQueue() {
         return new Queue(internshipQueue, true);
     }
 
