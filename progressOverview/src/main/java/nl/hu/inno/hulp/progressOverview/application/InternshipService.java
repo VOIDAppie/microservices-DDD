@@ -22,31 +22,30 @@ public class InternshipService {
     }
 
     public Internship save(Internship internship){
+        /* TODO : ask about consistency problems
+        * Ik wil dat je niet een lege internship kan opslaan over een al bestaande internship met logs.
+        * Ik kan niet zomaar de internship nemen met de meeste logs want,
+        * dan later niet functionaliteit toevoegen om een log te verwijderen
+        * */
         return this.internShipRepository.save(internship);
     }
 
     public Optional<Internship> getInternshipById(Long internshipId) {
-        Optional<Internship> optionalInternship = this.internShipRepository.findAll()
-                .stream()
-                .filter(
-                        internship -> internship.getInternshipId().equals(internshipId)
-                ).findFirst();
+        Optional<Internship> optionalInternship = this.internShipRepository.findById(internshipId);
 
         if (optionalInternship.isPresent()){
             return optionalInternship;
 
         } else {
-            List<Internship> internships = internshipExternalService.getAllInternships();
-
-            return internships.stream()
-                    .filter(
-                            internship -> internship.getInternshipId().equals(internshipId)
-                    ).findFirst();
+            return internshipExternalService.getInternshipById(internshipId);
         }
     }
 
     public void register(NewInternship newInternship) {
         if (!this.internShipRepository.existsById(newInternship.internshipId())){
+            //This check is to ensure that registering a new internship
+            // with no logs can't overwrite a preexisting internship with logs
+
             //This does not check the external service,
             // because if this method gets called while processing a rabbitMQ message and the external service is down.
             //Then there will be a loop until the service is back online

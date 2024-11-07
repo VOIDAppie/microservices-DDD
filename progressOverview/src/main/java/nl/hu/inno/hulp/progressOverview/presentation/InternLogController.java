@@ -13,7 +13,7 @@ import java.util.List;
 //https://stackoverflow.com/questions/20951419/what-are-best-practices-for-rest-nested-resources
 @RestController
 @RequestMapping("internship/{internshipId}/intern-log")
-public class InternLogController {// TODO: add exception handlers
+public class InternLogController {
     private InternLogService internLogService;
 
     public InternLogController(InternLogService internLogService) {
