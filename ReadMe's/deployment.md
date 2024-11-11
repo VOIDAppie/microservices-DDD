@@ -10,7 +10,7 @@ toen we onze jars in de VM hadden gezet konden we geen communicatie met elkaar h
 we hebben heel wat tijd gestopt in het automatiseren van onze opstart sequence, we wilden hierbij dat als de VM opstart de Jars ook automatisch opstarten, we hebben hierbij systemd gebruikt waarbij de we in de system folder van de VM een service file toevoegden en deze service file zou dan een bash file aanroepen die de run commands bevat van de jars. helaas hebben we dit niet werkend gekregen.
 ## gelukte automatisering
 het is ons wel gelukt om de docker opstart process te automatisering bij het opstarten, om dit te doen hebben we het volgende gedaan:<br>
-`sudo nano /home/onstage/.ssh/authorized_keys` om de ssh keys erin te gooien.
+`docker update --restart unless-stopped container_id`
 <br>
 Daarna gingen we kijken of de configuratie correct was van de VM, waaronder dat je alleen met je ssh hoeft in te loggen zonder een wachtwoord mee te geven: <br>
 `sudo nano /etc/ssh/sshd_config` in dit file gingen we zoeken naar deze parameter:  <br >
