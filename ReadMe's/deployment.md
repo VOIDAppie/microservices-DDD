@@ -9,6 +9,7 @@ toen we onze jars in de VM hadden gezet konden we geen communicatie met elkaar h
 ### automatisering opstart jars
 we hebben heel wat tijd gestopt in het automatiseren van onze opstart sequence, we wilden hierbij dat als de VM opstart de Jars ook automatisch opstarten, we hebben hierbij systemd gebruikt waarbij de we in de system folder van de VM een service file toevoegden en deze service file zou dan een bash file aanroepen die de run commands bevat van de jars. helaas hebben we dit niet werkend gekregen.
 ## gelukte automatisering
+dit is de [bron](https://www.digitalocean.com/community/questions/how-to-start-docker-containers-automatically-after-a-reboot)<br>
 het is ons wel gelukt om de docker opstart process te automatisering bij het opstarten, om dit te doen hebben we het volgende gedaan:<br>
 `docker update --restart unless-stopped container_id`
 <br>
