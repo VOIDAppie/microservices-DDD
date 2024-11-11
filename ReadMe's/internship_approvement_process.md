@@ -18,3 +18,4 @@ dit is wel de audit logging, zoals ik in de vorige paragraaf heb aangegeven had 
 ### wat heb ik kunnen verbeteren
 wat ik onmiddelijk al zag is dat mijn applicatie niet stateless is, elk iemand moet de voorstel ondertekenen in een vaste volgorde voordat deze gesubmit kan worden. dit zorgt voor een niet fijne handeling.
 daarnaast had ik beter moeten nadenken over hoe de domeinklassen met elkaar samenwerken, dit heeft mij ook veel tijd gekost om ook op te starten.
+
