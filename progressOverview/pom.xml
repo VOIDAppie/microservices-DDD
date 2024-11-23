@@ -19,11 +19,8 @@
             </activation>
         </profile>
         <profile>
-            <id>production</id>
+            <id>prod</id>
             <activation>
-                <os>
-                    <family>unix</family>
-                </os>
             </activation>
         </profile>
     </profiles>
