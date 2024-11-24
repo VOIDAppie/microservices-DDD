@@ -21,6 +21,9 @@
         <profile>
             <id>prod</id>
             <activation>
+                <file>
+                    <missing>src/main/java/nl/hu/inno/hulp/ProgressOverviewApplication.java</missing>
+                </file>
             </activation>
         </profile>
     </profiles>
