@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.schoolactivities.data;
 import nl.hu.inno.hulp.schoolactivities.data.DTO.VacancyResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.VacancyRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Vacancy;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
@@ -18,11 +19,14 @@ public class RestVacancyRepository implements VacancyRepository {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
+    @Value("${vacancy.service.base-url}")
+    public String vacancySubnet;
+
     @Override
     public List<Vacancy> getAllVacancies()
     {
         try {
-            ResponseEntity<VacancyResponse[]> response = restTemplate.getForEntity("http://localhost:8080/vacancy/filtered", VacancyResponse[].class);
+            ResponseEntity<VacancyResponse[]> response = restTemplate.getForEntity(vacancySubnet+"vacancy/filtered", VacancyResponse[].class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 return Arrays.stream(response.getBody())
                         .map(r -> new Vacancy(

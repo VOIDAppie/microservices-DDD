@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.net.ConnectException;
 import java.util.ArrayList;
@@ -23,11 +24,14 @@ public class RestInternshipRepository implements InternshipRepository {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
+    @Value("${vacancy.service.base-url}")
+    public String vacancySubnet;
+
     @Override
     public List<Internship> getAllInternships()
     {
         try {
-            ResponseEntity<InternshipResponse[]> response = restTemplate.getForEntity("http://localhost:8080/vacancy/internship", InternshipResponse[].class);
+            ResponseEntity<InternshipResponse[]> response = restTemplate.getForEntity(vacancySubnet+"vacancy/internship", InternshipResponse[].class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null)
             {
                 return Arrays.stream(response.getBody())
