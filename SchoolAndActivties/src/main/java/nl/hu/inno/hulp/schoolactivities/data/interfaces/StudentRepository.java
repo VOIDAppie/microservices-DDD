@@ -1,8 +1,8 @@
-package nl.hu.inno.hulp.schoolactivities.data.interfaces;
-
+package nl.hu.inno.hulp.schoolactivities.data.interfaces.mongo;
 
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
-public interface StudentRepository extends JpaRepository<Student, Long> {
+public interface StudentRepository extends MongoRepository<Student, Long> {
+
 }

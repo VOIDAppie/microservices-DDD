@@ -1,11 +1,12 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+@Document
 public class School {
 
     @Id
@@ -14,17 +15,16 @@ public class School {
 
     private String name;
 
-    @Embedded
     private Adress adress;
 
     @Transient
     private List<Internship> internships = new ArrayList<>();
 
-    @OneToMany()
+
 //    @JsonManagedReference
     private List<Student> students = new ArrayList<>();
 
-    @OneToMany()
+
     private List<Activity> activities;
 
     public School(Long id, String name, Adress adress) {

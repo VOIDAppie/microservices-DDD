@@ -4,10 +4,11 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
 
-@Entity
+@Document
 public class Student {
     @Id
     @GeneratedValue
@@ -16,9 +17,6 @@ public class Student {
     private String name;
     private String email;
 
-    @ManyToOne
-    @JoinColumn(name = "school_id", nullable = true)
-    @OnDelete(action = OnDeleteAction.SET_NULL)
     private School school;
 
     @Transient

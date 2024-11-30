@@ -1,10 +1,11 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
 
-@Entity
+@Document
 public class Internship {
 
     private final @Id Long id;

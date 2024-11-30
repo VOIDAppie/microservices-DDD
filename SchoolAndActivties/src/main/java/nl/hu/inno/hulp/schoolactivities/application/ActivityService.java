@@ -5,7 +5,6 @@ import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.ActivityRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
-import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
@@ -19,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 public class ActivityService {
 
     private final ActivityRepository activityRepository;
-    private final StudentRepository studentRepository;
+    private final nl.hu.inno.hulp.schoolactivities.data.interfaces.mongo.StudentRepository studentRepository;
 
     private final SchoolRepository schoolRepository;
 

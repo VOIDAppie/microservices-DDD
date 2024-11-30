@@ -1,7 +1,10 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.util.List;
 
+@Document
 public class Bill {
 
     private double totalAmount;
