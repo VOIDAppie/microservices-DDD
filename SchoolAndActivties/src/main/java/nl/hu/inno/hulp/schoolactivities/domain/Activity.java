@@ -16,7 +16,7 @@ public class Activity {
 
     @Id
     @GeneratedValue
-    private Long id;
+    private String id;
 
     private Student student;
 
@@ -64,7 +64,7 @@ public class Activity {
     }
 
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 

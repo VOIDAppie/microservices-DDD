@@ -11,7 +11,7 @@ public class School {
 
     @Id
     @GeneratedValue
-    private Long id;
+    private String id;
 
     private String name;
 
@@ -27,7 +27,7 @@ public class School {
 
     private List<Activity> activities;
 
-    public School(Long id, String name, Adress adress) {
+    public School(String id, String name, Adress adress) {
         this.id = id;
         this.name = name;
         this.adress = adress;
@@ -87,7 +87,7 @@ public class School {
         this.internships.remove(internship);
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 

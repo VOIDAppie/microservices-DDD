@@ -9,6 +9,6 @@ public interface InternshipRepository {
 
     public List<Internship> getAllInternships();
 
-    List<Internship> getAllInternshipsForSchool(Long schoolId);
+    List<Internship> getAllInternshipsForSchool(String schoolId);
 
 }

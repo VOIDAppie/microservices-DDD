@@ -59,8 +59,8 @@ public class DetailledInternshipsOfSchoolService {
                         .flatMap(vacancy -> companies.stream()
                                 .filter(company -> company.getVacancieIds().contains(vacancy.getId()))
                                 .map(company -> {
-                                    Long studentId = internship.getStudentId();
-                                    String studentName = studentRepository.getById(studentId).getName();
+                                    String studentId = internship.getStudentId();
+                                    String studentName = studentRepository.findById(studentId).get().getName();
                                     return new DetailledInternshipsOfSchoolResponse(
                                             internship.getId(),
                                             internship.getName(),

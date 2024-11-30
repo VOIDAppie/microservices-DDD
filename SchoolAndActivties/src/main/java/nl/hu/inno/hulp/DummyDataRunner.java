@@ -28,8 +28,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        List<Internship> internshipsForSchool1 = new ArrayList<>(List.of(new Internship(1L, "A", "A", 1L, 1L)));
-        List<Internship> internshipsForSchool2 = new ArrayList<>(List.of(new Internship(2L, "A", "A", 2L, 1L)));
+        List<Internship> internshipsForSchool1 = new ArrayList<>(List.of(new Internship(1L, "A", "A", "1", "1")));
+        List<Internship> internshipsForSchool2 = new ArrayList<>(List.of(new Internship(2L, "A", "A", "1", "2")));
 
 
 //        Student student1 = new Student();

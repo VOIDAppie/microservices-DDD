@@ -6,11 +6,11 @@ public class InternshipResponse {
     private String name;
     private String description;
 
-    private Long schoolId;
+    private String schoolId;
 
-    private Long studentId;
+    private String studentId;
 
-    public InternshipResponse(Long id, String name, String description, Long schoolId, Long studentId) {
+    public InternshipResponse(Long id, String name, String description, String schoolId, String studentId) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -30,11 +30,11 @@ public class InternshipResponse {
         return description;
     }
 
-    public Long getSchoolId() {
+    public String getSchoolId() {
         return schoolId;
     }
 
-    public Long getStudentId() {
+    public String getStudentId() {
         return studentId;
     }
 }

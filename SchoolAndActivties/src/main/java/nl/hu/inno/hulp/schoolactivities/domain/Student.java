@@ -12,7 +12,7 @@ import java.util.List;
 public class Student {
     @Id
     @GeneratedValue
-    private Long id;
+    private String id;
 
     private String name;
     private String email;
@@ -61,7 +61,7 @@ public class Student {
     }
 
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
