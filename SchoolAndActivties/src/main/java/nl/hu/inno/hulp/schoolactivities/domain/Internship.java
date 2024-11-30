@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Internship {
 
-    private final @Id Long id;
+    private @Id Long id;
     private String name;
     private String description;
 
