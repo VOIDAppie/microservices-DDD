@@ -2,11 +2,11 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 
 import java.util.Date;
 
-@Entity
 public class Vacancy {
 
 

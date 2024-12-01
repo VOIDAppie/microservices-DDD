@@ -4,7 +4,7 @@ public record StudentDTO(
 
         String name,
         String email,
-        Long schoolId
+        String schoolId
 ) {
 
 

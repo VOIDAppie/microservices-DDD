@@ -36,7 +36,7 @@ public class StudentController {
     }
 
     @GetMapping("/{id}")
-    public StudentResponse getStudent(@PathVariable("id") Long id) {
+    public StudentResponse getStudent(@PathVariable("id") String id) {
         try {
             return studentService.getStudent(id);
         } catch (Exception exception) {
@@ -48,7 +48,7 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public StudentResponse updateStudent(@PathVariable("id") Long id, @Valid @RequestBody StudentDTO dto) {
+    public StudentResponse updateStudent(@PathVariable("id") String id, @Valid @RequestBody StudentDTO dto) {
         try {
             return this.studentService.updateStudent(id, dto);
         } catch (Exception exception) {
@@ -60,7 +60,7 @@ public class StudentController {
     }
 
     @DeleteMapping("{id}")
-    public void deleteStudent(@PathVariable("id") Long id) {
+    public void deleteStudent(@PathVariable("id") String id) {
         try {
             this.studentService.deleteStudent(id);
         } catch (Exception exception) {

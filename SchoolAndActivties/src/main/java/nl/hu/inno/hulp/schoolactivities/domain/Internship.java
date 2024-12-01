@@ -1,21 +1,21 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
 
-@Entity
 public class Internship {
 
-    private final @Id Long id;
+    private @Id Long id;
     private String name;
     private String description;
 
-    private Long schoolId;
+    private String schoolId;
 
-    private Long studentId;
+    private String studentId;
 
-    public Internship(Long id, String name, String description, Long schoolId, Long studentId) {
+    public Internship(Long id, String name, String description, String schoolId, String studentId) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -39,11 +39,11 @@ public class Internship {
         return description;
     }
 
-    public Long getSchoolId() {
+    public String getSchoolId() {
         return schoolId;
     }
 
-    public Long getStudentId() {
+    public String getStudentId() {
         return studentId;
     }
 

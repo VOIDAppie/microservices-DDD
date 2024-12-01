@@ -1,10 +1,12 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.Embeddable;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Objects;
 
-@Embeddable
+//@Embeddable
+@Document
 public class Adress {
     private String streetName;
     private int streetNumber;

@@ -7,8 +7,8 @@ public record InternshipResponse(
          String name,
          String description,
 
-         Long schoolId,
+        String schoolId,
 
-         Long studentId
+        String studentId
 ) {
 }

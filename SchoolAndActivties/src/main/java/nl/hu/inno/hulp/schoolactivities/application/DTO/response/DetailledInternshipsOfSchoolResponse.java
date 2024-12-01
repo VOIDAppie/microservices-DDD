@@ -7,7 +7,7 @@ public record DetailledInternshipsOfSchoolResponse(
         String description,
         long companyId,
         String companyName,
-        long studentId,
+        String studentId,
         String studentName,
         long setUpByVacancyId,
         String vacancyName,

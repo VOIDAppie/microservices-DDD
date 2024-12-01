@@ -30,7 +30,7 @@ public class ActivityService {
         this.schoolRepository = schoolRepository;
     }
 
-    public ActivityResponse createActivity(Long studentId, String action) {
+    public ActivityResponse createActivity(String studentId, String action) {
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new EntityNotFoundException("Student not found"));
         Activity activity = new Activity(student, action);

@@ -47,7 +47,7 @@ public class RestInternshipRepository implements InternshipRepository {
     }
 
     @Override
-    public List<Internship> getAllInternshipsForSchool(Long schoolId) {
+    public List<Internship> getAllInternshipsForSchool(String schoolId) {
         return this.getAllInternships().stream()
                 .filter(i -> i.getSchoolId().equals(schoolId))
                 .map(i -> new Internship(

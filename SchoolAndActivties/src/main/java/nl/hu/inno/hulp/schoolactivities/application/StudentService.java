@@ -40,19 +40,19 @@ public class StudentService {
         return studentResponse;
     }
 
-    public Student privateGetStudent(Long id) {
+    public Student privateGetStudent(String id) {
         return this.studentRepository.findById(id)
                 .orElseThrow(() -> new StudentNotFoundException(id));
     }
 
 
-    public StudentResponse getStudent(Long id) {
+    public StudentResponse getStudent(String id) {
         Student student = this.privateGetStudent(id);
-        Long schoolId = (student.getSchool() != null) ? student.getSchool().getId() : null;
+        String schoolId = (student.getSchool() != null) ? student.getSchool().getId() : null;
         return new StudentResponse(student.getId(), student.getName(), student.getEmail(), schoolId);
     }
 
-    public StudentResponse updateStudent(Long id, StudentDTO dto) {
+    public StudentResponse updateStudent(String id, StudentDTO dto) {
         Student student = this.privateGetStudent(id);
         School school = schoolService.privateGetSchool(dto.schoolId());
         student.updateStudent(dto.name(), dto.email(), school);
@@ -62,9 +62,9 @@ public class StudentService {
         return studentResponse;
     }
 
-    public void deleteStudent(Long id) {
+    public void deleteStudent(String id) {
         Student student = this.privateGetStudent(id);
-        Long studentId = student.getId();
+        String studentId = student.getId();
         this.studentRepository.delete(student);
         StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), studentId);
         this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.ADDED, studentResponse));
