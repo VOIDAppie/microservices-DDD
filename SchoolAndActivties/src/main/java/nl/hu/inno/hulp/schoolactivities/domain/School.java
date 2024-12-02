@@ -1,6 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
@@ -14,7 +15,7 @@ public class School {
     private String id;
     private String name;
     private Adress adress;
-    private List<Student> students = new ArrayList<>();
+    private List<Student> students;
     private List<Activity> activities;
 
     public School(String name, Adress adress) {

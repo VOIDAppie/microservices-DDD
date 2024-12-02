@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
@@ -10,7 +10,6 @@ import nl.hu.inno.hulp.schoolactivities.exception.StudentNotFoundException;
 import nl.hu.inno.hulp.schoolactivities.presentation.dto.StudentEventDTO;
 import nl.hu.inno.hulp.schoolactivities.presentation.enums.Event;
 import nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_producers.RabbitMQStudentProducer;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
@@ -31,7 +30,7 @@ public class StudentService {
         this.rabbitMQStudentProducer = rabbitMQStudentProducer;
     }
 
-    public StudentResponse createStudent(StudentDTO dto) {
+    public StudentResponse createStudent(StudentRequest dto) {
         School school = schoolService.privateGetSchool(dto.schoolId());
         Student student = new Student(dto.name(), dto.email());
         this.studentRepository.save(student);
@@ -52,7 +51,7 @@ public class StudentService {
         return new StudentResponse(student.getId(), student.getName(), student.getEmail(), null);
     }
 
-    public StudentResponse updateStudent(String id, StudentDTO dto) {
+    public StudentResponse updateStudent(String id, StudentRequest dto) {
         Student student = this.privateGetStudent(id);
         School school = schoolService.privateGetSchool(dto.schoolId());
         student.updateStudent(dto.name(), dto.email());

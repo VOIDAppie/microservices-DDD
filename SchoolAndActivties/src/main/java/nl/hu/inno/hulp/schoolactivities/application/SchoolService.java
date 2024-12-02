@@ -2,7 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
@@ -43,7 +43,7 @@ public class SchoolService {
         this.internshipCompanyRepository = internshipCompanyRepository;
     }
 
-    public SchoolResponse createSchool(SchoolDTO dto) {
+    public SchoolResponse createSchool(SchoolRequest dto) {
         Adress adress = new Adress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
         School school = new School(dto.name(), adress);
         this.schoolRepository.save(school);
@@ -60,7 +60,7 @@ public class SchoolService {
         return new SchoolResponse(school.getId(), school.getName(), school.getAdress());
     }
 
-    public SchoolResponse updateSchool(String id, SchoolDTO dto) {
+    public SchoolResponse updateSchool(String id, SchoolRequest dto) {
         School school = this.privateGetSchool(id);
 
         Adress adress = school.getAdress();

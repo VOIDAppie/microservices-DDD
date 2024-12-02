@@ -1,10 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -39,25 +36,16 @@ public class Activity {
     }
 
     public double setPriceBasedOnAction(String action) {
-        switch (action) {
-            case "viewed_progress":
-                return 5.0;
-            case "created_progress":
-            case "Sign_proposal":
-                return 10.0;
-            case "updated_progress":
-                return 7.0;
-            case "Submit_proposal":
-                return 15.0;
-            case "Approve_proposal":
-                return 20.0;
-            case "created_progress_review":
-                return 12.0;
-            case "get_progress_review":
-                return 8.0;
-            default:
-                return 0.0;
-        }
+        return switch (action) {
+            case "viewed_progress" -> 5.0;
+            case "created_progress", "Sign_proposal" -> 10.0;
+            case "updated_progress" -> 7.0;
+            case "Submit_proposal" -> 15.0;
+            case "Approve_proposal" -> 20.0;
+            case "created_progress_review" -> 12.0;
+            case "get_progress_review" -> 8.0;
+            default -> 0.0;
+        };
     }
 
 

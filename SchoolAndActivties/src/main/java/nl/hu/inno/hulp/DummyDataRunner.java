@@ -55,13 +55,13 @@ public class DummyDataRunner implements CommandLineRunner {
 
         for (Student s : studentsForSchool1) {
             school1.addStudent(s);
-            s.addInternship(new Internship(1L, "A", "A", school1.getId(), inter1.getId()));
+            s.addInternship(new Internship("A", "A", school1.getId(), inter1.getId()));
             this.studentRepository.save(s);
         }
 
         for (Student s : studentsForSchool2) {
             school2.addStudent(s);
-            s.addInternship(new Internship(2L, "A", "A", school2.getId(), inter2.getId()));
+            s.addInternship(new Internship("B", "B", school2.getId(), inter2.getId()));
             this.studentRepository.save(s);
         }
 

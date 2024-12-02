@@ -3,7 +3,6 @@ package nl.hu.inno.hulp.schoolactivities.data;
 import nl.hu.inno.hulp.schoolactivities.data.DTO.VacancyResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.VacancyRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.Vacancy;
-import org.springframework.context.annotation.Primary;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;

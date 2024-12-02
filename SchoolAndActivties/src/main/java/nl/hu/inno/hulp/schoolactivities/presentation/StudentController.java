@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
 import nl.hu.inno.hulp.schoolactivities.application.StudentService;
 import org.springframework.http.HttpStatus;
@@ -24,7 +24,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public StudentResponse createStudent(@Valid @RequestBody StudentDTO dto) {
+    public StudentResponse createStudent(@Valid @RequestBody StudentRequest dto) {
         try {
             return this.studentService.createStudent(dto);
         } catch (Exception exception) {
@@ -48,7 +48,7 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public StudentResponse updateStudent(@PathVariable("id") String id, @Valid @RequestBody StudentDTO dto) {
+    public StudentResponse updateStudent(@PathVariable("id") String id, @Valid @RequestBody StudentRequest dto) {
         try {
             return this.studentService.updateStudent(id, dto);
         } catch (Exception exception) {

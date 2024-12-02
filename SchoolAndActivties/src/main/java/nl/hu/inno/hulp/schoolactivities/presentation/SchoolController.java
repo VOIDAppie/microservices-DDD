@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
@@ -32,7 +32,7 @@ public class SchoolController {
     }
 
     @PostMapping
-    public SchoolResponse createSchool(@Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse createSchool(@Valid @RequestBody SchoolRequest dto) {
         try {
             return this.schoolService.createSchool(dto);
         } catch (Exception exception) {
@@ -56,7 +56,7 @@ public class SchoolController {
     }
 
     @PutMapping("/{id}")
-    public SchoolResponse updateSchool(@PathVariable("id") String id, @Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse updateSchool(@PathVariable("id") String id, @Valid @RequestBody SchoolRequest dto) {
         try {
             return this.schoolService.updateSchool(id, dto);
         } catch (Exception exception) {

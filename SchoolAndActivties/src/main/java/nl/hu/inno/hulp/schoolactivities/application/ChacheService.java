@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-public class CacheManager {
+public class ChacheService {
 
     private final InternshipRepository restInternshipRepository;
     private final InternshipCompanyRepository restInternshipCompanyRepository;
@@ -28,7 +28,7 @@ public class CacheManager {
     private LocalDateTime lastUpdateInternshipCompanies = LocalDateTime.MIN;
     private LocalDateTime lastUpdateVacancies = LocalDateTime.MIN;
 
-    public CacheManager(InternshipRepository restInternshipRepository, InternshipCompanyRepository restInternshipCompanyRepository, VacancyRepository restVacancyRepository) {
+    public ChacheService(InternshipRepository restInternshipRepository, InternshipCompanyRepository restInternshipCompanyRepository, VacancyRepository restVacancyRepository) {
         this.restInternshipRepository = restInternshipRepository;
         this.restInternshipCompanyRepository = restInternshipCompanyRepository;
         this.restVacancyRepository = restVacancyRepository;
