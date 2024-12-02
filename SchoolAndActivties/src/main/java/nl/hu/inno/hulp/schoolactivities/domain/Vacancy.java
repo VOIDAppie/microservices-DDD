@@ -9,8 +9,7 @@ import java.util.Date;
 
 public class Vacancy {
 
-
-    private final @Id Long id;
+    private final Long id;
     private String name;
     private String vacancyType;
     private Date startInternship;

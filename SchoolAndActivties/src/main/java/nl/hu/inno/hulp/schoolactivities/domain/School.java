@@ -20,10 +20,7 @@ public class School {
     @Transient
     private List<Internship> internships = new ArrayList<>();
 
-
-//    @JsonManagedReference
     private List<Student> students = new ArrayList<>();
-
 
     private List<Activity> activities;
 
