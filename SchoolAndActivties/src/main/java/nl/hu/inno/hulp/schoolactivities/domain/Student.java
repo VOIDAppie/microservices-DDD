@@ -1,25 +1,17 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@Document
 public class Student {
     @Id
     @GeneratedValue
     private String id;
-
     private String name;
     private String email;
-
-    private School school;
-
-    @Transient
     private List<Internship> internships;
 
     public Student() {
@@ -28,27 +20,21 @@ public class Student {
     public Student(String name, String email) {
         this.name = name;
         this.email = email;
+        this.internships = new ArrayList<>();
     }
 
     public void addInternship(Internship internship) {
-        this.internships.add(internship);
-    }
-      
-    public Student(String name, String email, School school) {
-        this.name = name;
-        this.email = email;
-        this.school = school;
+        if (!internships.contains(internship)) {
+            internships.add(internship);
+        }
     }
 
-    public void updateStudent(String name, String email, School school) {
+    public void updateStudent(String name, String email) {
         if (name != null && !name.isEmpty()) {
             this.name = name;
         }
         if (email != null && !email.isEmpty()) {
             this.email = email;
-        }
-        if (school != null) {
-            this.school = school;
         }
     }
 
@@ -56,17 +42,8 @@ public class Student {
         return internships;
     }
 
-    public Student(School school) {
-        this.school = school;
-    }
-
-
     public String getId() {
         return id;
-    }
-
-    public School getSchool() {
-        return school;
     }
 
     public String getName() {
@@ -76,9 +53,4 @@ public class Student {
     public String getEmail() {
         return email;
     }
-
-    public void setSchool(School school) {
-        this.school = school;
-    }
-
 }

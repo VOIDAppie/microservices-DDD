@@ -33,7 +33,7 @@ public class StudentService {
 
     public StudentResponse createStudent(StudentDTO dto) {
         School school = schoolService.privateGetSchool(dto.schoolId());
-        Student student = new Student(dto.name(), dto.email(), school);
+        Student student = new Student(dto.name(), dto.email());
         this.studentRepository.save(student);
         StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), school.getId());
         this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.ADDED, studentResponse));
@@ -48,14 +48,14 @@ public class StudentService {
 
     public StudentResponse getStudent(String id) {
         Student student = this.privateGetStudent(id);
-        String schoolId = (student.getSchool() != null) ? student.getSchool().getId() : null;
-        return new StudentResponse(student.getId(), student.getName(), student.getEmail(), schoolId);
+//        String schoolId = (student.getSchool() != null) ? student.getSchool().getId() : null;
+        return new StudentResponse(student.getId(), student.getName(), student.getEmail(), null);
     }
 
     public StudentResponse updateStudent(String id, StudentDTO dto) {
         Student student = this.privateGetStudent(id);
         School school = schoolService.privateGetSchool(dto.schoolId());
-        student.updateStudent(dto.name(), dto.email(), school);
+        student.updateStudent(dto.name(), dto.email());
         this.studentRepository.save(student);
         StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), school.getId());
         this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.UPDATED, studentResponse));

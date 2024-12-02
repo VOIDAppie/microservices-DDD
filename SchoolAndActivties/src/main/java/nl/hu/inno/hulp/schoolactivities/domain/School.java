@@ -12,44 +12,16 @@ public class School {
     @Id
     @GeneratedValue
     private String id;
-
     private String name;
-
     private Adress adress;
-
-    @Transient
-    private List<Internship> internships = new ArrayList<>();
-
     private List<Student> students = new ArrayList<>();
-
     private List<Activity> activities;
-
-    public School(String id, String name, Adress adress) {
-        this.id = id;
-        this.name = name;
-        this.adress = adress;
-        this.activities = new ArrayList<>();
-    }
 
     public School(String name, Adress adress) {
         this.name = name;
         this.adress = adress;
         this.activities = new ArrayList<>();
-    }
-
-    public School(String name, Adress adress, List<Internship> internships) {
-        this.name = name;
-        this.adress = adress;
-        this.internships = internships;
-        this.activities = new ArrayList<>();
-    }
-
-    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
-        this.name = name;
-        this.adress = adress;
-        this.internships = internships;
-        this.activities = new ArrayList<>();
-        this.students = students;
+        this.students = new ArrayList<>();
     }
 
     protected School() {
@@ -70,20 +42,6 @@ public class School {
         }
     }
 
-    public void addInternship(Internship internship) {
-        if (!this.internships.contains(internship)) {
-            this.internships.add(internship);
-        }
-    }
-
-    public int countInternships() {
-        return this.internships.size();
-    }
-
-    public void removeInternship(Internship internship) {
-        this.internships.remove(internship);
-    }
-
     public String getId() {
         return id;
     }
@@ -94,10 +52,6 @@ public class School {
 
     public Adress getAdress() {
         return adress;
-    }
-
-    public List<Internship> getInternships() {
-        return internships;
     }
 
     public List<Student> getStudents() {

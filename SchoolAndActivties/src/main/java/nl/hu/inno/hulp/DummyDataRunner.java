@@ -17,7 +17,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private final SchoolRepository schoolRepository;
 
-    private StudentRepository studentRepository;
+    private final StudentRepository studentRepository;
 
     @Autowired
     public DummyDataRunner(SchoolRepository schoolRepository, StudentRepository studentRepository) {
@@ -26,16 +26,7 @@ public class DummyDataRunner implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
-
-        List<Internship> internshipsForSchool1 = new ArrayList<>(List.of(new Internship(1L, "A", "A", "1", "1")));
-        List<Internship> internshipsForSchool2 = new ArrayList<>(List.of(new Internship(2L, "A", "A", "1", "2")));
-
-
-//        Student student1 = new Student();
-//        Student student2 = new Student();
-//        Student student3 = new Student();
-//        Student student4 = new Student();
+    public void run(String... args) {
 
         Student inter1 = new Student("1", "@");
         Student inter2 = new Student("2", "@");
@@ -43,8 +34,6 @@ public class DummyDataRunner implements CommandLineRunner {
         Student inter4 = new Student("4", "@");
         Student inter5 = new Student("5", "@");
         Student inter6 = new Student("6", "@");
-
-
 
         List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2, inter5));
         List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4, inter6));
@@ -58,21 +47,26 @@ public class DummyDataRunner implements CommandLineRunner {
 
         Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
 
-        School school1 = new School("School-1", commonAdress, internshipsForSchool1, null);
-        School school2 = new School("School-2", commonAdress, internshipsForSchool2, null);
+        School school1 = new School("School-1", commonAdress);
+        School school2 = new School("School-2", commonAdress);
 
-        this.schoolRepository.save(school1);
-        this.schoolRepository.save(school2);
+
+
 
         for (Student s : studentsForSchool1) {
-            s.setSchool(school1);
+            school1.addStudent(s);
+            s.addInternship(new Internship(1L, "A", "A", school1.getId(), inter1.getId()));
             this.studentRepository.save(s);
         }
 
         for (Student s : studentsForSchool2) {
-            s.setSchool(school2);
+            school2.addStudent(s);
+            s.addInternship(new Internship(2L, "A", "A", school2.getId(), inter2.getId()));
             this.studentRepository.save(s);
         }
+
+        this.schoolRepository.save(school1);
+        this.schoolRepository.save(school2);
     }
 }
 

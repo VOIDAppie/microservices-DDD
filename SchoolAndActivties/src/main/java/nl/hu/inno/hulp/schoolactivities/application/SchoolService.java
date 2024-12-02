@@ -73,12 +73,6 @@ public class SchoolService {
 
     public void deleteSchool(String id) {
         School school = this.privateGetSchool(id);
-
-        for (Student s: school.getStudents())
-        {
-            s.setSchool(null);
-            studentRepository.save(s);
-        }
         this.schoolRepository.delete(school);
     }
 
