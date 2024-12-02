@@ -1,5 +1,7 @@
 package nl.hu.inno.hulp.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
 
@@ -7,12 +9,12 @@ import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
-@Entity
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Vacancy {
-    @Id
-    @GeneratedValue
-    private Long id;
+    @JsonProperty("_id")
+    private String id;
     private String name;
     @OneToOne(cascade = CascadeType.ALL)
     private Internship internship;
@@ -24,13 +26,12 @@ public class Vacancy {
     private String HU_semester;
     private String ICT_major;
     private String academic_year;
-
-    @ElementCollection
     private List<String> work_days;
 
     public Vacancy(String name, String vacancyType, Date startInternship,
                    Date finishInternship, String trainingStructure, String course,
                    String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
+        this.id = UUID.randomUUID().toString();
         this.name = name;
         this.vacancyType = vacancyType;
         this.startInternship = startInternship;
@@ -43,7 +44,9 @@ public class Vacancy {
         this.work_days = work_days;
     }
 
-    protected Vacancy() {}
+    protected Vacancy() {
+        this.id = UUID.randomUUID().toString();
+    }
 
     public Internship createInternship(Student student, List<Proposal> allProposals) throws InternshipCreationException {
 
@@ -86,7 +89,7 @@ public class Vacancy {
         }
     }
 
-    public void checkProposalStatus(Proposal proposal, Long studentId) throws InternshipCreationException {
+    public void checkProposalStatus(Proposal proposal, String studentId) throws InternshipCreationException {
         switch (proposal.getStatus()) {
             case SUBMITTED:
                 throw new InternshipCreationException("Proposal for student with ID " + studentId + " has not yet been approved.");
@@ -111,7 +114,7 @@ public class Vacancy {
 
         for (Proposal possibleProposal : proposals) {
             if (possibleProposal.getStudentName().equals(student.getName())
-                    && possibleProposal.getVacancyId().equals(id))
+                    && (possibleProposal.getVacancyId()).equals(id))
             {
                return possibleProposal;
             } else {
@@ -121,7 +124,7 @@ public class Vacancy {
         return null;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 

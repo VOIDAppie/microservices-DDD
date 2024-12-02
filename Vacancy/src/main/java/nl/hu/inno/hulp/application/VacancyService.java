@@ -85,8 +85,7 @@ public class VacancyService {
                                  String trainingStructure, String course, String huSemester,
                                  String ictMajor, String academicYear) {
 
-        Optional<InternshipCompany> company = this.getCompanyById(companyId);
-        InternshipCompany internshipCompany = company.orElseThrow(() -> new RuntimeException("company not found"));
+        InternshipCompany internshipCompany = this.getCompanyById(String.valueOf(companyId));
         List<String> workdays = List.of("Monday", "Tuesday", "Wednesday", "Thursday", "Friday");
 
         Vacancy vacancy = new Vacancy(name, vacancyType, startInternship,
@@ -180,7 +179,7 @@ public class VacancyService {
         return internships;
     }
 
-    public Optional<InternshipCompany> getCompanyById(Long id) {
+    public InternshipCompany getCompanyById(String id) {
         return companyRepository.findById(id);
     }
 
