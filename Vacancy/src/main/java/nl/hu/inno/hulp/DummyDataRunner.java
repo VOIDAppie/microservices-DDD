@@ -100,29 +100,29 @@ public class DummyDataRunner implements CommandLineRunner {
         internshipCompany5.setContactPersoon(contactPersoon5);
         internshipCompany1.setVacancy(new ArrayList<>());
 
-        Internship internship1 = new Internship("opdracht1", 1L, 1L, "beschrijving");
-        Internship internship2 = new Internship("opdracht2", 2L, 1L, "beschrijving");
-        Internship internship3 = new Internship("opdracht3", 3L, 1L,"beschrijving");
-        Internship internship4 = new Internship("opdracht4", 4L, 1L,"beschrijving");
-        Internship internship5 = new Internship("opdracht5", 5L, 1L,"beschrijving");
-        Internship internship6 = new Internship("opdracht6", 6L, 1L,"beschrijving");
+        Internship internship1 = new Internship("opdracht1", "1L", "1L", "beschrijving");
+        Internship internship2 = new Internship("opdracht2", "2L", "1L", "beschrijving");
+        Internship internship3 = new Internship("opdracht3", "3L", "1L","beschrijving");
+        Internship internship4 = new Internship("opdracht4", "4L", "1L","beschrijving");
+        Internship internship5 = new Internship("opdracht5", "5L", "1L","beschrijving");
+        Internship internship6 = new Internship("opdracht6", "6L", "1L","beschrijving");
 
 
-        internship1.setSchoolId(1L);
-        internship2.setSchoolId(1L);
-        internship3.setSchoolId(1L);
+        internship1.setSchoolId("1L");
+        internship2.setSchoolId("1L");
+        internship3.setSchoolId("1L");
 
-        internship4.setSchoolId(2L);
-        internship5.setSchoolId(2L);
-        internship6.setSchoolId(2L);
+        internship4.setSchoolId("2L");
+        internship5.setSchoolId("2L");
+        internship6.setSchoolId("2L");
 
-        internship1.setStudentId(1L);
-        internship2.setStudentId(2L);
-        internship3.setStudentId(5L);
+        internship1.setStudentId("1L");
+        internship2.setStudentId("2L");
+        internship3.setStudentId("5L");
 
-        internship4.setStudentId(3L);
-        internship5.setStudentId(4L);
-        internship6.setStudentId(6L);
+        internship4.setStudentId("3L");
+        internship5.setStudentId("4L");
+        internship6.setStudentId("6L");
 
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Amsterdam"));
         calendar.set(2024, Calendar.SEPTEMBER, 1);

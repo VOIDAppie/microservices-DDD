@@ -2,19 +2,19 @@ package nl.hu.inno.hulp.data.readOnly.DTO;
 
 public class StudentDTO {
 
-        private Long id;
+        private String id;
         private String name;
         private String email;
-        private Long schoolId;
+        private String schoolId;
 
-    public StudentDTO(Long id, String name, String email, Long schoolId) {
+    public StudentDTO(String id, String name, String email, String schoolId) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.schoolId = schoolId;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -26,7 +26,7 @@ public class StudentDTO {
         return email;
     }
 
-    public Long getSchoolId() {
+    public String getSchoolId() {
         return schoolId;
     }
 }

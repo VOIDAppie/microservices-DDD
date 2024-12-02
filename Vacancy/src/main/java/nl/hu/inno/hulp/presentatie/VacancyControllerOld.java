@@ -103,10 +103,9 @@ public class VacancyControllerOld {
     }
 
     @GetMapping("/company/{id}")
-    public InternshipCompany findCompanyById(@PathVariable Long id) {
+    public InternshipCompany findCompanyById(@PathVariable String id) {
         try {
-            Optional<InternshipCompany> companyOptional = this.vacancyService.getCompanyById(id);
-            return companyOptional.orElseThrow(() -> new RuntimeException("company not found"));
+            return this.vacancyService.getCompanyById(id);
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()

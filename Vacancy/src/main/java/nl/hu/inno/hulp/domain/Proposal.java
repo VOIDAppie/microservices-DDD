@@ -2,7 +2,7 @@ package nl.hu.inno.hulp.domain;
 
 public class Proposal {
 
-    private Long vacancyId;
+    private String vacancyId;
 
     private String studentName;
 
@@ -10,14 +10,14 @@ public class Proposal {
 
     private ProposalStatus status;
 
-    public Proposal(Long vacancyId, String studentName, String description, ProposalStatus status) {
+    public Proposal(String vacancyId, String studentName, String description, ProposalStatus status) {
         this.vacancyId = vacancyId;
         this.studentName = studentName;
         this.description = description;
         this.status = status;
     }
 
-    public Long getVacancyId() {
+    public String getVacancyId() {
         return vacancyId;
     }
 

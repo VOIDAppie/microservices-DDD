@@ -1,24 +1,26 @@
 package nl.hu.inno.hulp.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class InternshipCompany {
 
-    @Id
-    @GeneratedValue
-    private Long id;
+    @JsonProperty("_id")
+    private String id;
+
+    @JsonProperty("_rev")
+    private String rev;
     private String name;
-    @Embedded
+
     private Adress adress;
 
-    @OneToOne(cascade = CascadeType.ALL)
     private ContactPersoon contactPersoon;
 
-    @OneToMany(cascade = CascadeType.ALL)
     private List<Vacancy> vacancy;
 
     public InternshipCompany(String name, Adress adress) {
@@ -45,7 +47,7 @@ public class InternshipCompany {
         this.vacancy.add(vacancy);
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -58,7 +60,7 @@ public class InternshipCompany {
     }
 
     public List<Vacancy> getVacancies() {
-        return vacancy;
+        return vacancy == null ? new ArrayList<>() : vacancy;
     }
     public void setVacancy(List<Vacancy> vacancies) {
         this.vacancy = new ArrayList<>(vacancies);

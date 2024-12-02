@@ -3,7 +3,7 @@ package nl.hu.inno.hulp.application.DTO.requests;
 import java.util.Date;
 
 public class VacancyRequest {
-    private Long id;
+    private String id;
     private String name;
     private String vacancyType;
     private Date startInternship;
@@ -14,9 +14,9 @@ public class VacancyRequest {
     private String ICT_major;
     private String academic_year;
 
-    private Long internshipId;
+    private String internshipId;
 
-    public VacancyRequest(Long id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, Long internshipId) {
+    public VacancyRequest(String id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, String internshipId) {
         this.id = id;
         this.name = name;
         this.vacancyType = vacancyType;
@@ -30,7 +30,7 @@ public class VacancyRequest {
         this.internshipId = internshipId;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -70,7 +70,7 @@ public class VacancyRequest {
         return academic_year;
     }
 
-    public Long getInternshipId() {
+    public String getInternshipId() {
         return internshipId;
     }
 }
