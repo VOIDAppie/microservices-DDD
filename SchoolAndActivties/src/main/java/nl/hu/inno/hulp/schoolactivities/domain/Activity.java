@@ -4,20 +4,20 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 // Toont alleen activiteit met typeOfAction (Wat is er gebeurd) maar niet perse door wie de actie is gedaan. Laat alleen zien dat het de Student betreft
 
-@Entity
+@Document
 public class Activity {
 
     @Id
     @GeneratedValue
-    private Long id;
+    private String id;
 
-    @ManyToOne
     private Student student;
 
     private LocalDate date;
@@ -64,7 +64,7 @@ public class Activity {
     }
 
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 

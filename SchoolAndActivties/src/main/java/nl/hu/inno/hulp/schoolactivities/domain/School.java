@@ -1,33 +1,33 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+@Document
 public class School {
 
     @Id
     @GeneratedValue
-    private Long id;
+    private String id;
 
     private String name;
 
-    @Embedded
     private Adress adress;
 
     @Transient
     private List<Internship> internships = new ArrayList<>();
 
-    @OneToMany()
+
 //    @JsonManagedReference
     private List<Student> students = new ArrayList<>();
 
-    @OneToMany()
+
     private List<Activity> activities;
 
-    public School(Long id, String name, Adress adress) {
+    public School(String id, String name, Adress adress) {
         this.id = id;
         this.name = name;
         this.adress = adress;
@@ -87,7 +87,7 @@ public class School {
         this.internships.remove(internship);
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
