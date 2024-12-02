@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentRequest;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
@@ -67,5 +68,11 @@ public class StudentService {
         this.studentRepository.delete(student);
         StudentResponse studentResponse = new StudentResponse(student.getId(), student.getName(), student.getEmail(), studentId);
         this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.ADDED, studentResponse));
+    }
+
+    public ActivityResponse getStudentActivities(String id) {
+        Student student = this.privateGetStudent(id);
+        return null;
+
     }
 }

@@ -1,16 +1,12 @@
 package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.*;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
-import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;

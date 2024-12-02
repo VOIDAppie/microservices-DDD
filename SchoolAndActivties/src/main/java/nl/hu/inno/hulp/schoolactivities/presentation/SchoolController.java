@@ -8,7 +8,7 @@ import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipRespo
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.schoolactivities.application.DetailledInternshipsOfSchoolService;
-import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;

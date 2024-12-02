@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -12,6 +13,7 @@ public class Activity {
     @GeneratedValue
     private String id;
 
+    @DocumentReference
     private Student student;
 
     private LocalDate date;
