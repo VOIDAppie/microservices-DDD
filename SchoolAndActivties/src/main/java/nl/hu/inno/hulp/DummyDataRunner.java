@@ -2,10 +2,7 @@ package nl.hu.inno.hulp;
 
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
-import nl.hu.inno.hulp.schoolactivities.domain.Adress;
-import nl.hu.inno.hulp.schoolactivities.domain.Internship;
-import nl.hu.inno.hulp.schoolactivities.domain.School;
-import nl.hu.inno.hulp.schoolactivities.domain.Student;
+import nl.hu.inno.hulp.schoolactivities.domain.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -28,6 +25,8 @@ public class DummyDataRunner implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
+        Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
+
         Student inter1 = new Student("1", "@");
         Student inter2 = new Student("2", "@");
         Student inter3 = new Student("3", "@");
@@ -38,31 +37,40 @@ public class DummyDataRunner implements CommandLineRunner {
         List<Student> studentsForSchool1 = new ArrayList<>(Arrays.asList(inter1, inter2, inter5));
         List<Student> studentsForSchool2 = new ArrayList<>(Arrays.asList(inter3, inter4, inter6));
 
-        this.studentRepository.save(inter1);
-        this.studentRepository.save(inter2);
-        this.studentRepository.save(inter3);
-        this.studentRepository.save(inter4);
-        this.studentRepository.save(inter5);
-        this.studentRepository.save(inter6);
-
-        Adress commonAdress = new Adress("Main Street", 123, "Springfield", "USA", "12345");
 
         School school1 = new School("School-1", commonAdress);
         School school2 = new School("School-2", commonAdress);
 
+        Activity activity1 = new Activity(inter1, "1");
+        Activity activity2 = new Activity(inter2, "2");
+        Activity activity3 = new Activity(inter3, "3");
+        Activity activity4 = new Activity(inter4, "4");
+        Activity activity5 = new Activity(inter5, "5");
+        Activity activity6 = new Activity(inter6, "6");
 
+        List<Activity> activitiesSchool1 = new ArrayList<>(Arrays.asList(activity1, activity2, activity3));
+        List<Activity> activitiesSchool2 = new ArrayList<>(Arrays.asList(activity4, activity5, activity6));
 
+        for (int i=0; i< studentsForSchool1.size(); i++) {
+            Student student = studentsForSchool1.get(i);
+            Activity activity = activitiesSchool1.get(i);
 
-        for (Student s : studentsForSchool1) {
-            school1.addStudent(s);
-            s.addInternship(new Internship("A", "A", school1.getId(), inter1.getId()));
-            this.studentRepository.save(s);
+            school1.addStudent(student);
+            school1.addActivity(activity);
+
+            student.addInternship(new Internship("A", "A", school1.getId(), student.getId()));
+            this.studentRepository.save(student);
         }
 
-        for (Student s : studentsForSchool2) {
-            school2.addStudent(s);
-            s.addInternship(new Internship("B", "B", school2.getId(), inter2.getId()));
-            this.studentRepository.save(s);
+        for (int i=0; i< studentsForSchool2.size(); i++) {
+            Student student = studentsForSchool2.get(i);
+            Activity activity = activitiesSchool2.get(i);
+
+            school2.addStudent(student);
+            school2.addActivity(activity);
+
+            student.addInternship(new Internship("A", "A", school2.getId(), student.getId()));
+            this.studentRepository.save(student);
         }
 
         this.schoolRepository.save(school1);

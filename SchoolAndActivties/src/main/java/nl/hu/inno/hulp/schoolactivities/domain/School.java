@@ -43,6 +43,12 @@ public class School {
         }
     }
 
+    public void addActivity(Activity activity) {
+        if (!this.activities.contains(activity)) {
+            this.activities.add(activity);
+        }
+    }
+
     public String getId() {
         return id;
     }
