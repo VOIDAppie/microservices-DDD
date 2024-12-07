@@ -17,7 +17,7 @@ public class ProposalPublisher {
         SUBMIT, APPROVE, SIGN
     }
 
-    private record ProposalEventDTO(Long proposalId, ProposalEvent proposalEvent) {}
+    private record ProposalEventDTO(String proposalId, ProposalEvent proposalEvent) {}
 
     public void publishSubmitProposal(ProposalResponse proposal) {
         this.rabbitTemplate.convertAndSend("ProposalExchange","ProposalKey", new ProposalEventDTO(proposal.proposalId(), ProposalEvent.SUBMIT));

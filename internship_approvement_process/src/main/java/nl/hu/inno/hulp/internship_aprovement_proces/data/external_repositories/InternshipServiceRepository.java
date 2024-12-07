@@ -6,5 +6,5 @@ import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vac
 import java.util.Optional;
 
 public interface InternshipServiceRepository {
-    Optional<Vacancy> getVacancyById(Long vacancyId);
+    Optional<Vacancy> getVacancyById(String  vacancyId);
 }

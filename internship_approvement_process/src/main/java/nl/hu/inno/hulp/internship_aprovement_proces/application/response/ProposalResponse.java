@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.application.response;
 
 public record ProposalResponse(
-        Long proposalId,
+        String proposalId,
         String title,
         String description,
         String status,
@@ -9,7 +9,7 @@ public record ProposalResponse(
         String committeeMemberName,
         String clientName,
 
-        Long vacancyId,
+        String vacancyId,
 
 
         String vacancyTitle) {

@@ -26,7 +26,7 @@ public class RestActivityRepository implements ActivityServiceRepository {
 
 
     @Override
-    public Optional<ActivityResponse> createActivity(Long studentId, String action) {
+    public Optional<ActivityResponse> createActivity(String  studentId, String action) {
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put("studentId", studentId);
         requestBody.put("activity", action);

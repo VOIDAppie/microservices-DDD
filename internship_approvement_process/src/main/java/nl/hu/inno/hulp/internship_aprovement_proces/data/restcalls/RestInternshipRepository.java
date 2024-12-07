@@ -15,7 +15,7 @@ public class RestInternshipRepository implements InternshipServiceRepository {
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public Optional<Vacancy> getVacancyById(Long vacancyId) {
+    public Optional<Vacancy> getVacancyById(String  vacancyId) {
         ResponseEntity<Vacancy> response = this.restTemplate.getForEntity("http://localhost:8080/vacancy/" + vacancyId, Vacancy.class);
         System.out.println(vacancyId);
         if (response.getStatusCode().is2xxSuccessful()) {

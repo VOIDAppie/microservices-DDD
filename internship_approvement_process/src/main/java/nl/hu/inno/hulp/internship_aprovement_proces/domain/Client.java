@@ -1,14 +1,13 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
 
-@Entity
+import jakarta.persistence.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document
 public class Client {
     @Id
-    @GeneratedValue
-    private Long id;
+    private String id;
     private String name;
     private String email;
 
@@ -19,7 +18,7 @@ public class Client {
         this.email = email;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 

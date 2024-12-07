@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface StudentRepository {
 
-    Optional<Student> findStudentById(Long id);
+    Optional<Student> findStudentById(String id);
 
 
 }

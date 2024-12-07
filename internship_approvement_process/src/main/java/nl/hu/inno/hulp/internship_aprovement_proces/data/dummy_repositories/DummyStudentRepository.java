@@ -9,7 +9,7 @@ import java.util.Optional;
 @Component
 public class DummyStudentRepository implements StudentRepository {
     @Override
-    public Optional<Student> findStudentById(Long id) {
+    public Optional<Student> findStudentById(String id) {
         return Optional.empty();
     }
 }

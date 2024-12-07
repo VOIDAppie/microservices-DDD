@@ -10,8 +10,6 @@ import nl.hu.inno.hulp.internship_aprovement_proces.data.ProposalFormRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.ProposalRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.ActivityServiceRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.InternshipServiceRepository;
-import nl.hu.inno.hulp.internship_aprovement_proces.data.restcalls.RestActivityRepository;
-import nl.hu.inno.hulp.internship_aprovement_proces.data.restcalls.RestInternshipRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.StudentRepository;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.*;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.exception.*;
@@ -50,7 +48,7 @@ public class ProposalService {
 
     //submitting a proposal
     public ProposalResponse submitProposal(ProposalRequest proposalRequest) {
-        Long internshipId = proposalRequest.internshipId();
+        String internshipId = proposalRequest.internshipId();
         System.out.println("service submit proposal: ID " + internshipId);
         Optional<Vacancy> optionalVacancy = internshipServiceRepository.getVacancyById(internshipId);
         if (optionalVacancy.isEmpty()) {
@@ -74,15 +72,15 @@ public class ProposalService {
         return mapToProposalResponse(savedProposal);
     }
     // approving a proposal, done with the committee-member
-    public ProposalResponse approveProposal(Long proposalId, ApprovalRequest approvalRequest) {
+    public ProposalResponse approveProposal(String  proposalId, ApprovalRequest approvalRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
-        System.out.println("Intern in Proposal: " + proposal.getIntern());
+        System.out.println("Intern in Proposal: " + proposal.getStudent());
 
 
         String action = "Approve_proposal";
-        System.out.println("Student ID before sending to RestActivityRepository: " + proposal.getIntern().getId());
-        activityRepository.createActivity(proposal.getIntern().getId(),action);
+        System.out.println("Student ID before sending to RestActivityRepository: " + proposal.getStudent().getId());
+        activityRepository.createActivity(proposal.getStudent().getId(),action);
 
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
@@ -94,7 +92,7 @@ public class ProposalService {
     }
 
     //signing a proposal, done with all 3 parties
-    public ProposalResponse signProposal(Long proposalId, SignatureRequest signatureRequest) {
+    public ProposalResponse signProposal(String proposalId, SignatureRequest signatureRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
         //https://www.w3schools.com/java/java_switch.asp tutorial for switch cases since if statements would be too cumbersome to read
@@ -116,7 +114,7 @@ public class ProposalService {
         }
 
         String action = "Sign_proposal";
-        activityRepository.createActivity(proposal.getIntern().getId(),action);
+        activityRepository.createActivity(proposal.getStudent().getId(),action);
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
     }
@@ -147,7 +145,7 @@ public class ProposalService {
                 proposal.getTitle(),
                 proposal.getDescription(),
                 proposal.getStatus().name(),
-                proposal.getIntern().getName(),
+                proposal.getStudent().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,
                 proposal.getClient() != null ? proposal.getClient().getName() :null,
                 proposal.getVacancy().getVacancy_id(),

@@ -8,7 +8,7 @@ import java.util.Optional;
 @Component
 public class DummyVacancyRepository implements InternshipServiceRepository {
     @Override
-    public Optional<Vacancy> getVacancyById(Long id) {
+    public Optional<Vacancy> getVacancyById(String id) {
         return Optional.empty();
     }
 }

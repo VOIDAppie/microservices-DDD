@@ -36,14 +36,14 @@ public class ProposalController {
 
     //https://www.baeldung.com/spring-pathvariable tutorial for the pathvariable
     @PutMapping("/{id}/approve")
-    public ResponseEntity<ProposalResponse> approveProposal(@PathVariable Long id,
+    public ResponseEntity<ProposalResponse> approveProposal(@PathVariable String id,
                                                             @RequestBody ApprovalRequest approvalRequest) {
         ProposalResponse proposalResponse = proposalService.approveProposal(id, approvalRequest);
         return ResponseEntity.ok(proposalResponse);
     }
 
     @PutMapping("/{id}/sign")
-    public ResponseEntity<ProposalResponse> signProposal(@PathVariable Long id,
+    public ResponseEntity<ProposalResponse> signProposal(@PathVariable String id,
                                                          @RequestBody SignatureRequest signatureRequest) {
         ProposalResponse proposalResponse = proposalService.signProposal(id, signatureRequest);
         return ResponseEntity.ok(proposalResponse);

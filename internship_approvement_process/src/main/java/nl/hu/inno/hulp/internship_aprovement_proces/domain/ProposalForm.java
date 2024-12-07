@@ -1,35 +1,33 @@
 package nl.hu.inno.hulp.internship_aprovement_proces.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
-@Entity
+@Document
 public class ProposalForm {
     @Id
-    @GeneratedValue
-    private Long id;
-    private Long proposalId;
+    private String id;
+    private String  proposalId;
     private String chosenOutcome;
     private String performedBy;
     private LocalDateTime timestamp;
 
     protected ProposalForm() {}
 
-    public ProposalForm(Long proposalId, String chosenOutcome, String performedBy, LocalDateTime timestamp) {
+    public ProposalForm(String proposalId, String chosenOutcome, String performedBy, LocalDateTime timestamp) {
         this.proposalId = proposalId;
         this.chosenOutcome = chosenOutcome;
         this.performedBy = performedBy;
         this.timestamp = timestamp;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public Long getProposalId() {
+    public String  getProposalId() {
         return proposalId;
     }
 

@@ -15,7 +15,7 @@ public class RestStudentRepository implements StudentRepository {
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public Optional<Student> findStudentById(Long id) {
+    public Optional<Student> findStudentById(String  id) {
         ResponseEntity<Student> response = this.restTemplate.getForEntity("http://localhost:8081/student/" + id, Student.class);
         if (response.getStatusCode().is2xxSuccessful()) {
             return Optional.of(response.getBody());

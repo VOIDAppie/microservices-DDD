@@ -5,5 +5,5 @@ import nl.hu.inno.hulp.internship_aprovement_proces.application.response.Activit
 import java.util.Optional;
 
 public interface ActivityServiceRepository {
-     Optional<ActivityResponse> createActivity(Long studentId, String action);
+     Optional<ActivityResponse> createActivity(String studentId, String action);
 }
