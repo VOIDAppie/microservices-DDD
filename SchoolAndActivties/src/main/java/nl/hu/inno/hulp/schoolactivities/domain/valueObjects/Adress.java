@@ -1,11 +1,9 @@
-package nl.hu.inno.hulp.schoolactivities.domain;
+package nl.hu.inno.hulp.schoolactivities.domain.valueObjects;
 
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Objects;
 
-//@Embeddable
-@Document
 public class Adress {
     private String streetName;
     private int streetNumber;

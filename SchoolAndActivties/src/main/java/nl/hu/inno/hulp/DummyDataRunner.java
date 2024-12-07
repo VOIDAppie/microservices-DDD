@@ -4,7 +4,7 @@ import nl.hu.inno.hulp.schoolactivities.data.interfaces.ActivityRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
-import org.springframework.beans.factory.annotation.Autowired;
+import nl.hu.inno.hulp.schoolactivities.domain.valueObjects.Adress;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
