@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-@Primary
+//@Primary
 @Component
 public class InternshipExternalServiceRest implements InternshipExternalService {
     private final RestTemplate restTemplate = new RestTemplate();

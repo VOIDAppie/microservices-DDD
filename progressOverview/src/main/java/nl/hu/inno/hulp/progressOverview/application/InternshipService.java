@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.progressOverview.application;
 import nl.hu.inno.hulp.progressOverview.application.dto.NewInternship;
 import nl.hu.inno.hulp.progressOverview.data.InternShipRepository;
 import nl.hu.inno.hulp.progressOverview.data.InternshipExternalService;
+import nl.hu.inno.hulp.progressOverview.data.InternshipRepositoryCouchdb;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,10 +14,10 @@ import java.util.Optional;
 @Service
 @Transactional
 public class InternshipService {
-    private InternShipRepository internShipRepository;
+    private InternshipRepositoryCouchdb internShipRepository;
     private InternshipExternalService internshipExternalService;
 
-    public InternshipService(InternShipRepository internShipRepository, InternshipExternalService internshipExternalService) {
+    public InternshipService(InternshipRepositoryCouchdb internShipRepository, InternshipExternalService internshipExternalService) {
         this.internShipRepository = internShipRepository;
         this.internshipExternalService = internshipExternalService;
     }
