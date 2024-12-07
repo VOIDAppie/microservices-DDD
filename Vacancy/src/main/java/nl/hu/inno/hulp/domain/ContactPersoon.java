@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 
 import java.util.UUID;
 
-@JsonIgnoreProperties(ignoreUnknown = true)
 public class ContactPersoon {
     @JsonProperty("_id")
     private String id;

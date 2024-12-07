@@ -15,7 +15,7 @@ public class RestReadOnlyStudentRepository implements ReadOnlyStudentRepository 
     private RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public StudentDTO findStudentById(Long studentId) {
+    public StudentDTO findStudentById(String studentId) {
         try {
             ResponseEntity<StudentDTO> response = restTemplate.getForEntity("http://localhost:8081/student/" + studentId, StudentDTO.class);
             System.out.println(response.getBody());

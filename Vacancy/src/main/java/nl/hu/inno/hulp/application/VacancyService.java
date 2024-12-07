@@ -80,12 +80,12 @@ public class VacancyService {
                 .collect(Collectors.toList());
     }
 
-    public Vacancy createVacancy(Long companyId, String name, String vacancyType,
+    public Vacancy createVacancy(String companyId, String name, String vacancyType,
                                  Date startInternship, Date finishInternship,
                                  String trainingStructure, String course, String huSemester,
                                  String ictMajor, String academicYear) {
 
-        InternshipCompany internshipCompany = this.getCompanyById(String.valueOf(companyId));
+        InternshipCompany internshipCompany = this.getCompanyById(companyId);
         List<String> workdays = List.of("Monday", "Tuesday", "Wednesday", "Thursday", "Friday");
 
         Vacancy vacancy = new Vacancy(name, vacancyType, startInternship,
@@ -100,7 +100,7 @@ public class VacancyService {
         return vacancy;
     }
 
-    public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
+    public Internship startNewInternship(String vacancyId, String studentId) throws InternshipCreationException {
 
         InternshipCompany internshipCompany = findCompanyByVacancyId(vacancyId);
 
@@ -135,7 +135,7 @@ public class VacancyService {
     }
 
     //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
-    public Optional<Vacancy> getVacancyById(Long vacancyId) {
+    public Optional<Vacancy> getVacancyById(String vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
             Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
@@ -148,7 +148,7 @@ public class VacancyService {
         return Optional.empty();
     }
 
-    public InternshipCompany findCompanyByVacancyId(Long vacancyId) {
+    public InternshipCompany findCompanyByVacancyId(String vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
             Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
