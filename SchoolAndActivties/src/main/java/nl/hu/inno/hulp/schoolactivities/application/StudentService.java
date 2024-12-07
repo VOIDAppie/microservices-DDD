@@ -4,7 +4,9 @@ import jakarta.transaction.Transactional;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.StudentRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.StudentResponse;
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.ActivityRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
+import nl.hu.inno.hulp.schoolactivities.domain.Activity;
 import nl.hu.inno.hulp.schoolactivities.domain.School;
 import nl.hu.inno.hulp.schoolactivities.domain.Student;
 import nl.hu.inno.hulp.schoolactivities.exception.StudentNotFoundException;
@@ -13,6 +15,9 @@ import nl.hu.inno.hulp.schoolactivities.presentation.enums.Event;
 import nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_producers.RabbitMQStudentProducer;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Validated
 @Service
@@ -23,11 +28,14 @@ public class StudentService {
 
     private final SchoolService schoolService;
 
+    private final ActivityRepository activityRepository;
+
     private final RabbitMQStudentProducer rabbitMQStudentProducer;
 
-    public StudentService(StudentRepository studentRepository, SchoolService schoolService, RabbitMQStudentProducer rabbitMQStudentProducer) {
+    public StudentService(StudentRepository studentRepository, SchoolService schoolService, ActivityRepository activityRepository, RabbitMQStudentProducer rabbitMQStudentProducer) {
         this.studentRepository = studentRepository;
         this.schoolService = schoolService;
+        this.activityRepository = activityRepository;
         this.rabbitMQStudentProducer = rabbitMQStudentProducer;
     }
 
@@ -70,9 +78,18 @@ public class StudentService {
         this.rabbitMQStudentProducer.createdStudent(new StudentEventDTO(Event.ADDED, studentResponse));
     }
 
-    public ActivityResponse getStudentActivities(String id) {
+    public List<ActivityResponse> getStudentActivities(String id) {
         Student student = this.privateGetStudent(id);
-        return null;
+        List<Activity> activities = this.activityRepository.findActivitiesByStudent(student);
+        return activities.stream()
+            .map(activity ->
+                new ActivityResponse(
+                        activity.getId(),
+                        activity.getStudent().getId(),
+                        activity.getDate(),
+                        activity.getTime(),
+                        activity.getTypeOfAction()
 
-    }
+                )).collect(Collectors.toList());
+}
 }
