@@ -47,6 +47,17 @@ services:
       ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo-2:27017/
       ME_CONFIG_BASICAUTH: false
 
+  # Couchdb container composer
+  couchdb:
+    image:
+      couchdb:3.4.2
+    ports:
+      - "5984:5984"
+    environment:
+      COUCHDB_USER: onstage
+      COUCHDB_PASSWORD: onstage
+
+
   # RabbitMQ
   messaging:
     image: rabbitmq:3-management
