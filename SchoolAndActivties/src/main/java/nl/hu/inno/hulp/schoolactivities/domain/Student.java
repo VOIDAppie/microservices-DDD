@@ -1,13 +1,14 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Document
 public class Student {
     @Id
-    @GeneratedValue
     private String id;
     private String name;
     private String email;

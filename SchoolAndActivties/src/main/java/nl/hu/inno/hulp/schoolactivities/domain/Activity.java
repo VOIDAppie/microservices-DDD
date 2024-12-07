@@ -1,16 +1,16 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+@Document
 public class Activity {
 
     @Id
-    @GeneratedValue
     private String id;
 
     @DocumentReference

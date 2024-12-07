@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp;
 
+import nl.hu.inno.hulp.schoolactivities.data.interfaces.ActivityRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
@@ -16,10 +17,12 @@ public class DummyDataRunner implements CommandLineRunner {
 
     private final StudentRepository studentRepository;
 
-    @Autowired
-    public DummyDataRunner(SchoolRepository schoolRepository, StudentRepository studentRepository) {
+    private final ActivityRepository activityRepository;
+
+    public DummyDataRunner(SchoolRepository schoolRepository, StudentRepository studentRepository, ActivityRepository activityRepository) {
         this.schoolRepository = schoolRepository;
         this.studentRepository = studentRepository;
+        this.activityRepository = activityRepository;
     }
 
     @Override
@@ -60,6 +63,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
             student.addInternship(new Internship("A", "A", school1.getId(), student.getId()));
             this.studentRepository.save(student);
+            this.activityRepository.save(activity);
         }
 
         for (int i=0; i< studentsForSchool2.size(); i++) {
@@ -71,6 +75,7 @@ public class DummyDataRunner implements CommandLineRunner {
 
             student.addInternship(new Internship("A", "A", school2.getId(), student.getId()));
             this.studentRepository.save(student);
+            this.activityRepository.save(activity);
         }
 
         this.schoolRepository.save(school1);

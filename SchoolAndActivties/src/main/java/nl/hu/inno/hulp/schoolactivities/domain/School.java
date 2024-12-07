@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,11 +12,12 @@ import java.util.List;
 public class School {
 
     @Id
-    @GeneratedValue
     private String id;
     private String name;
     private Adress adress;
+    @DocumentReference
     private List<Student> students;
+    @DocumentReference
     private List<Activity> activities;
 
     public School(String name, Adress adress) {
