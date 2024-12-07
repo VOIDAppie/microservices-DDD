@@ -31,16 +31,18 @@ public class DummyDataRunner implements CommandLineRunner {
         Student inter1 = new Student("1","1", "@");
         Student inter2 = new Student("2", "2", "@");
 
-        CommitteeMember commiteeMember1 = new CommitteeMember("1", "@");
+        CommitteeMember commiteeMember1 = new CommitteeMember("1", "1", "@");
 
-        Client client1 = new Client("MFF", "@");
-        Client client2 = new Client("BAS", "@");
+        Client client1 = new Client("1", "MFF", "@");
+        Client client2 = new Client("2","BAS", "@");
 
         Vacancy vacancy1 = new Vacancy("1", "titel");
         Vacancy vacancy2 = new Vacancy("2", "titel");
 
-        Proposal proposal1 = new Proposal("Proposal for MFFBAS", "Description for MFFBAS", inter1, vacancy1);
-        Proposal proposal2 = new Proposal("Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2, vacancy2);
+        Proposal proposal1 = new Proposal("1", "Proposal for MFFBAS", "Description for MFFBAS", inter1, vacancy1);
+        Proposal proposal2 = new Proposal("2","Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2, vacancy2);
+
+
 
         this.committeeMemberRepository.save(commiteeMember1);
         this.proposalRepository.save(proposal1);

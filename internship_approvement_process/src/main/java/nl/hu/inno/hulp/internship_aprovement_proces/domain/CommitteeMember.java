@@ -14,6 +14,12 @@ public class CommitteeMember {
     protected CommitteeMember() {
     }
 
+    public CommitteeMember(String id, String email, String name) {
+        this.id = id;
+        this.email = email;
+        this.name = name;
+    }
+
     public CommitteeMember(String name, String email) {
         this.name = name;
         this.email = email;

@@ -35,6 +35,14 @@ public class Proposal {
 
     protected Proposal() {}
 
+    public Proposal(String id, String title, String description, Student student, Vacancy vacancy) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.student = student;
+        this.vacancy = vacancy;
+    }
+
     public Proposal(String title, String description, Student student, Vacancy vacancy) {
         this.title = title;
         this.description = description;

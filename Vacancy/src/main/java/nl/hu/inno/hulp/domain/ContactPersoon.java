@@ -13,8 +13,8 @@ public class ContactPersoon {
     @JsonProperty("_id")
     private String id;
     private String name;
-
     private Email email;
+
     public ContactPersoon(String name, Email email) {
         this.id = UUID.randomUUID().toString();
         this.name = name;
@@ -25,7 +25,8 @@ public class ContactPersoon {
         this.id = UUID.randomUUID().toString();
     }
 
-    public void setData(String name, String email) {
+    public void setData(String id, String name, String email) {
+        this.id = id;
         this.name = name;
         Email newEmail = new Email();
         newEmail.verifyEmail(email);

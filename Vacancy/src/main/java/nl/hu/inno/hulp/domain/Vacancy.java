@@ -44,6 +44,22 @@ public class Vacancy {
         this.work_days = work_days;
     }
 
+    public Vacancy(String id, String name, String vacancyType, Date startInternship,
+                   Date finishInternship, String trainingStructure, String course,
+                   String HU_semester, String ICT_major, String academic_year, List<String> work_days) {
+        this.id = id;
+        this.name = name;
+        this.vacancyType = vacancyType;
+        this.startInternship = startInternship;
+        this.finishInternship = finishInternship;
+        this.trainingStructure = trainingStructure;
+        this.course = course;
+        this.HU_semester = HU_semester;
+        this.ICT_major = ICT_major;
+        this.academic_year = academic_year;
+        this.work_days = work_days;
+    }
+
     protected Vacancy() {
         this.id = UUID.randomUUID().toString();
     }

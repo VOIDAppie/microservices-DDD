@@ -23,6 +23,14 @@ public class ProposalForm {
         this.timestamp = timestamp;
     }
 
+    public ProposalForm(String id, String proposalId, String chosenOutcome, String performedBy, LocalDateTime timestamp) {
+        this.id = id;
+        this.proposalId = proposalId;
+        this.chosenOutcome = chosenOutcome;
+        this.performedBy = performedBy;
+        this.timestamp = timestamp;
+    }
+
     public String getId() {
         return id;
     }

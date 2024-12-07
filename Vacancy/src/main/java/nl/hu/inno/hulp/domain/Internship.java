@@ -28,6 +28,15 @@ public class Internship {
         this.internshipProgress = InternshipProgress.IN_PROGRESS;
     }
 
+    public Internship(String id, String naam, String studentId, String schoolId, String description) {
+        this.id = id;
+        this.naam = naam;
+        this.studentId = studentId;
+        this.schoolId = schoolId;
+        this.description = description;
+        this.internshipProgress = InternshipProgress.IN_PROGRESS;
+    }
+
 
 
     protected Internship() {

@@ -27,6 +27,12 @@ public class InternshipCompany {
         this.adress = adress;
     }
 
+    public InternshipCompany(String id, String name, Adress adress) {
+        this.id = id;
+        this.name = name;
+        this.adress = adress;
+    }
+
     public InternshipCompany() {
     }
 
