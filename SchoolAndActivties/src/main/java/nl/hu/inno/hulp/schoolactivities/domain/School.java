@@ -2,6 +2,7 @@ package nl.hu.inno.hulp.schoolactivities.domain;
 
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import nl.hu.inno.hulp.schoolactivities.domain.valueObjects.Adress;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.DocumentReference;
 

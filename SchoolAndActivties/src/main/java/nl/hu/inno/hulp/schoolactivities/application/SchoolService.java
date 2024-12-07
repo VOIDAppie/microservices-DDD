@@ -6,6 +6,7 @@ import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
+import nl.hu.inno.hulp.schoolactivities.domain.valueObjects.Adress;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
