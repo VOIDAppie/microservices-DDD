@@ -33,6 +33,15 @@ public class Activity {
         this.price = this.setPriceBasedOnAction(typeOfAction);
     }
 
+    public Activity(String id, Student student, String typeOfAction) {
+        this.id = id;
+        this.student = student;
+        this.date = LocalDate.now();
+        this.time = LocalTime.now().withNano(0);
+        this.typeOfAction = typeOfAction;
+        this.price = this.setPriceBasedOnAction(typeOfAction);
+    }
+
     protected Activity() {
 
     }

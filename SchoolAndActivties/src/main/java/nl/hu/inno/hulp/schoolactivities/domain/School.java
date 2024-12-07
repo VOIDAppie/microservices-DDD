@@ -17,15 +17,19 @@ public class School {
     private String name;
     private Adress adress;
     @DocumentReference
-    private List<Student> students;
+    private List<Student> students = new ArrayList<>();
     @DocumentReference
-    private List<Activity> activities;
+    private List<Activity> activities = new ArrayList<>();
 
     public School(String name, Adress adress) {
         this.name = name;
         this.adress = adress;
-        this.activities = new ArrayList<>();
-        this.students = new ArrayList<>();
+    }
+
+    public School(String id, String name, Adress adress) {
+        this.id = id;
+        this.name = name;
+        this.adress = adress;
     }
 
     protected School() {

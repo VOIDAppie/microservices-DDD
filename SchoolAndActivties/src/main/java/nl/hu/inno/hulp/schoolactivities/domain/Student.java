@@ -12,7 +12,7 @@ public class Student {
     private String id;
     private String name;
     private String email;
-    private List<Internship> internships;
+    private List<Internship> internships  = new ArrayList<>();
 
     public Student() {
     }
@@ -20,7 +20,12 @@ public class Student {
     public Student(String name, String email) {
         this.name = name;
         this.email = email;
-        this.internships = new ArrayList<>();
+    }
+
+    public Student(String id, String name, String email) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
     }
 
     public void addInternship(Internship internship) {
