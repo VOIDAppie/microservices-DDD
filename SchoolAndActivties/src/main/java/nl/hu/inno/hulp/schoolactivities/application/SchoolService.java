@@ -76,10 +76,10 @@ public class SchoolService {
     public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(String schoolId)
     {
         List<Internship> internships = internshipRepository.getAllInternshipsForSchool(schoolId);
-        List<Long> internshipIds = internships.stream().map(Internship::getId).collect(Collectors.toList());
+        List<String> internshipIds = internships.stream().map(Internship::getId).collect(Collectors.toList());
 
         List<Vacancy> vacancies = vacancyRepository.getVanciesForInternships(internshipIds);
-        List<Long> vacancyIds = vacancies.stream().map(Vacancy::getId).collect(Collectors.toList());
+        List<String> vacancyIds = vacancies.stream().map(Vacancy::getId).collect(Collectors.toList());
 
         List<InternshipCompany> companies = internshipCompanyRepository.getCompaniesForVacancies(vacancyIds);
 
@@ -123,12 +123,10 @@ public class SchoolService {
     }
 
     public int countInternships(String id) {
-//        School school = privateGetSchool(id);
         List<Internship> allInternships = internshipRepository.getAllInternshipsForSchool(id);
-        long count = allInternships.stream()
+        return (int) allInternships.stream()
                 .filter(internship -> internship.getSchoolId().equals(id))
                 .count();
-        return (int) count;
     }
 
     private List<Internship> privateGetInternshipsOfSchool(String id) {

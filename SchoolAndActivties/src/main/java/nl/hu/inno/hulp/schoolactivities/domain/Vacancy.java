@@ -9,7 +9,7 @@ import java.util.Date;
 
 public class Vacancy {
 
-    private final Long id;
+    private final String id;
     private String name;
     private String vacancyType;
     private Date startInternship;
@@ -20,9 +20,9 @@ public class Vacancy {
     private String ICT_major;
     private String academic_year;
 
-    private Long internshipId;
+    private String internshipId;
 
-    public Vacancy(Long id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, Long internshipId) {
+    public Vacancy(String id, String name, String vacancyType, Date startInternship, Date finishInternship, String trainingStructure, String course, String HU_semester, String ICT_major, String academic_year, String internshipId) {
         this.id = id;
         this.name = name;
         this.vacancyType = vacancyType;
@@ -37,10 +37,10 @@ public class Vacancy {
     }
 
     protected Vacancy() {
-        this.id = 0L;
+        this.id = "";
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -80,7 +80,7 @@ public class Vacancy {
         return academic_year;
     }
 
-    public Long getInternshipId() {
+    public String getInternshipId() {
         return internshipId;
     }
 

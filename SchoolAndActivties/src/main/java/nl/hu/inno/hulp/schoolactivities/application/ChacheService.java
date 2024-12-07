@@ -49,7 +49,7 @@ public class ChacheService {
         return cachedVacancies;
     }
 
-    public List<Internship> getAllInternshipsForSchool(Long schoolId) {
+    public List<Internship> getAllInternshipsForSchool(String schoolId) {
         return this.getAllInternships().stream()
                 .filter(i -> i.getSchoolId().equals(schoolId))
                 .map(i -> new Internship(
@@ -62,14 +62,14 @@ public class ChacheService {
                 .collect(Collectors.toList());
     }
 
-    public List<InternshipCompany> getCompaniesForVacancies(List<Long> vacancyIds) {
+    public List<InternshipCompany> getCompaniesForVacancies(List<String> vacancyIds) {
         return this.getAllInternshipCompanies().stream()
                 .filter(company -> company.getVacancieIds().stream().anyMatch(vacancyIds::contains))
                 .map(i -> new InternshipCompany(i.getId(), i.getName(), i.getVacancieIds()))
                 .collect(Collectors.toList());
     }
 
-    public List<Vacancy> getVananciesForInternships(List<Long> internshipIds)
+    public List<Vacancy> getVananciesForInternships(List<String> internshipIds)
     {
         return this.getAllVacancies().stream()
                 .filter(v -> internshipIds.contains(v.getInternshipId()))
