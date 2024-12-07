@@ -4,3 +4,12 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+
+  couchdb:
+    image:
+      couchdb:3.4.2
+    ports:
+      - "5984:5984"
+    environment:
+      COUCHDB_USER: onstage
+      COUCHDB_PASSWORD: onstage
