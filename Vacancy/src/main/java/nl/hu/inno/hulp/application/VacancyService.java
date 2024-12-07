@@ -29,9 +29,9 @@ import java.util.stream.Collectors;
 @Transactional
 public class VacancyService {
     private final EventPublisherService eventPublisherService;
-    private static CompanyRepository companyRepository;
-    private static ReadOnlyStudentRepository readOnlyStudentRepository;
-    private static ReadOnlyProposalRepository readOnlyProposalRepository;
+    private final CompanyRepository companyRepository;
+    private final ReadOnlyStudentRepository readOnlyStudentRepository;
+    private final ReadOnlyProposalRepository readOnlyProposalRepository;
 
     public VacancyService(EventPublisherService eventPublisherService,
             CompanyRepository companyRepository,
@@ -183,7 +183,7 @@ public class VacancyService {
         return companyRepository.findById(id);
     }
 
-    public static List<InternshipCompany> getAllCompanies() {
+    public List<InternshipCompany> getAllCompanies() {
         return companyRepository.findAll();
     }
 }

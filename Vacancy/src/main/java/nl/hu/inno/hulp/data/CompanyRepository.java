@@ -4,6 +4,7 @@ package nl.hu.inno.hulp.data;
 import com.cloudant.client.api.CloudantClient;
 import com.cloudant.client.api.Database;
 import nl.hu.inno.hulp.domain.InternshipCompany;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
