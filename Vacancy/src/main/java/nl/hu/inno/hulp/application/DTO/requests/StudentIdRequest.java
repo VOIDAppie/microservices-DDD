@@ -2,16 +2,16 @@ package nl.hu.inno.hulp.application.DTO.requests;
 
 public class StudentIdRequest {
 
-    private Long studentId;
+    private String studentId;
 
     public StudentIdRequest() {
     }
 
-    public StudentIdRequest(Long studentId) {
+    public StudentIdRequest(String studentId) {
         this.studentId = studentId;
     }
 
-    public Long getStudentId() {
+    public String getStudentId() {
         return studentId;
     }
 }

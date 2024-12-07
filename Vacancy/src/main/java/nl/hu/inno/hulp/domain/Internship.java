@@ -8,7 +8,6 @@ import jakarta.persistence.Id;
 
 import java.util.UUID;
 
-@JsonIgnoreProperties(ignoreUnknown = true)
 public class Internship {
 
     @JsonProperty("_id")

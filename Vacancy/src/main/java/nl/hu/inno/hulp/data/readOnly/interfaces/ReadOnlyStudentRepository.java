@@ -4,5 +4,5 @@ import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
 
 public interface ReadOnlyStudentRepository {
 
-    StudentDTO findStudentById(Long studentId);
+    StudentDTO findStudentById(String studentId);
 }

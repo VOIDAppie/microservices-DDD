@@ -1,0 +1,32 @@
+### get vacancy by id d9a99c18-70b6-44f1-9d16-4207238d4e46
+GET http://localhost:8080/vacancy/d9a99c18-70b6-44f1-9d16-4207238d4e46
+Accept: application/json
+
+### get company by id 311f6868293e4a11ba805d2cf984187f
+GET http://localhost:8080/vacancy/company/311f6868293e4a11ba805d2cf984187f
+Accept: application/json
+
+### get all companies
+GET http://localhost:8080/vacancy/company
+Accept: application/json
+
+### get all internships
+GET http://localhost:8080/vacancy/internship
+Accept: application/json
+
+### get all vacancies
+GET http://localhost:8080/vacancy/filtered
+Accept: application/json
+
+### create new company
+POST http://localhost:8080/vacancy
+Content-Type: application/json
+
+{
+  "name": "name",
+  "streetName": "streetName",
+  "streetNumber": 1,
+  "city": "city",
+  "country": "country",
+  "postcode": "postcode"
+}
