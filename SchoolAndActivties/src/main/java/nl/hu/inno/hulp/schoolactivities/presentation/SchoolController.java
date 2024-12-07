@@ -131,7 +131,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships/details")
-    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(@PathVariable("id") Long id)
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(@PathVariable("id") String id)
     {
         System.out.println("SchoolController");
         try {

@@ -4,7 +4,7 @@ import jakarta.persistence.Id;
 
 public class Internship {
 
-    private @Id Long id;
+    private @Id String id;
     private String name;
     private String description;
 
@@ -12,7 +12,7 @@ public class Internship {
 
     private String studentId;
 
-    public Internship(Long id, String name, String description, String schoolId, String studentId) {
+    public Internship(String id, String name, String description, String schoolId, String studentId) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -30,10 +30,10 @@ public class Internship {
 
 
     protected Internship() {
-        this.id = 0L;
+        this.id = "";
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 

@@ -35,7 +35,7 @@ public class RestInternshipInternshipCompanyRepository implements InternshipComp
     }
 
     @Override
-    public List<InternshipCompany> getCompaniesForVacancies(List<Long> vacancyIds) {
+    public List<InternshipCompany> getCompaniesForVacancies(List<String> vacancyIds) {
             return this.getAllInternshipCompanies().stream()
                     .filter(company -> company.getVacancieIds().stream().anyMatch(vacancyIds::contains))
                     .map(i -> new InternshipCompany(i.getId(), i.getName(), i.getVacancieIds()))

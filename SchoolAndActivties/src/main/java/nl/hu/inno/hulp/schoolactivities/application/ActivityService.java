@@ -49,7 +49,7 @@ public class ActivityService {
         return new ActivityResponse(activity.getId(), studentId, activity.getDate(), activity.getTime(), activity.getTypeOfAction()) ;
     }
 
-//    public List<Activity> getAllActivitiesBySchool(Long id) {
+//    public List<Activity> getAllActivitiesBySchool(String id) {
 //        School school = schoolService.getSchool(id);
 //        return school.getActivities();
 //    }

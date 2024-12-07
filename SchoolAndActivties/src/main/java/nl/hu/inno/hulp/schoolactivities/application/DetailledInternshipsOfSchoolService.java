@@ -28,23 +28,23 @@ public class DetailledInternshipsOfSchoolService {
         this.chacheService = chacheService;
     }
 
-    private List<Long> internshipsToIds(List<Internship> internships)
+    private List<String> internshipsToIds(List<Internship> internships)
     {
         return internships.stream().map(Internship::getId).collect(Collectors.toList());
     }
 
-    private List<Long> vacanciesToIds(List<Vacancy> vacancies)
+    private List<String> vacanciesToIds(List<Vacancy> vacancies)
     {
         return vacancies.stream().map(Vacancy::getId).collect(Collectors.toList());
     }
 
 
-    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId) {
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(String schoolId) {
         List<Internship> internships = chacheService.getAllInternshipsForSchool(schoolId);
-        List<Long> internshipIds = internshipsToIds(internships);
+        List<String> internshipIds = internshipsToIds(internships);
 
         List<Vacancy> vacancies = chacheService.getVananciesForInternships(internshipIds);
-        List<Long> vacancyIds = vacanciesToIds(vacancies);
+        List<String> vacancyIds = vacanciesToIds(vacancies);
 
         List<InternshipCompany> companies = chacheService.getCompaniesForVacancies(vacancyIds);
 
