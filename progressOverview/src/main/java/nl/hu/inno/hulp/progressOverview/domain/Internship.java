@@ -12,8 +12,8 @@ import java.util.Optional;
 
 @Entity
 public class Internship {
-    private final @Id Long internshipId;
-    private final Long internId;
+    private final @Id String  internshipId;
+    private final String  internId;
 
     @OneToMany
     @Cascade(CascadeType.ALL)
@@ -24,11 +24,11 @@ public class Internship {
     private final List<ReviewerLog> reviewerLogs = new ArrayList<>();
 
     protected Internship(){
-        this.internshipId = 0L;
-        this.internId = 0L;
+        this.internshipId = "0";
+        this.internId = "0";
     }
 
-    public Internship(Long internshipId, Long internId) {
+    public Internship(String  internshipId, String  internId) {
         this.internshipId = internshipId;
         this.internId = internId;
     }
@@ -39,7 +39,7 @@ public class Internship {
         }
     }
 
-    public Optional<InternLog> getInternLogById(Long logId){
+    public Optional<InternLog> getInternLogById(String  logId){
         return internLogs.stream()
                 .filter(
                         internLog -> internLog.getId().equals(logId)
@@ -52,18 +52,18 @@ public class Internship {
         }
     }
 
-    public Optional<ReviewerLog> getReviewerLogById(Long logId){
+    public Optional<ReviewerLog> getReviewerLogById(String  logId){
         return reviewerLogs.stream()
                 .filter(
                         reviewerLog -> reviewerLog.getId().equals(logId)
                 ).findFirst();
     }
 
-    public Long getInternshipId() {
+    public String  getInternshipId() {
         return internshipId;
     }
 
-    public Long getInternId() {
+    public String  getInternId() {
         return internId;
     }
 

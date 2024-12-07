@@ -18,20 +18,20 @@ public class ReviewerLogController {
 
     @PostMapping
     public ReviewerLog createNewProgressReview(
-            @PathVariable Long internshipId,
+            @PathVariable String  internshipId,
             @RequestBody NewProgressReview newProgressReview){
         return this.reviewerLogService.createNewProgressReview(internshipId, newProgressReview);
     }
 
     @GetMapping("{logId}")
     public ReviewerLog getProgressReviewById(
-            @PathVariable Long internshipId,
-            @PathVariable Long logId){
+            @PathVariable String  internshipId,
+            @PathVariable String  logId){
         return this.reviewerLogService.getProgressReviewById(internshipId, logId);
     }
 
     @GetMapping("")
-    public List<ReviewerLog> getProgressReviewsByInternship(@PathVariable Long internshipId){
+    public List<ReviewerLog> getProgressReviewsByInternship(@PathVariable String  internshipId){
         return this.reviewerLogService.getProgressReviewByInternshipId(internshipId);
     }
 

@@ -21,13 +21,13 @@ public class InternLogController {
     }
 
     @GetMapping
-    public List<InternLog> getInternLogs(@PathVariable Long internshipId){
+    public List<InternLog> getInternLogs(@PathVariable String  internshipId){
         return internLogService.getProgressWithInternshipId(internshipId);
     }
 
     @PostMapping("")
     public InternLog createNewInternLog(
-            @PathVariable Long internshipId,
+            @PathVariable String  internshipId,
             @RequestBody @Valid NewProgressLog newProgressLog
     ){
         return internLogService.createNewProgressLog(internshipId, newProgressLog);
@@ -35,8 +35,8 @@ public class InternLogController {
 
     @PutMapping("/{logId}")
     public InternLog updateInternLog(
-            @PathVariable Long internshipId,
-            @PathVariable Long logId,
+            @PathVariable String  internshipId,
+            @PathVariable String  logId,
             @RequestBody @Valid UpdatedProgressLog updatedProgressLog
     ){
         return internLogService.updateProgressLogWithId(internshipId, logId, updatedProgressLog);

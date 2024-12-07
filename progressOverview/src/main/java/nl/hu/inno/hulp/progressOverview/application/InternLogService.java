@@ -25,7 +25,7 @@ public class InternLogService {
         this.activityService = activityService;
     }
 
-    public List<InternLog> getProgressWithInternshipId(Long internshipId) {
+    public List<InternLog> getProgressWithInternshipId(String  internshipId) {
         Optional<Internship> optionalInternship = this.internshipService.getInternshipById(internshipId);
 
         if (optionalInternship.isPresent()){
@@ -38,7 +38,7 @@ public class InternLogService {
         }
     }
 
-    public InternLog createNewProgressLog(Long internshipId, @Valid NewProgressLog newProgressLog) {
+    public InternLog createNewProgressLog(String  internshipId, @Valid NewProgressLog newProgressLog) {
         String action = "created_progress_overview";
         this.activityService.shareLogActivity(newProgressLog.internId(), action);
 
@@ -66,7 +66,7 @@ public class InternLogService {
 
     }
 
-    public InternLog updateProgressLogWithId(Long internshipId, Long logId, @Valid UpdatedProgressLog updatedProgressLog) {
+    public InternLog updateProgressLogWithId(String  internshipId, String  logId, @Valid UpdatedProgressLog updatedProgressLog) {
         Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if (internshipOptional.isPresent()){

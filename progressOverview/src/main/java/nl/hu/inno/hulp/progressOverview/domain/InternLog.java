@@ -9,7 +9,7 @@ import java.util.Objects;
 public class InternLog {
     @Id
     @GeneratedValue
-    private Long id;
+    private String  id;
 
     private LocalDate logDate;
     private String internLog;
@@ -49,7 +49,7 @@ public class InternLog {
         return hoursSpent;
     }
 
-    public Long getId() {
+    public String  getId() {
         return id;
     }
 
