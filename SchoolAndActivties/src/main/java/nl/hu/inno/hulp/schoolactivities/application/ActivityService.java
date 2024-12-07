@@ -40,9 +40,11 @@ public class ActivityService {
         Activity activity = new Activity(student, action);
         activityRepository.save(activity);
 
-        School school = allSchools.stream().filter(
-                sc -> sc.getStudents().contains(student))
-                .findFirst().orElseThrow(() -> new EntityNotFoundException("School not found"));
+        School school = allSchools.stream()
+                .filter(sc -> sc.getStudents().stream().anyMatch(s -> s.getId().equals(studentId)))
+                .findFirst()
+                .orElseThrow(() -> new EntityNotFoundException("School not found"));
+
 
         school.getActivities().add(activity);
         schoolRepository.save(school);
