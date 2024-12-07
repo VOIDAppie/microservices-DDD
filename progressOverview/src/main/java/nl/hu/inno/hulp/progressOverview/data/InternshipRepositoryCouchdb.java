@@ -33,7 +33,7 @@ public class InternshipRepositoryCouchdb {
             ResponseEntity<Internship> responseEntity = restTemplate.exchange(
                     url+"/"+internshipDBName+"/"+internship.getInternshipId(),
                     HttpMethod.PUT,
-                    new HttpEntity<>(httpHeaders),
+                    new HttpEntity<>(internship, httpHeaders),
                     Internship.class
             );
 
