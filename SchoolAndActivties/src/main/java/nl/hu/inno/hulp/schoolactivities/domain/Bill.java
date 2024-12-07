@@ -9,7 +9,7 @@ public class Bill {
 
     private double totalAmount;
 
-    private School school;
+    private final School school;
 
     public Bill(School school) {
         this.school = school;

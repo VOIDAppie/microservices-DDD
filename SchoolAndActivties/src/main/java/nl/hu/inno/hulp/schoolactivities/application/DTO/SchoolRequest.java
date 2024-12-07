@@ -3,7 +3,7 @@ package nl.hu.inno.hulp.schoolactivities.application.DTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record SchoolDTO(
+public record SchoolRequest(
 
         @NotBlank
         String name,
@@ -24,7 +24,7 @@ public record SchoolDTO(
         String postcode
 
 ) {
-    public SchoolDTO(String name, String streetName, int streetNumber, String city, String country, String postcode) {
+    public SchoolRequest(String name, String streetName, int streetNumber, String city, String country, String postcode) {
         this.name = name;
         this.streetName = streetName;
         this.streetNumber = streetNumber;

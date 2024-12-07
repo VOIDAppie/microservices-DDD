@@ -3,7 +3,6 @@ package nl.hu.inno.hulp.schoolactivities.data;
 import nl.hu.inno.hulp.schoolactivities.data.DTO.InternshipCompanyResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.InternshipCompanyRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.InternshipCompany;
-import org.springframework.context.annotation.Primary;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;

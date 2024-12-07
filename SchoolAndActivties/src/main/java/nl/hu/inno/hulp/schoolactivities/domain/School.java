@@ -1,7 +1,10 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import nl.hu.inno.hulp.schoolactivities.domain.valueObjects.Adress;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,49 +13,19 @@ import java.util.List;
 public class School {
 
     @Id
-    @GeneratedValue
     private String id;
-
     private String name;
-
     private Adress adress;
-
-    @Transient
-    private List<Internship> internships = new ArrayList<>();
-
-
-//    @JsonManagedReference
-    private List<Student> students = new ArrayList<>();
-
-
+    @DocumentReference
+    private List<Student> students;
+    @DocumentReference
     private List<Activity> activities;
-
-    public School(String id, String name, Adress adress) {
-        this.id = id;
-        this.name = name;
-        this.adress = adress;
-        this.activities = new ArrayList<>();
-    }
 
     public School(String name, Adress adress) {
         this.name = name;
         this.adress = adress;
         this.activities = new ArrayList<>();
-    }
-
-    public School(String name, Adress adress, List<Internship> internships) {
-        this.name = name;
-        this.adress = adress;
-        this.internships = internships;
-        this.activities = new ArrayList<>();
-    }
-
-    public School(String name, Adress adress, List<Internship> internships, List<Student> students) {
-        this.name = name;
-        this.adress = adress;
-        this.internships = internships;
-        this.activities = new ArrayList<>();
-        this.students = students;
+        this.students = new ArrayList<>();
     }
 
     protected School() {
@@ -73,18 +46,10 @@ public class School {
         }
     }
 
-    public void addInternship(Internship internship) {
-        if (!this.internships.contains(internship)) {
-            this.internships.add(internship);
+    public void addActivity(Activity activity) {
+        if (!this.activities.contains(activity)) {
+            this.activities.add(activity);
         }
-    }
-
-    public int countInternships() {
-        return this.internships.size();
-    }
-
-    public void removeInternship(Internship internship) {
-        this.internships.remove(internship);
     }
 
     public String getId() {
@@ -97,10 +62,6 @@ public class School {
 
     public Adress getAdress() {
         return adress;
-    }
-
-    public List<Internship> getInternships() {
-        return internships;
     }
 
     public List<Student> getStudents() {

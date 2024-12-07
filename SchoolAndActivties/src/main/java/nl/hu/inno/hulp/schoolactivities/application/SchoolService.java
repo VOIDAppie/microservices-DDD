@@ -1,16 +1,13 @@
 package nl.hu.inno.hulp.schoolactivities.application;
 
 import jakarta.transaction.Transactional;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.*;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.SchoolRepository;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.StudentRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.*;
+import nl.hu.inno.hulp.schoolactivities.domain.valueObjects.Adress;
 import nl.hu.inno.hulp.schoolactivities.exception.SchoolNotFoundException;
-import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -43,7 +40,7 @@ public class SchoolService {
         this.internshipCompanyRepository = internshipCompanyRepository;
     }
 
-    public SchoolResponse createSchool(SchoolDTO dto) {
+    public SchoolResponse createSchool(SchoolRequest dto) {
         Adress adress = new Adress(dto.streetName(), dto.streetNumber(), dto.city(), dto.country(), dto.postcode());
         School school = new School(dto.name(), adress);
         this.schoolRepository.save(school);
@@ -60,7 +57,7 @@ public class SchoolService {
         return new SchoolResponse(school.getId(), school.getName(), school.getAdress());
     }
 
-    public SchoolResponse updateSchool(String id, SchoolDTO dto) {
+    public SchoolResponse updateSchool(String id, SchoolRequest dto) {
         School school = this.privateGetSchool(id);
 
         Adress adress = school.getAdress();
@@ -73,12 +70,6 @@ public class SchoolService {
 
     public void deleteSchool(String id) {
         School school = this.privateGetSchool(id);
-
-        for (Student s: school.getStudents())
-        {
-            s.setSchool(null);
-            studentRepository.save(s);
-        }
         this.schoolRepository.delete(school);
     }
 

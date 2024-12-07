@@ -1,14 +1,14 @@
 package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.schoolactivities.application.DetailledInternshipsOfSchoolService;
-import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -32,7 +32,7 @@ public class SchoolController {
     }
 
     @PostMapping
-    public SchoolResponse createSchool(@Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse createSchool(@Valid @RequestBody SchoolRequest dto) {
         try {
             return this.schoolService.createSchool(dto);
         } catch (Exception exception) {
@@ -56,7 +56,7 @@ public class SchoolController {
     }
 
     @PutMapping("/{id}")
-    public SchoolResponse updateSchool(@PathVariable("id") String id, @Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse updateSchool(@PathVariable("id") String id, @Valid @RequestBody SchoolRequest dto) {
         try {
             return this.schoolService.updateSchool(id, dto);
         } catch (Exception exception) {

@@ -2,9 +2,8 @@ package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
 import nl.hu.inno.hulp.schoolactivities.application.ActivityService;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,7 +24,7 @@ public class ActivityController {
     }
 
     @PostMapping
-    public ActivityResponse createActivity(@Valid @RequestBody ActivityDTO dto) {
+    public ActivityResponse createActivity(@Valid @RequestBody ActivityRequest dto) {
         try {
             System.out.println(dto.activity() + " - " + dto.studentId());
             return this.activityService.createActivity(dto.studentId(), dto.activity());

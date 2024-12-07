@@ -1,9 +1,6 @@
 package nl.hu.inno.hulp.schoolactivities.domain;
 
-import jakarta.persistence.*;
-import org.springframework.data.mongodb.core.mapping.Document;
-
-import java.util.List;
+import jakarta.persistence.Id;
 
 public class Internship {
 
@@ -22,6 +19,15 @@ public class Internship {
         this.schoolId = schoolId;
         this.studentId = studentId;
     }
+
+    public Internship(String name, String description, String schoolId, String studentId) {
+        this.name = name;
+        this.description = description;
+        this.schoolId = schoolId;
+        this.studentId = studentId;
+    }
+
+
 
     protected Internship() {
         this.id = 0L;

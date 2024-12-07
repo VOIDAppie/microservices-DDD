@@ -1,7 +1,7 @@
 package nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_consumers;
 
 import nl.hu.inno.hulp.schoolactivities.application.ActivityService;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityRequest;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Service;
 
@@ -22,9 +22,9 @@ public class RabbitMQActivityConsumer {
 
     // Command
     @RabbitListener(queues = "ActivityQueue")
-    public void createActivity(ActivityDTO activityDTO)
+    public void createActivity(ActivityRequest activityRequest)
     {
         System.out.println("ActivityQueue aangeroepen");
-        activityService.createActivity(activityDTO.studentId(), activityDTO.activity());
+        activityService.createActivity(activityRequest.studentId(), activityRequest.activity());
     }
 }
