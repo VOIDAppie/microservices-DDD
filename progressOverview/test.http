@@ -1,0 +1,40 @@
+PUT http://onstage:onstage@127.0.0.1:5984/internship
+###
+
+HEAD http://onstage:onstage@127.0.0.1:5984/internship/1
+###
+
+POST http://127.0.0.1:8082/internship/1/intern-log
+Content-Type: application/json
+
+{
+  "logDate": "31-12-2024",
+  "internLog": "Today I handed in my letter of resignation",
+  "hoursSpent": 9
+}
+###
+
+PUT http://127.0.0.1:8082/internship/1/intern-log/b265f679-13f7-4324-87d7-a3617d4afc70
+Content-Type: application/json
+
+{
+  "logDate": "31-12-2024",
+  "internLog": "Today I handed in my letter of resignation again",
+  "hoursSpent": 9
+}
+###
+
+GET http://127.0.0.1:8082/internship/1/intern-log
+
+###
+POST http://localhost:8082/internship/1/reviewer-log
+Content-Type: application/json
+
+{
+  "reviewerID": "Jerry's ID",
+  "reviewDate": "31-12-2024",
+  "progressStatus": "ONTRACK",
+  "reviewDescription": "I ",
+  "ProgressLog" : "b265f679-13f7-4324-87d7-a3617d4afc70"
+}
+

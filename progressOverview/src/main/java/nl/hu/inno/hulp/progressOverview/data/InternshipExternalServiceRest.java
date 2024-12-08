@@ -17,12 +17,15 @@ import java.util.Optional;
 public class InternshipExternalServiceRest implements InternshipExternalService {
     private final RestTemplate restTemplate = new RestTemplate();
 
-    @Value("${student.service.base-url}")
-    private String BaseURL;
+    @Value("${progressOverview.vacancy.service.host}")
+    private String host;
+
+    @Value("${progressOverview.vacancy.service.port}")
+    private String port;
 
     @Override
     public List<Internship> getAllInternships() {
-        ResponseEntity<InternshipResponse[]> response = this.restTemplate.getForEntity(BaseURL + "/vacancy/internship", InternshipResponse[].class);
+        ResponseEntity<InternshipResponse[]> response = this.restTemplate.getForEntity(host + port + "/vacancy/internship", InternshipResponse[].class);
         if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
             return Arrays.stream(response.getBody())
                     .map(internshipResponse ->

@@ -8,11 +8,11 @@ import org.springframework.lang.NonNull;
 import java.time.LocalDate;
 
 public record NewProgressReview (
-     @NonNull Long reviewerID,
+     @NonNull String  reviewerID,
      @JsonFormat(pattern = "dd-MM-yyyy")
      @DateTimeFormat(pattern = "dd-MM-yyyy")
      LocalDate reviewDate,
      @NonNull ProgressStatus progressStatus,
      @NonNull String reviewDescription,
-     Long ProgressLog
+     String  ProgressLog
 ){}

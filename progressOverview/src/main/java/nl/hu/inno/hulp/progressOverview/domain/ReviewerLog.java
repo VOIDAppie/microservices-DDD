@@ -7,14 +7,15 @@ import jakarta.persistence.ManyToOne;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 @Entity
 public class ReviewerLog {
     @Id
     @GeneratedValue
-    private Long id;
+    private String  id;
 
-    private Long reviewerID;
+    private String  reviewerID;
 
     private LocalDate reviewDate;
     private ProgressStatus progressStatus;
@@ -23,30 +24,32 @@ public class ReviewerLog {
     @ManyToOne
     private InternLog internLog = null;
 
-    public ReviewerLog(Long reviewerID, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription, InternLog internLog) {
+    public ReviewerLog(String  reviewerID, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription, InternLog internLog) {
         this.reviewerID = reviewerID;
         this.reviewDate = reviewDate;
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
         this.internLog = internLog;
+        this.id = UUID.randomUUID().toString();
     }
 
-    public ReviewerLog(Long reviewerID, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription) {
+    public ReviewerLog(String  reviewerID, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription) {
         this.reviewerID = reviewerID;
         this.reviewDate = reviewDate;
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
+        this.id = UUID.randomUUID().toString();
     }
 
     protected ReviewerLog() {
 
     }
 
-    public Long getId() {
+    public String  getId() {
         return id;
     }
 
-    public Long getReviewerID() {
+    public String  getReviewerID() {
         return reviewerID;
     }
 

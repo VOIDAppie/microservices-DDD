@@ -4,12 +4,13 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 @Entity
 public class InternLog {
     @Id
     @GeneratedValue
-    private Long id;
+    private String  id;
 
     private LocalDate logDate;
     private String internLog;
@@ -19,6 +20,7 @@ public class InternLog {
         this.logDate = logDate;
         this.internLog = internLog;
         this.hoursSpent = hoursSpent;
+        this.id = UUID.randomUUID().toString();
     }
 
     protected InternLog() {
@@ -49,7 +51,7 @@ public class InternLog {
         return hoursSpent;
     }
 
-    public Long getId() {
+    public String  getId() {
         return id;
     }
 

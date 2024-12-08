@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.progressOverview.application;
 import nl.hu.inno.hulp.progressOverview.application.dto.NewInternship;
 import nl.hu.inno.hulp.progressOverview.data.InternShipRepository;
 import nl.hu.inno.hulp.progressOverview.data.InternshipExternalService;
+import nl.hu.inno.hulp.progressOverview.data.InternshipRepositoryCouchdb;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,10 +14,10 @@ import java.util.Optional;
 @Service
 @Transactional
 public class InternshipService {
-    private InternShipRepository internShipRepository;
+    private InternshipRepositoryCouchdb internShipRepository;
     private InternshipExternalService internshipExternalService;
 
-    public InternshipService(InternShipRepository internShipRepository, InternshipExternalService internshipExternalService) {
+    public InternshipService(InternshipRepositoryCouchdb internShipRepository, InternshipExternalService internshipExternalService) {
         this.internShipRepository = internShipRepository;
         this.internshipExternalService = internshipExternalService;
     }
@@ -30,6 +31,7 @@ public class InternshipService {
         return this.internShipRepository.save(internship);
     }
 
+
     public Optional<Internship> getInternshipById(String internshipId) {
         Optional<Internship> optionalInternship = this.internShipRepository.findById(internshipId);
 
@@ -37,7 +39,20 @@ public class InternshipService {
             return optionalInternship;
 
         } else {
-            return internshipExternalService.getInternshipById(internshipId);
+            Optional<Internship> internshipOptional = internshipExternalService.getInternshipById(internshipId);
+
+            if (internshipOptional.isPresent()){
+                Internship internship = internshipOptional.get();
+
+                internshipExternalService.getInternshipById(internshipId);
+
+                this.register(new NewInternship(internship.getInternshipId(), internship.getInternId()));
+
+                return getInternshipById(internshipId);
+
+            } else {
+                return Optional.empty();
+            }
         }
     }
 
@@ -49,11 +64,8 @@ public class InternshipService {
             //This does not check the external service,
             // because if this method gets called while processing a rabbitMQ message and the external service is down.
             //Then there will be a loop until the service is back online
-            internShipRepository.save(
-                    new Internship(
-                            newInternship.internshipId(),
-                            newInternship.studentId()
-                    )
+            internShipRepository.register(
+                    newInternship
             );
         }
     }

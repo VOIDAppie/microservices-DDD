@@ -16,7 +16,7 @@
             <id>dev</id>
             <activation>
                 <file>
-                    <exists>opdrachten.md</exists>
+                    <exists>development.md</exists>
                 </file>
             </activation>
             <properties>
@@ -27,7 +27,7 @@
             <id>production</id>
             <activation>
                 <file>
-                    <missing>opdrachten.md</missing>
+                    <missing>development.md</missing>
                 </file>
             </activation>
             <properties>
