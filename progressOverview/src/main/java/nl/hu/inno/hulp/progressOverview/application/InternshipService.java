@@ -38,7 +38,20 @@ public class InternshipService {
             return optionalInternship;
 
         } else {
-            return internshipExternalService.getInternshipById(internshipId);
+            Optional<Internship> internshipOptional = internshipExternalService.getInternshipById(internshipId);
+
+            if (internshipOptional.isPresent()){
+                Internship internship = internshipOptional.get();
+
+                internshipExternalService.getInternshipById(internshipId);
+
+                this.register(new NewInternship(internship.getInternshipId(), internship.getInternId()));
+
+                return getInternshipById(internshipId);
+
+            } else {
+                return Optional.empty();
+            }
         }
     }
 
@@ -50,11 +63,8 @@ public class InternshipService {
             //This does not check the external service,
             // because if this method gets called while processing a rabbitMQ message and the external service is down.
             //Then there will be a loop until the service is back online
-            internShipRepository.save(
-                    new Internship(
-                            newInternship.internshipId(),
-                            newInternship.studentId()
-                    )
+            internShipRepository.register(
+                    newInternship
             );
         }
     }

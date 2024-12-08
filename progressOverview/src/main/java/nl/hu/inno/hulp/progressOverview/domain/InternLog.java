@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 @Entity
 public class InternLog {
@@ -19,6 +20,7 @@ public class InternLog {
         this.logDate = logDate;
         this.internLog = internLog;
         this.hoursSpent = hoursSpent;
+        this.id = UUID.randomUUID().toString();
     }
 
     protected InternLog() {

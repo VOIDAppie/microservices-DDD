@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp.progressOverview.data;
 
+import nl.hu.inno.hulp.progressOverview.application.dto.NewInternship;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
@@ -37,8 +38,7 @@ public class InternshipRepositoryCouchdb {
                     Internship.class
             );
 
-
-            return responseEntity.getBody();
+            return findById(internship.getInternshipId()).get();
         } catch (HttpClientErrorException e) {
             throw new RuntimeException(e);
         }
@@ -60,17 +60,31 @@ public class InternshipRepositoryCouchdb {
             return Optional.empty();
         }
 
-//        ResponseEntity<Internship> response = this.restTemplate.getForEntity(
-//                url+internshipDBName+"/"+id,
-//                Internship.class
-//        );
-//
-//        return Optional.ofNullable(response.getBody());
     }
+
     public boolean existsById(String id){
         Optional<Internship> internship = findById(id);
 
         return internship.isPresent();
+    }
+
+    public void register(NewInternship newInternship){
+        HttpHeaders httpHeaders = new HttpHeaders();
+        httpHeaders.setBasicAuth(user, password);
+
+        try {
+            ResponseEntity<Internship> responseEntity = restTemplate.exchange(
+                    url + "/" + internshipDBName + "/" + newInternship.internshipId(),
+                    HttpMethod.PUT,
+                    new HttpEntity<>(newInternship, httpHeaders),
+                    Internship.class
+            );
+
+            responseEntity.getBody();
+
+        } catch (RestClientException e){
+            throw new RuntimeException(e.getCause());
+        }
     }
 
 }

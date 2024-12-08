@@ -1,11 +1,19 @@
 PUT http://onstage:onstage@127.0.0.1:5984/internship
 ###
 
-POST http://onstage:onstage@127.0.0.1:8082/internship/1/intern-log
+HEAD http://onstage:onstage@127.0.0.1:5984/internship/1
+###
+
+POST http://127.0.0.1:8082/internship/1/intern-log
 Content-Type: application/json
 
 {
   "logDate": "31-12-2024",
   "internLog": "Today I handed in my letter of resignation",
-  "hoursSpent": 10
+  "hoursSpent": 9
 }
+###
+
+GET http://127.0.0.1:8082/internship/1/intern-log
+
+###

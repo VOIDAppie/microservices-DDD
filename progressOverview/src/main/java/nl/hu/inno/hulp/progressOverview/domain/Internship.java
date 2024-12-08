@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp.progressOverview.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -12,8 +13,11 @@ import java.util.Optional;
 
 @Entity
 public class Internship {
+    @JsonProperty("_id")
     private final @Id String  internshipId;
     private final String  internId;
+
+    private final String _rev;
 
     @OneToMany
     @Cascade(CascadeType.ALL)
@@ -26,11 +30,13 @@ public class Internship {
     protected Internship(){
         this.internshipId = "0";
         this.internId = "0";
+        this._rev = "";
     }
 
     public Internship(String  internshipId, String  internId) {
         this.internshipId = internshipId;
         this.internId = internId;
+        this._rev="";
     }
 
     public void addInternLog(InternLog internLog){
@@ -73,5 +79,20 @@ public class Internship {
 
     public List<ReviewerLog> getReviewerLogs() {
         return reviewerLogs.stream().toList();
+    }
+
+    @Override
+    public String toString() {
+        return "Internship{" +
+                "internshipId='" + internshipId + '\'' +
+                ", internId='" + internId + '\'' +
+                ", _rev='" + _rev + '\'' +
+                ", internLogs=" + internLogs +
+                ", reviewerLogs=" + reviewerLogs +
+                '}';
+    }
+
+    public String get_rev() {
+        return _rev;
     }
 }
