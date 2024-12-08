@@ -7,6 +7,7 @@ import jakarta.persistence.ManyToOne;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 @Entity
 public class ReviewerLog {
@@ -29,6 +30,7 @@ public class ReviewerLog {
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
         this.internLog = internLog;
+        this.id = UUID.randomUUID().toString();
     }
 
     public ReviewerLog(String  reviewerID, LocalDate reviewDate, ProgressStatus progressStatus, String reviewDescription) {
@@ -36,6 +38,7 @@ public class ReviewerLog {
         this.reviewDate = reviewDate;
         this.progressStatus = progressStatus;
         this.reviewDescription = reviewDescription;
+        this.id = UUID.randomUUID().toString();
     }
 
     protected ReviewerLog() {

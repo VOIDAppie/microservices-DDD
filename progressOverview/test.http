@@ -17,3 +17,14 @@ Content-Type: application/json
 GET http://127.0.0.1:8082/internship/1/intern-log
 
 ###
+POST http://localhost:8082/internship/1/reviewer-log
+Content-Type: application/json
+
+{
+  "reviewerID": "Jerry's ID",
+  "reviewDate": "31-12-2024",
+  "progressStatus": "ONTRACK",
+  "reviewDescription": "I ",
+  "ProgressLog" : "b265f679-13f7-4324-87d7-a3617d4afc70"
+}
+
