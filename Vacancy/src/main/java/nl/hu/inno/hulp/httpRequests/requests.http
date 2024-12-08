@@ -1,9 +1,9 @@
-### get vacancy by id d9a99c18-70b6-44f1-9d16-4207238d4e46
-GET http://localhost:8080/vacancy/d9a99c18-70b6-44f1-9d16-4207238d4e46
+### get vacancy by id 1
+GET http://localhost:8080/vacancy/1
 Accept: application/json
 
-### get company by id 311f6868293e4a11ba805d2cf984187f
-GET http://localhost:8080/vacancy/company/311f6868293e4a11ba805d2cf984187f
+### get company by id 1
+GET http://localhost:8080/vacancy/company/74e9526542684051963d5e4d0cf4df94
 Accept: application/json
 
 ### get all companies
@@ -29,4 +29,30 @@ Content-Type: application/json
   "city": "city",
   "country": "country",
   "postcode": "postcode"
+}
+
+### create new vacancy
+POST http://localhost:8080/vacancy/dc84fb02413f41ff8f7ccf6241a63201
+Content-Type: application/json
+
+{
+  "name": "Software Development Internship",
+  "vacancyType": "FULL_TIME",
+  "startInternship": "2024-02-01",
+  "finishInternship": "2024-07-31",
+  "trainingStructure": "Agile Software Development",
+  "course": "ICT & Software Engineering",
+  "HU_semester": "Spring 2024",
+  "ICT_major": "Software Engineering",
+  "academic_year": "2023-2024"
+}
+
+
+
+### start new internship on vacancy id 1
+POST http://localhost:8080/vacancy/f066ffac-5eb5-4677-bf83-a55bbbe9afa4/internship
+Content-Type: application/json
+
+{
+ "studentId": "1"
 }

@@ -92,9 +92,13 @@ public class VacancyService {
                 finishInternship, trainingStructure, course, huSemester,
                 ictMajor, academicYear, workdays);
 
+
         internshipCompany.addVacancy(vacancy);
 
-        companyRepository.save(internshipCompany);
+        System.out.println("internship company id is: " + internshipCompany.getId());
+        System.out.println("vacancy id is: " + internshipCompany.getVacancies().get(0).getId());
+
+        companyRepository.update(internshipCompany);
 
         eventPublisherService.sendVacancyEvent(Event.ADDED, new VacancyResponse(vacancy.getId(), vacancy.getName()));
         return vacancy;

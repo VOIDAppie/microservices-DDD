@@ -21,7 +21,10 @@ public class CompanyRepository {
     public void save(InternshipCompany company) {
         database.save(company);
     }
-
+    public void update(InternshipCompany company){
+        System.out.println("company id in repository is: " + company.getId());
+        database.update(company);
+    }
     public List<InternshipCompany> findAll() {
         return database.findByIndex("{}", InternshipCompany.class);
     }
