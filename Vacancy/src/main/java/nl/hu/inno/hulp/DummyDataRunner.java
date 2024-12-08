@@ -80,23 +80,23 @@
 //                "1093 GB"
 //        );
 //
-//        InternshipCompany internshipCompany1 = new InternshipCompany("1", "bedrijf1", adress1);
+//        InternshipCompany internshipCompany1 = new InternshipCompany( "bedrijf1", adress1);
 //        internshipCompany1.setContactPersoon(contactPersoon1);
 //        internshipCompany1.setVacancy(new ArrayList<>());
 //
-//        InternshipCompany internshipCompany2 = new InternshipCompany("2", "bedrijf2", adress2);
+//        InternshipCompany internshipCompany2 = new InternshipCompany( "bedrijf2", adress2);
 //        internshipCompany2.setContactPersoon(contactPersoon2);
 //        internshipCompany1.setVacancy(new ArrayList<>());
 //
-//        InternshipCompany internshipCompany3 = new InternshipCompany("3", "bedrijf3", adress3);
+//        InternshipCompany internshipCompany3 = new InternshipCompany( "bedrijf3", adress3);
 //        internshipCompany3.setContactPersoon(contactPersoon3);
 //        internshipCompany1.setVacancy(new ArrayList<>());
 //
-//        InternshipCompany internshipCompany4 = new InternshipCompany("4", "bedrijf4", adress4);
+//        InternshipCompany internshipCompany4 = new InternshipCompany( "bedrijf4", adress4);
 //        internshipCompany4.setContactPersoon(contactPersoon4);
 //        internshipCompany1.setVacancy(new ArrayList<>());
 //
-//        InternshipCompany internshipCompany5 = new InternshipCompany("5", "bedrijf5", adress5);
+//        InternshipCompany internshipCompany5 = new InternshipCompany("bedrijf5", adress5);
 //        internshipCompany5.setContactPersoon(contactPersoon5);
 //        internshipCompany1.setVacancy(new ArrayList<>());
 //

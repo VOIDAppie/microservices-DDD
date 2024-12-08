@@ -1,20 +1,24 @@
 package nl.hu.inno.hulp.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.gson.annotations.SerializedName;
 import jakarta.persistence.*;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class InternshipCompany {
+public class InternshipCompany implements Serializable {
 
-    @JsonProperty("_id")
+    @SerializedName("_id")
     private String id;
 
-    @JsonProperty("_rev")
-    private String rev;
+    @SerializedName("_rev")
+    private String revision;
+
     private String name;
 
     private Adress adress;
@@ -24,7 +28,6 @@ public class InternshipCompany {
     private List<Vacancy> vacancy;
 
     public InternshipCompany(String name, Adress adress) {
-        this.id = UUID.randomUUID().toString();
         this.name = name;
         this.adress = adress;
         this.vacancy = new ArrayList<>();
@@ -58,6 +61,18 @@ public class InternshipCompany {
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getRevision() {
+        return revision;
+    }
+
+    public void setRevision(String revision) {
+        this.revision = revision;
     }
 
     public String getName() {
