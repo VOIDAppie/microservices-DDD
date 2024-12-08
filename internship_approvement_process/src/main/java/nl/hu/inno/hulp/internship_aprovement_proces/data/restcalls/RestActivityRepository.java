@@ -5,6 +5,7 @@ import nl.hu.inno.hulp.internship_aprovement_proces.data.external_repositories.A
 import nl.hu.inno.hulp.internship_aprovement_proces.application.response.ActivityResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -24,6 +25,8 @@ public class RestActivityRepository implements ActivityServiceRepository {
     private final RestTemplate restTemplate = new RestTemplate();
     Logger logger = LoggerFactory.getLogger(ProposalService.class);
 
+    @Value("${activity.service.base-url}")
+    private String baseUrl;
 
     @Override
     public Optional<ActivityResponse> createActivity(String  studentId, String action) {
@@ -38,7 +41,8 @@ public class RestActivityRepository implements ActivityServiceRepository {
 
         logger.debug(Objects.requireNonNull(requestEntity.getBody()).get("studentId") + " - " + requestEntity.getBody().get("action"));
 
-        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity("http://localhost:8081/activity", requestEntity, ActivityResponse.class);
+        String url = baseUrl + "/activity";
+        ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity(url, requestEntity, ActivityResponse.class);
         if (response.getStatusCode().is2xxSuccessful()) {
             return Optional.of(response.getBody());
         } else {
