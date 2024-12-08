@@ -13,14 +13,17 @@ import org.springframework.web.client.RestTemplate;
 @Component
 public class ActivityServiceRest implements ActivityService {
     private final RestTemplate restTemplate = new RestTemplate();
-    @Value("${internship.service.base-url}")
-    private String BaseURL;
+    @Value("${progressOverview.activity.service.host}")
+    private String host;
+
+    @Value("${progressOverview.activity.service.port}")
+    private String port;
 
     @Override
     public void shareLogActivity(String  studentId, String action) {
         HttpEntity<ActivityDTO> activityDTOHttpEntity = new HttpEntity<>(new ActivityDTO(studentId, action));
         ResponseEntity<ActivityResponse> response = this.restTemplate.postForEntity(
-                BaseURL+"/activity",
+                host+port+"/activity",
                 activityDTOHttpEntity,
                 ActivityResponse.class
         );
