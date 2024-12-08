@@ -14,6 +14,16 @@ Content-Type: application/json
 }
 ###
 
+PUT http://127.0.0.1:8082/internship/1/intern-log/b265f679-13f7-4324-87d7-a3617d4afc70
+Content-Type: application/json
+
+{
+  "logDate": "31-12-2024",
+  "internLog": "Today I handed in my letter of resignation again",
+  "hoursSpent": 9
+}
+###
+
 GET http://127.0.0.1:8082/internship/1/intern-log
 
 ###
