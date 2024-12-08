@@ -39,9 +39,6 @@ public class InternLogService {
     }
 
     public InternLog createNewProgressLog(String  internshipId, @Valid NewProgressLog newProgressLog) {
-        String action = "created_progress_overview";
-        this.activityService.shareLogActivity(newProgressLog.internId(), action);
-
         Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if(internshipOptional.isPresent()){
@@ -52,6 +49,9 @@ public class InternLogService {
             );
 
             Internship internship = internshipOptional.get();
+
+            String action = "created_progress_overview";
+            this.activityService.shareLogActivity(internship.getInternId(), action);
 
             internship.addInternLog(internLog);
             internship = this.internshipService.save(internship);
