@@ -20,10 +20,10 @@ public class InternshipExternalServiceDummy implements InternshipExternalService
     }
 
     @Override
-    public Optional<Internship> getInternshipById(Long internshipId) {
-        if (internshipId.equals(1L)) {
+    public Optional<Internship> getInternshipById(String internshipId) {
+        if (internshipId.equals("1")) {
             return Optional.of(new Internship(1L, 1L));
-        } else if (internshipId.equals(2L)) {
+        } else if (internshipId.equals("2")) {
             return Optional.of(new Internship(2L, 2L));
         }
         return Optional.empty();

@@ -50,7 +50,7 @@ public class RestVacancyRepository implements VacancyRepository {
     }
 
     @Override
-    public List<Vacancy> getVanciesForInternships(List<Long> internshipIds)
+    public List<Vacancy> getVanciesForInternships(List<String> internshipIds)
     {
         return this.getAllVacancies().stream()
                 .filter(v -> internshipIds.contains(v.getInternshipId()))

@@ -1,28 +1,32 @@
 package nl.hu.inno.hulp.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
-@Entity
+import java.util.UUID;
+
 public class ContactPersoon {
-    @Id
-    @GeneratedValue
-    private Long id;
+    @JsonProperty("_id")
+    private String id;
     private String name;
-    @Embedded
     private Email email;
+
     public ContactPersoon(String name, Email email) {
+        this.id = UUID.randomUUID().toString();
         this.name = name;
         this.email = email;
     }
 
     public ContactPersoon() {
-
+        this.id = UUID.randomUUID().toString();
     }
 
-    public void setData(String name, String email) {
+    public void setData(String id, String name, String email) {
+        this.id = id;
         this.name = name;
         Email newEmail = new Email();
         newEmail.verifyEmail(email);

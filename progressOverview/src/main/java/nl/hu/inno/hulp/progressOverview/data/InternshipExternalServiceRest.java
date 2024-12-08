@@ -34,7 +34,7 @@ public class InternshipExternalServiceRest implements InternshipExternalService 
     }
 
     @Override
-    public Optional<Internship> getInternshipById(Long internshipId) {
+    public Optional<Internship> getInternshipById(String internshipId) {
         ResponseEntity<InternshipResponse[]> response = this.restTemplate.getForEntity("http://localhost:8080/vacancy/internship", InternshipResponse[].class);
         if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
             return Arrays.stream(response.getBody())

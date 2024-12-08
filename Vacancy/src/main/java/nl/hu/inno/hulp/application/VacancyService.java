@@ -29,9 +29,9 @@ import java.util.stream.Collectors;
 @Transactional
 public class VacancyService {
     private final EventPublisherService eventPublisherService;
-    private static CompanyRepository companyRepository;
-    private static ReadOnlyStudentRepository readOnlyStudentRepository;
-    private static ReadOnlyProposalRepository readOnlyProposalRepository;
+    private final CompanyRepository companyRepository;
+    private final ReadOnlyStudentRepository readOnlyStudentRepository;
+    private final ReadOnlyProposalRepository readOnlyProposalRepository;
 
     public VacancyService(EventPublisherService eventPublisherService,
             CompanyRepository companyRepository,
@@ -80,28 +80,31 @@ public class VacancyService {
                 .collect(Collectors.toList());
     }
 
-    public Vacancy createVacancy(Long companyId, String name, String vacancyType,
+    public Vacancy createVacancy(String companyId, String name, String vacancyType,
                                  Date startInternship, Date finishInternship,
                                  String trainingStructure, String course, String huSemester,
                                  String ictMajor, String academicYear) {
 
-        Optional<InternshipCompany> company = this.getCompanyById(companyId);
-        InternshipCompany internshipCompany = company.orElseThrow(() -> new RuntimeException("company not found"));
+        InternshipCompany internshipCompany = this.getCompanyById(companyId);
         List<String> workdays = List.of("Monday", "Tuesday", "Wednesday", "Thursday", "Friday");
 
         Vacancy vacancy = new Vacancy(name, vacancyType, startInternship,
                 finishInternship, trainingStructure, course, huSemester,
                 ictMajor, academicYear, workdays);
 
+
         internshipCompany.addVacancy(vacancy);
 
-        companyRepository.save(internshipCompany);
+        System.out.println("internship company id is: " + internshipCompany.getId());
+        System.out.println("vacancy id is: " + internshipCompany.getVacancies().get(0).getId());
+
+        companyRepository.update(internshipCompany);
 
         eventPublisherService.sendVacancyEvent(Event.ADDED, new VacancyResponse(vacancy.getId(), vacancy.getName()));
         return vacancy;
     }
 
-    public Internship startNewInternship(Long vacancyId, Long studentId) throws InternshipCreationException {
+    public Internship startNewInternship(String vacancyId, String studentId) throws InternshipCreationException {
 
         InternshipCompany internshipCompany = findCompanyByVacancyId(vacancyId);
 
@@ -136,7 +139,7 @@ public class VacancyService {
     }
 
     //checken of Vacancy bestaat, op internet gezocht hoe streams werken.
-    public Optional<Vacancy> getVacancyById(Long vacancyId) {
+    public Optional<Vacancy> getVacancyById(String vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
             Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
@@ -149,7 +152,7 @@ public class VacancyService {
         return Optional.empty();
     }
 
-    public InternshipCompany findCompanyByVacancyId(Long vacancyId) {
+    public InternshipCompany findCompanyByVacancyId(String vacancyId) {
         List<InternshipCompany> allCompanies = getAllCompanies();
         for (InternshipCompany company : allCompanies) {
             Optional<Vacancy> vacancyOptional = company.getVacancies().stream()
@@ -180,11 +183,11 @@ public class VacancyService {
         return internships;
     }
 
-    public Optional<InternshipCompany> getCompanyById(Long id) {
+    public InternshipCompany getCompanyById(String id) {
         return companyRepository.findById(id);
     }
 
-    public static List<InternshipCompany> getAllCompanies() {
+    public List<InternshipCompany> getAllCompanies() {
         return companyRepository.findAll();
     }
 }

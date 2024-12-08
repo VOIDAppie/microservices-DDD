@@ -4,7 +4,6 @@ import nl.hu.inno.hulp.schoolactivities.data.DTO.InternshipCompanyResponse;
 import nl.hu.inno.hulp.schoolactivities.data.interfaces.InternshipCompanyRepository;
 import nl.hu.inno.hulp.schoolactivities.domain.InternshipCompany;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Primary;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;
@@ -40,7 +39,7 @@ public class RestInternshipInternshipCompanyRepository implements InternshipComp
     }
 
     @Override
-    public List<InternshipCompany> getCompaniesForVacancies(List<Long> vacancyIds) {
+    public List<InternshipCompany> getCompaniesForVacancies(List<String> vacancyIds) {
             return this.getAllInternshipCompanies().stream()
                     .filter(company -> company.getVacancieIds().stream().anyMatch(vacancyIds::contains))
                     .map(i -> new InternshipCompany(i.getId(), i.getName(), i.getVacancieIds()))

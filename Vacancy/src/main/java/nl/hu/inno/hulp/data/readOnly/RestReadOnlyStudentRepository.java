@@ -19,7 +19,7 @@ public class RestReadOnlyStudentRepository implements ReadOnlyStudentRepository 
     private String BaseURL;
 
     @Override
-    public StudentDTO findStudentById(Long studentId) {
+    public StudentDTO findStudentById(String studentId) {
         try {
             ResponseEntity<StudentDTO> response = restTemplate.getForEntity(BaseURL+"/student/" + studentId, StudentDTO.class);
             System.out.println(response.getBody());

@@ -5,18 +5,18 @@ import nl.hu.inno.hulp.domain.Vacancy;
 import java.util.List;
 
 public class InternshipCompanyResponse {
-    private Long id;
+    private String id;
     private String name;
 
-    private List<Long> vacancieIds;
+    private List<String> vacancieIds;
 
-    public InternshipCompanyResponse(Long id, String name, List<Long> vacancies) {
+    public InternshipCompanyResponse(String id, String name, List<String> vacancies) {
         this.id = id;
         this.name = name;
         this.vacancieIds = vacancies;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -24,7 +24,7 @@ public class InternshipCompanyResponse {
         return name;
     }
 
-    public List<Long> getVacancieIds() {
+    public List<String> getVacancieIds() {
         return vacancieIds;
     }
 }

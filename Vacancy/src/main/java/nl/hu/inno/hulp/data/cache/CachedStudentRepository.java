@@ -3,7 +3,6 @@ package nl.hu.inno.hulp.data.cache;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
 import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyStudentRepository;
-import nl.hu.inno.hulp.domain.Student;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -33,7 +32,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
     }
 
     @Override
-    public StudentDTO findStudentById(Long studentId) {
+    public StudentDTO findStudentById(String studentId) {
         System.out.println("dit zijn de studenten" + cachedStudents);
         refresh(studentId);
         if(cachedStudents != null) {
@@ -46,7 +45,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
         return null;
     }
 
-    public void refresh(Long studentId) {
+    public void refresh(String studentId) {
         logger.info("Refresh method called: {}", "-");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(5))){
             StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
@@ -60,31 +59,30 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
 
     private enum Event { ADDED, DELETED, UPDATED }
 
-    private record studentEventDTO(Event e, StudentDTO studentDTO) {
-
-    }
+    private record studentEventDTO(Event e, StudentDTO studentResponse) {}
 
     private StudentDTO eventToStudentClass(studentEventDTO studentEventDTO) {
-        return studentEventDTO.studentDTO;
+        return studentEventDTO.studentResponse;
     }
 
-//    @RabbitListener(queues = "${rabbitmq.student.queue.name}")
-//    public void handleStudentEvent(studentEventDTO studentEventDTO) {
-//        logger.info("Received student event: {}", studentEventDTO.e());
-//        switch (studentEventDTO.e()){
-//            case ADDED -> {
-//                this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
-//                logger.info("Student added: {}", studentEventDTO.studentDTO.getId());
-//            }
-//            case DELETED -> {
-//                this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
-//                logger.info("Student deleted: {}", studentEventDTO.studentDTO.getId());
-//            }
-//            case UPDATED -> {
-//                this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentDTO.getId()));
-//                this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
-//                logger.info("Student updated: {}", studentEventDTO.studentDTO.getId());
-//            }
-//        }
-//    }
+
+    @RabbitListener(queues = "${rabbitmq.student.queue.name}")
+    public void handleStudentEvent(studentEventDTO studentEventDTO) {
+            logger.info("Received student event: {}", studentEventDTO.e());
+            switch (studentEventDTO.e()) {
+                case ADDED -> {
+                    this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
+                    logger.info("Student added: {}", studentEventDTO.studentResponse.getId());
+                }
+                case DELETED -> {
+                    this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentResponse.getId()));
+                    logger.info("Student deleted: {}", studentEventDTO.studentResponse.getId());
+                }
+                case UPDATED -> {
+                    this.cachedStudents.removeIf(s -> Objects.equals(s.getId(), studentEventDTO.studentResponse.getId()));
+                    this.cachedStudents.add(this.eventToStudentClass(studentEventDTO));
+                    logger.info("Student updated: {}", studentEventDTO.studentResponse.getId());
+                }
+            }
+    }
 }

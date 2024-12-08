@@ -22,7 +22,7 @@
 		<module>SchoolAndActivties</module>
 		<module>Vacancy</module>
     <module>progressOverview</module>
-    <module>alperen_monoliet</module>
+    <module>internship_approvement_process</module>
 	</modules>
 	
 	<dependencies>
