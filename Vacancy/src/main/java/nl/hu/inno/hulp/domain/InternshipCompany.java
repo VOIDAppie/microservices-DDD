@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class InternshipCompany {
 
@@ -23,14 +24,17 @@ public class InternshipCompany {
     private List<Vacancy> vacancy;
 
     public InternshipCompany(String name, Adress adress) {
+        this.id = UUID.randomUUID().toString();
         this.name = name;
         this.adress = adress;
+        this.vacancy = new ArrayList<>();
     }
 
     public InternshipCompany(String id, String name, Adress adress) {
         this.id = id;
         this.name = name;
         this.adress = adress;
+        this.vacancy = new ArrayList<>();
     }
 
     public InternshipCompany() {
