@@ -2,10 +2,10 @@ package nl.hu.inno.hulp.schoolactivities.application.DTO.response;
 
 public record StudentResponse(
 
-        Long id,
+        String id,
         String name,
         String email,
-        Long schoolId
+        String schoolId
 
 ) {
 }

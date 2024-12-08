@@ -31,7 +31,8 @@ public class InternshipService {
         return this.internShipRepository.save(internship);
     }
 
-    public Optional<Internship> getInternshipById(String  internshipId) {
+
+    public Optional<Internship> getInternshipById(String internshipId) {
         Optional<Internship> optionalInternship = this.internShipRepository.findById(internshipId);
 
         if (optionalInternship.isPresent()){

@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface VacancyRepository {
 
-    List<Vacancy> getVanciesForInternships(List<Long> internshipIds);
+    List<Vacancy> getVanciesForInternships(List<String> internshipIds);
 
     List<Vacancy> getAllVacancies();
 

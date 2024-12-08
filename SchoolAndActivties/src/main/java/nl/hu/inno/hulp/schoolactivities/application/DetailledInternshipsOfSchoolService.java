@@ -21,32 +21,32 @@ public class DetailledInternshipsOfSchoolService {
 
     private final StudentRepository studentRepository;
 
-    private final CacheManager cacheManager;
+    private final ChacheService chacheService;
 
-    public DetailledInternshipsOfSchoolService(StudentRepository studentRepository, CacheManager cacheManager) {
+    public DetailledInternshipsOfSchoolService(StudentRepository studentRepository, ChacheService chacheService) {
         this.studentRepository = studentRepository;
-        this.cacheManager = cacheManager;
+        this.chacheService = chacheService;
     }
 
-    private List<Long> internshipsToIds(List<Internship> internships)
+    private List<String> internshipsToIds(List<Internship> internships)
     {
         return internships.stream().map(Internship::getId).collect(Collectors.toList());
     }
 
-    private List<Long> vacanciesToIds(List<Vacancy> vacancies)
+    private List<String> vacanciesToIds(List<Vacancy> vacancies)
     {
         return vacancies.stream().map(Vacancy::getId).collect(Collectors.toList());
     }
 
 
-    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(Long schoolId) {
-        List<Internship> internships = cacheManager.getAllInternshipsForSchool(schoolId);
-        List<Long> internshipIds = internshipsToIds(internships);
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(String schoolId) {
+        List<Internship> internships = chacheService.getAllInternshipsForSchool(schoolId);
+        List<String> internshipIds = internshipsToIds(internships);
 
-        List<Vacancy> vacancies = cacheManager.getVananciesForInternships(internshipIds);
-        List<Long> vacancyIds = vacanciesToIds(vacancies);
+        List<Vacancy> vacancies = chacheService.getVananciesForInternships(internshipIds);
+        List<String> vacancyIds = vacanciesToIds(vacancies);
 
-        List<InternshipCompany> companies = cacheManager.getCompaniesForVacancies(vacancyIds);
+        List<InternshipCompany> companies = chacheService.getCompaniesForVacancies(vacancyIds);
 
         return buildDetailledInternshipsResponse(internships, vacancies, companies);
     }
@@ -59,8 +59,8 @@ public class DetailledInternshipsOfSchoolService {
                         .flatMap(vacancy -> companies.stream()
                                 .filter(company -> company.getVacancieIds().contains(vacancy.getId()))
                                 .map(company -> {
-                                    Long studentId = internship.getStudentId();
-                                    String studentName = studentRepository.getById(studentId).getName();
+                                    String studentId = internship.getStudentId();
+                                    String studentName = studentRepository.findById(studentId).get().getName();
                                     return new DetailledInternshipsOfSchoolResponse(
                                             internship.getId(),
                                             internship.getName(),
@@ -82,36 +82,36 @@ public class DetailledInternshipsOfSchoolService {
     public void processInternshipEvent(InternshipEvent internshipEvent) {
         Internship internship = mapToInternship(internshipEvent.internshipResponse());
         switch (internshipEvent.e()) {
-            case ADDED -> cacheManager.getAllInternships().add(internship);
+            case ADDED -> chacheService.getAllInternships().add(internship);
             case UPDATED -> {
-                cacheManager.getAllInternships().removeIf(i -> i.getId() == internship.getId());
-                cacheManager.getAllInternships().add(internship);
+                chacheService.getAllInternships().removeIf(i -> i.getId() == internship.getId());
+                chacheService.getAllInternships().add(internship);
             }
-            case DELETED -> cacheManager.getAllInternships().removeIf(i -> i.getId() == internship.getId());
+            case DELETED -> chacheService.getAllInternships().removeIf(i -> i.getId() == internship.getId());
         }
     }
 
     public void processInternshipCompanyEvent(InternshipCompanyEvent internshipCompanyEvent) {
         InternshipCompany internshipCompany = mapToInternshipCompany(internshipCompanyEvent.internshipCompanyResponse());
         switch (internshipCompanyEvent.e()) {
-            case ADDED -> cacheManager.getAllInternshipCompanies().add(internshipCompany);
+            case ADDED -> chacheService.getAllInternshipCompanies().add(internshipCompany);
             case UPDATED ->  {
-                cacheManager.getAllInternshipCompanies().removeIf(i -> i.getId() == internshipCompany.getId());
-                cacheManager.getAllInternshipCompanies().add(internshipCompany);
+                chacheService.getAllInternshipCompanies().removeIf(i -> i.getId() == internshipCompany.getId());
+                chacheService.getAllInternshipCompanies().add(internshipCompany);
             }
-            case DELETED -> cacheManager.getAllInternshipCompanies().removeIf(i -> i.getId() == internshipCompany.getId());
+            case DELETED -> chacheService.getAllInternshipCompanies().removeIf(i -> i.getId() == internshipCompany.getId());
         }
     }
 
     public void processVacancyEvent(VacancyEvent vacancyEvent) {
         Vacancy vacancy = mapToVacancy(vacancyEvent.vacancyResponse());
         switch (vacancyEvent.e()) {
-            case ADDED -> cacheManager.getAllVacancies().add(vacancy);
+            case ADDED -> chacheService.getAllVacancies().add(vacancy);
             case UPDATED ->  {
-                cacheManager.getAllVacancies().removeIf(i -> i.getId() == vacancy.getId());
-                cacheManager.getAllVacancies().add(vacancy);
+                chacheService.getAllVacancies().removeIf(i -> i.getId() == vacancy.getId());
+                chacheService.getAllVacancies().add(vacancy);
             }
-            case DELETED -> cacheManager.getAllVacancies().removeIf(i -> i.getId() == vacancy.getId());
+            case DELETED -> chacheService.getAllVacancies().removeIf(i -> i.getId() == vacancy.getId());
         }
     }
 

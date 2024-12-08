@@ -32,7 +32,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
     }
 
     @Override
-    public StudentDTO findStudentById(Long studentId) {
+    public StudentDTO findStudentById(String studentId) {
         System.out.println("dit zijn de studenten" + cachedStudents);
         refresh(studentId);
         if(cachedStudents != null) {
@@ -45,7 +45,7 @@ public class CachedStudentRepository implements ReadOnlyStudentRepository {
         return null;
     }
 
-    public void refresh(Long studentId) {
+    public void refresh(String studentId) {
         logger.info("Refresh method called: {}", "-");
         if (LocalDateTime.now().isAfter(lastUpdate.plusSeconds(5))){
             StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);

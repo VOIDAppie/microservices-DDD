@@ -1,22 +1,35 @@
 package nl.hu.inno.hulp.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
-@Entity
+import java.util.UUID;
+
 public class Internship {
 
-    @Id
-    @GeneratedValue
-    private Long id;
-    private Long schoolId;
+    @JsonProperty("_id")
+    private String id;
+
+    private String schoolId;
     private String naam;
     private String description;
     private InternshipProgress internshipProgress;
-    private Long studentId;
+    private String studentId;
 
-    public Internship(String naam, Long studentId, Long schoolId, String description) {
+    public Internship(String naam, String studentId, String schoolId, String description) {
+        this.id = UUID.randomUUID().toString();
+        this.naam = naam;
+        this.studentId = studentId;
+        this.schoolId = schoolId;
+        this.description = description;
+        this.internshipProgress = InternshipProgress.IN_PROGRESS;
+    }
+
+    public Internship(String id, String naam, String studentId, String schoolId, String description) {
+        this.id = id;
         this.naam = naam;
         this.studentId = studentId;
         this.schoolId = schoolId;
@@ -27,14 +40,14 @@ public class Internship {
 
 
     protected Internship() {
-
+        this.id = UUID.randomUUID().toString();
     }
 
     public String getNaam() {
         return naam;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -51,19 +64,19 @@ public class Internship {
         return internshipProgress;
     }
 
-    public void setSchoolId(Long schoolId) {
+    public void setSchoolId(String schoolId) {
         this.schoolId = schoolId;
     }
 
-    public Long getSchoolId() {
+    public String getSchoolId() {
         return schoolId;
     }
 
-    public Long getStudentId() {
+    public String getStudentId() {
         return studentId;
     }
 
-    public void setStudentId(Long studentId) {
+    public void setStudentId(String studentId) {
         this.studentId = studentId;
     }
 }

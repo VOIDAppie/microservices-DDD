@@ -2,15 +2,15 @@ package nl.hu.inno.hulp.schoolactivities.data.DTO;
 
 public class InternshipResponse {
 
-    private Long id;
+    private String id;
     private String name;
     private String description;
 
-    private Long schoolId;
+    private String schoolId;
 
-    private Long studentId;
+    private String studentId;
 
-    public InternshipResponse(Long id, String name, String description, Long schoolId, Long studentId) {
+    public InternshipResponse(String id, String name, String description, String schoolId, String studentId) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -18,7 +18,7 @@ public class InternshipResponse {
         this.studentId = studentId;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
@@ -30,11 +30,11 @@ public class InternshipResponse {
         return description;
     }
 
-    public Long getSchoolId() {
+    public String getSchoolId() {
         return schoolId;
     }
 
-    public Long getStudentId() {
+    public String getStudentId() {
         return studentId;
     }
 }

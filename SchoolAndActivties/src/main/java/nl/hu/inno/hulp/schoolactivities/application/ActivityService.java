@@ -13,6 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import java.util.List;
+
 @Validated
 @Service
 @Transactional
@@ -30,19 +32,26 @@ public class ActivityService {
         this.schoolRepository = schoolRepository;
     }
 
-    public ActivityResponse createActivity(Long studentId, String action) {
+    public ActivityResponse createActivity(String studentId, String action) {
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new EntityNotFoundException("Student not found"));
+
+        List<School> allSchools =  schoolRepository.findAll();
         Activity activity = new Activity(student, action);
         activityRepository.save(activity);
 
-        School school = student.getSchool();
+        School school = allSchools.stream()
+                .filter(sc -> sc.getStudents().stream().anyMatch(s -> s.getId().equals(studentId)))
+                .findFirst()
+                .orElseThrow(() -> new EntityNotFoundException("School not found"));
+
+
         school.getActivities().add(activity);
         schoolRepository.save(school);
         return new ActivityResponse(activity.getId(), studentId, activity.getDate(), activity.getTime(), activity.getTypeOfAction()) ;
     }
 
-//    public List<Activity> getAllActivitiesBySchool(Long id) {
+//    public List<Activity> getAllActivitiesBySchool(String id) {
 //        School school = schoolService.getSchool(id);
 //        return school.getActivities();
 //    }

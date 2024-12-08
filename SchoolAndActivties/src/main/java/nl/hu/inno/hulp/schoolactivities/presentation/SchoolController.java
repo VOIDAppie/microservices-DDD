@@ -1,14 +1,14 @@
 package nl.hu.inno.hulp.schoolactivities.presentation;
 
 import jakarta.validation.Valid;
-import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolDTO;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.SchoolRequest;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.ActivityResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.DetailledInternshipsOfSchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.InternshipResponse;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.response.SchoolResponse;
 import nl.hu.inno.hulp.schoolactivities.application.SchoolService;
 import nl.hu.inno.hulp.schoolactivities.application.DetailledInternshipsOfSchoolService;
-import nl.hu.inno.hulp.schoolactivities.presentation.Response.BillResponse;
+import nl.hu.inno.hulp.schoolactivities.application.DTO.response.BillResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -32,7 +32,7 @@ public class SchoolController {
     }
 
     @PostMapping
-    public SchoolResponse createSchool(@Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse createSchool(@Valid @RequestBody SchoolRequest dto) {
         try {
             return this.schoolService.createSchool(dto);
         } catch (Exception exception) {
@@ -44,7 +44,7 @@ public class SchoolController {
     }
 
     @GetMapping("/{id}")
-    public SchoolResponse getSchool(@PathVariable("id") Long id) {
+    public SchoolResponse getSchool(@PathVariable("id") String id) {
         try {
             return this.schoolService.getSchool(id);
         } catch (Exception exception) {
@@ -56,7 +56,7 @@ public class SchoolController {
     }
 
     @PutMapping("/{id}")
-    public SchoolResponse updateSchool(@PathVariable("id") Long id, @Valid @RequestBody SchoolDTO dto) {
+    public SchoolResponse updateSchool(@PathVariable("id") String id, @Valid @RequestBody SchoolRequest dto) {
         try {
             return this.schoolService.updateSchool(id, dto);
         } catch (Exception exception) {
@@ -68,7 +68,7 @@ public class SchoolController {
     }
 
     @DeleteMapping("{id}")
-    public void deleteSchool(@PathVariable("id") Long id) {
+    public void deleteSchool(@PathVariable("id") String id) {
         try {
             this.schoolService.deleteSchool(id);
         } catch (Exception exception) {
@@ -82,7 +82,7 @@ public class SchoolController {
     //
 
     @GetMapping("{id}/activities")
-    public List<ActivityResponse> getActivitiesOfSchool(@PathVariable("id") Long id) {
+    public List<ActivityResponse> getActivitiesOfSchool(@PathVariable("id") String id) {
         try {
             return this.schoolService.getActivitiesOfSchool(id);
         } catch (Exception exception) {
@@ -94,7 +94,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships")
-    public List<InternshipResponse> getInternshipsOfSchool(@PathVariable("id") Long id) {
+    public List<InternshipResponse> getInternshipsOfSchool(@PathVariable("id") String id) {
         try {
             return this.schoolService.getInternshipsOfSchool(id);
         } catch (Exception exception) {
@@ -106,7 +106,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships/amount")
-    public int countInternships(@PathVariable("id") Long id) {
+    public int countInternships(@PathVariable("id") String id) {
         System.out.println("Count internship controller");
         try {
             return this.schoolService.countInternships(id);
@@ -119,7 +119,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/totalbill")
-    public BillResponse totalBillOfSchool(@PathVariable("id") Long id) {
+    public BillResponse totalBillOfSchool(@PathVariable("id") String id) {
         try {
             return this.schoolService.totalBillOfSchool(id);
         } catch (Exception exception) {
@@ -131,7 +131,7 @@ public class SchoolController {
     }
 
     @GetMapping("{id}/internships/details")
-    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(@PathVariable("id") Long id)
+    public List<DetailledInternshipsOfSchoolResponse> getDetailledInternshipsOfSchool(@PathVariable("id") String id)
     {
         System.out.println("SchoolController");
         try {

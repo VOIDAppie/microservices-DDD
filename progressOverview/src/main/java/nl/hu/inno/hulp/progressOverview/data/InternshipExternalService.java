@@ -7,5 +7,6 @@ import java.util.Optional;
 
 public interface InternshipExternalService {
     List<Internship> getAllInternships();
-    Optional<Internship> getInternshipById(String  internshipId);
+
+    Optional<Internship> getInternshipById(String internshipId);
 }

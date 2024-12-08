@@ -25,6 +25,7 @@ public class InternshipExternalServiceDummy implements InternshipExternalService
             return Optional.of(new Internship("1", "1"));
         } else if (internshipId.equals("2")) {
             return Optional.of(new Internship("2", "2"));
+
         }
         return Optional.empty();
     }

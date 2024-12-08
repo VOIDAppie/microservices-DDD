@@ -4,7 +4,6 @@ import jakarta.persistence.Embeddable;
 
 import java.util.Objects;
 
-@Embeddable
 public class Email {
     private String email;
     public Email(String email) {

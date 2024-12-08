@@ -3,12 +3,12 @@ package nl.hu.inno.hulp.schoolactivities.application.DTO.response;
 import jakarta.persistence.Id;
 
 public record InternshipResponse(
-        Long id,
+        String id,
          String name,
          String description,
 
-         Long schoolId,
+        String schoolId,
 
-         Long studentId
+        String studentId
 ) {
 }

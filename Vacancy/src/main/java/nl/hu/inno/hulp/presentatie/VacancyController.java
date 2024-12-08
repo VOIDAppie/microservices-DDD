@@ -47,7 +47,7 @@ public class VacancyController {
     }
 
     @GetMapping("/vacancy/{vacancyId}")
-    public VacancyResponse getVacancy(@PathVariable Long vacancyId) {
+    public VacancyResponse getVacancy(@PathVariable String vacancyId) {
         try {
             Optional<Vacancy> vacancy = Optional.of(vacancyService.getVacancyById(vacancyId).get());
             return new VacancyResponse(vacancy.get().getId(), vacancy.get().getName());
@@ -59,7 +59,7 @@ public class VacancyController {
     }
 
     @PostMapping("/{companyId}/vacancy")
-    public VacancyResponse createVacancy(@PathVariable Long companyId, @RequestBody VacancyRequest vacancyRequest) {
+    public VacancyResponse createVacancy(@PathVariable String companyId, @RequestBody VacancyRequest vacancyRequest) {
         try {
             Vacancy vacancy = this.vacancyService.createVacancy(
                     companyId,
@@ -85,7 +85,7 @@ public class VacancyController {
 
     @PostMapping("/vacancy/{vacancyId}/internship")
     InternshipResponse startNewInternship(
-            @PathVariable Long vacancyId,
+            @PathVariable String vacancyId,
             @RequestBody StudentIdRequest studentIdRequest
     ) {
         try {
@@ -103,10 +103,9 @@ public class VacancyController {
     }
 
     @GetMapping("/{id}")
-    public InternshipCompany findCompanyById(@PathVariable Long id) {
+    public InternshipCompany findCompanyById(@PathVariable String id) {
         try {
-            Optional<InternshipCompany> companyOptional = this.vacancyService.getCompanyById(id);
-            return companyOptional.orElseThrow(() -> new RuntimeException("company not found"));
+            return this.vacancyService.getCompanyById(id);
         } catch (RuntimeException exception) {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()
