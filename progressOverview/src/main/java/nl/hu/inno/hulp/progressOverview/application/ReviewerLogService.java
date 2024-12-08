@@ -26,7 +26,7 @@ public class ReviewerLogService {
         this.activityService = activityService;
     }
 
-    public ReviewerLog createNewProgressReview(Long internshipId, @Valid NewProgressReview newProgressReview) {
+    public ReviewerLog createNewProgressReview(String  internshipId, @Valid NewProgressReview newProgressReview) {
         Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if (internshipOptional.isPresent()) {
@@ -82,7 +82,7 @@ public class ReviewerLogService {
         }
     }
 
-    public ReviewerLog getProgressReviewById(Long internshipId, Long logId) {
+    public ReviewerLog getProgressReviewById(String  internshipId, String  logId) {
         Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if (internshipOptional.isPresent()) {
@@ -90,7 +90,7 @@ public class ReviewerLogService {
 
             Optional<ReviewerLog> progressReviewOptional = internship.getReviewerLogById(logId);
             if(progressReviewOptional.isPresent()){
-                Long internId = internship.getInternId();
+                String  internId = internship.getInternId();
                 String action = "get_progress_review";
                 this.activityService.shareLogActivity(internId, action);
                 return progressReviewOptional.get();
@@ -102,7 +102,7 @@ public class ReviewerLogService {
         }
     }
 
-    public List<ReviewerLog> getProgressReviewByInternshipId(Long internshipId) {
+    public List<ReviewerLog> getProgressReviewByInternshipId(String  internshipId) {
         Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
         if (internshipOptional.isPresent()){

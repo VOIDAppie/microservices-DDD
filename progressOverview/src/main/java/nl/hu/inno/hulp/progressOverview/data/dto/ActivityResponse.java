@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public record ActivityResponse(
-        Long id,
+        String  id,
 
-        Long studentId,
+        String  studentId,
 
         LocalDate date,
 

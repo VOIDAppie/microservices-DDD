@@ -1,4 +1,4 @@
 package nl.hu.inno.hulp.progressOverview.application.dto;
 
-public record NewInternship(Long internshipId, Long studentId) {
+public record NewInternship(String  internshipId, String  studentId) {
 }
