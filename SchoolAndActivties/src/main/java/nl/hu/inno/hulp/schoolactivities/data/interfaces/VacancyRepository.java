@@ -6,6 +6,9 @@ import nl.hu.inno.hulp.schoolactivities.domain.Vacancy;
 import java.util.List;
 
 public interface VacancyRepository {
-    List<Vacancy> getFilteredVacancies();
+
+    List<Vacancy> getVanciesForInternships(List<Long> internshipIds);
+
+    List<Vacancy> getAllVacancies();
 
 }

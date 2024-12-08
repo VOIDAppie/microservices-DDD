@@ -33,7 +33,7 @@ public class ReviewerLogService {
             Internship internship = internshipOptional.get();
 
             String action = "created_progress_review";
-            this.activityService.createActivity(internship.getInternshipId(), action);
+            this.activityService.shareLogActivity(internship.getInternshipId(), action);
 
             if (newProgressReview.ProgressLog()!= null){
                 List<InternLog> internLogs = internship.getInternLogs();
@@ -92,7 +92,7 @@ public class ReviewerLogService {
             if(progressReviewOptional.isPresent()){
                 Long internId = internship.getInternId();
                 String action = "get_progress_review";
-                this.activityService.createActivity(internId, action);
+                this.activityService.shareLogActivity(internId, action);
                 return progressReviewOptional.get();
             } else {
                 throw new ReviewerLogNotFound("reviewer log not found");
@@ -112,16 +112,4 @@ public class ReviewerLogService {
         }
     }
 
-
-//    public ProgressReview getProgressReviewsByParameter(MultiValueMap<String, String> params) {
-//        /*
-//        TODO: optimize this with example
-//        https://stackoverflow.com/questions/69687817/how-to-have-filtering-of-multiple-parameters-passed-as-requestparams-in-spring-d
-//        https://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/domain/Example.html
-//         */
-//        Stream<ProgressReview> progressReviewList = this.progressReviewRepository.findAll().stream();
-//
-//        params.forEach();
-//
-//    }
 }

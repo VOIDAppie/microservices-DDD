@@ -54,15 +54,21 @@ public class InternLog {
     }
 
     public void overwriteDate(LocalDate localDate) {
-        this.logDate = localDate;
+        if (localDate != null){
+            this.logDate = localDate;
+        }
     }
 
     public void overwriteHoursSpent(Integer hoursSpent) {
-        this.hoursSpent = hoursSpent;
+        if (hoursSpent != null) {
+            this.hoursSpent = hoursSpent;
+        }
     }
 
     public void overwriteLog(String internLog) {
-        this.internLog = internLog;
+        if (internLog != null) {
+            this.internLog = internLog;
+        }
     }
 
     @Override

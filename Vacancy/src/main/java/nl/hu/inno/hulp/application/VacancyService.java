@@ -1,18 +1,25 @@
 package nl.hu.inno.hulp.application;
 
 import jakarta.transaction.Transactional;
+import nl.hu.inno.hulp.application.DTO.responses.InternshipCompanyResponse;
+import nl.hu.inno.hulp.application.DTO.responses.InternshipResponse;
+import nl.hu.inno.hulp.application.DTO.responses.VacancyResponse;
+import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.interfaces.ReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Proposal;
 import nl.hu.inno.hulp.domain.Student;
-import nl.hu.inno.hulp.data.InternshipRepository;
+import nl.hu.inno.hulp.data.CompanyRepository;
 import nl.hu.inno.hulp.data.readOnly.DTO.ProposalDTO;
 import nl.hu.inno.hulp.data.readOnly.DTO.StudentDTO;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyProposalRepository;
-import nl.hu.inno.hulp.data.readOnly.JpaReadOnlyStudentRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyProposalRepository;
+import nl.hu.inno.hulp.data.readOnly.RestReadOnlyStudentRepository;
 import nl.hu.inno.hulp.domain.Adress;
 import nl.hu.inno.hulp.domain.Internship;
 import nl.hu.inno.hulp.domain.InternshipCompany;
 import nl.hu.inno.hulp.domain.Vacancy;
 import nl.hu.inno.hulp.domain.exceptions.InternshipCreationException;
+import nl.hu.inno.hulp.messaging.Event;
+import nl.hu.inno.hulp.messaging.EventPublisherService;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -20,24 +27,30 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional
-public class InternshipService {
-    private static InternshipRepository internshipRepository;
-    private static JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository;
-    private static JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository;
+public class VacancyService {
+    private final EventPublisherService eventPublisherService;
+    private static CompanyRepository companyRepository;
+    private static ReadOnlyStudentRepository readOnlyStudentRepository;
+    private static ReadOnlyProposalRepository readOnlyProposalRepository;
 
-    public InternshipService(InternshipRepository internshipRepository,
-                             JpaReadOnlyStudentRepository jpaReadOnlyStudentRepository,
-                             JpaReadOnlyProposalRepository jpaReadOnlyProposalRepository) {
-        this.internshipRepository = internshipRepository;
-        this.jpaReadOnlyStudentRepository = jpaReadOnlyStudentRepository;
-        this.jpaReadOnlyProposalRepository = jpaReadOnlyProposalRepository;
+    public VacancyService(EventPublisherService eventPublisherService,
+            CompanyRepository companyRepository,
+                          ReadOnlyStudentRepository readOnlyStudentRepository,
+                          ReadOnlyProposalRepository restReadOnlyProposalRepository) {
+        this.eventPublisherService = eventPublisherService;
+        this.companyRepository = companyRepository;
+        this.readOnlyStudentRepository = readOnlyStudentRepository;
+        this.readOnlyProposalRepository = restReadOnlyProposalRepository;
     }
 
     public InternshipCompany createCompany(String name, String streetName, int streetNumber,
                                            String country, String city, String postcode) {
         Adress adress = new Adress(streetName, streetNumber, country, city  , postcode);
         InternshipCompany internshipCompany = new InternshipCompany(name, adress);
-        return internshipRepository.save(internshipCompany);
+        companyRepository.save(internshipCompany);
+        eventPublisherService.sendInternshipCompanyEvent(Event.ADDED,
+                new InternshipCompanyResponse(internshipCompany.getId(), internshipCompany.getName(), new ArrayList<>()));
+        return internshipCompany;
     }
 
     public List<Vacancy> getFilteredVacancies(
@@ -82,7 +95,9 @@ public class InternshipService {
 
         internshipCompany.addVacancy(vacancy);
 
-        internshipRepository.save(internshipCompany);
+        companyRepository.save(internshipCompany);
+
+        eventPublisherService.sendVacancyEvent(Event.ADDED, new VacancyResponse(vacancy.getId(), vacancy.getName()));
         return vacancy;
     }
 
@@ -94,10 +109,10 @@ public class InternshipService {
         Vacancy vacancy = vacancyOptional.orElseThrow(() ->
                 new RuntimeException("No vacancy with id " + vacancyId + " found"));
 
-        StudentDTO studentDTO = jpaReadOnlyStudentRepository.findStudentById(studentId);
+        StudentDTO studentDTO = readOnlyStudentRepository.findStudentById(studentId);
         Student student = new Student(studentDTO.getId(), studentDTO.getName(), studentDTO.getSchoolId(), null);
 
-        List<ProposalDTO> proposalDTOS = jpaReadOnlyProposalRepository.findAll();
+        List<ProposalDTO> proposalDTOS = readOnlyProposalRepository.findAll();
         List<Proposal> proposals = proposalDTOS.stream().map(
                 proposalDTO -> new Proposal(
                         proposalDTO.getVacancyId(),
@@ -109,8 +124,14 @@ public class InternshipService {
 
 
         Internship internship = vacancy.createInternship(student, proposals);
-        internshipRepository.save(internshipCompany);
+        companyRepository.save(internshipCompany);
 
+        eventPublisherService.sendInternshipEvent(Event.ADDED, new InternshipResponse(
+                internship.getId(),
+                internship.getNaam(),
+                internship.getDescription(),
+                internship.getSchoolId(),
+                internship.getStudentId()));
         return internship;
     }
 
@@ -160,10 +181,10 @@ public class InternshipService {
     }
 
     public Optional<InternshipCompany> getCompanyById(Long id) {
-        return internshipRepository.findById(id);
+        return companyRepository.findById(id);
     }
 
     public static List<InternshipCompany> getAllCompanies() {
-        return internshipRepository.findAll();
+        return companyRepository.findAll();
     }
 }

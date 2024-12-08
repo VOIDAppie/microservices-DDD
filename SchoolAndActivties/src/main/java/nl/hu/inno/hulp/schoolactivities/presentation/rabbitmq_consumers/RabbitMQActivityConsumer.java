@@ -14,7 +14,7 @@ public class RabbitMQActivityConsumer {
         this.activityService = activityService;
     }
 
-    // payload:
+// payload:
 //    {
 //        "studentId": 1,
 //            "activity": "activity1"

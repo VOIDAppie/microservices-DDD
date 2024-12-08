@@ -22,14 +22,47 @@ public class RabbitMQConfig
     @Value("${rabbitmq.activity.routing.key}")
     private String activityKey;
 
-    @Bean public Queue activityQue()
-    {
-        return new Queue(activityQueue, false);
-    }
+    @Value("${rabbitmq.internship.queue.name}")
+    private String internshipQueue;
+
+    @Value("${rabbitmq.internshipcompany.queue.name}")
+    private String internshipCompanyQueue;
+
+    @Value("${rabbitmq.vacancy.queue.name}")
+    private String vacancyQueue;
+
+    @Value("${rabbitmq.student.queue.name}")
+    private String studentQue;
+
+    @Value("${rabbitmq.student.exchange.name}")
+    private String studentExchange;
+
+    @Value("${rabbitmq.student.routing.key}")
+    private String studentKey;
+
+    @Bean public Queue studentQue() {return new Queue(studentQue, true);}
+
+    @Bean public Queue activityQue() {return new Queue(activityQueue, true);}
+
+    @Bean public Queue internshipQue() { return new Queue(internshipQueue, true);}
+
+    @Bean public Queue internshipCompanyQue() { return new Queue(internshipCompanyQueue, true);}
+
+    @Bean public Queue vacancyQue() { return new Queue(vacancyQueue, true);}
 
     @Bean public Exchange activityExchange()
     {
         return new DirectExchange(activityExchange);
+    }
+
+    @Bean public Exchange studentExchange() { return new DirectExchange(studentExchange);}
+
+    @Bean public Binding bindingStudent()
+    {
+        return BindingBuilder.bind(this.studentQue())
+                .to(this.studentExchange())
+                .with(studentKey)
+                .noargs();
     }
 
     @Bean public Binding bindingActivity()

@@ -30,7 +30,7 @@ public class InternLogService {
 
         if (optionalInternship.isPresent()){
             String action = "viewed_progress_overview";
-            this.activityService.createActivity(internshipId, action);
+            this.activityService.shareLogActivity(internshipId, action);
 
             return optionalInternship.get().getInternLogs();
         } else {
@@ -40,7 +40,7 @@ public class InternLogService {
 
     public InternLog createNewProgressLog(Long internshipId, @Valid NewProgressLog newProgressLog) {
         String action = "created_progress_overview";
-        this.activityService.createActivity(newProgressLog.internId(), action);
+        this.activityService.shareLogActivity(newProgressLog.internId(), action);
 
         Optional<Internship> internshipOptional = this.internshipService.getInternshipById(internshipId);
 
@@ -86,7 +86,7 @@ public class InternLogService {
                 }
 
                 String action = "updated_progress_overview";
-                this.activityService.createActivity(
+                this.activityService.shareLogActivity(
                         internship.getInternId(),
                         action
                 );

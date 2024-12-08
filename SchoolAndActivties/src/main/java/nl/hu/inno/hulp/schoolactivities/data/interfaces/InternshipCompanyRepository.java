@@ -6,6 +6,8 @@ import java.util.List;
 
 public interface InternshipCompanyRepository {
 
-    List<InternshipCompany> getAllCompanies();
+    List<InternshipCompany> getCompaniesForVacancies(List<Long> vacancyIds);
+
+    List<InternshipCompany> getAllInternshipCompanies();
 
 }
