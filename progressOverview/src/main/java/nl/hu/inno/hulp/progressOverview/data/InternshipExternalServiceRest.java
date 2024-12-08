@@ -3,6 +3,7 @@ package nl.hu.inno.hulp.progressOverview.data;
 import nl.hu.inno.hulp.progressOverview.data.dto.InternshipResponse;
 import nl.hu.inno.hulp.progressOverview.domain.Internship;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Primary;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-//@Primary
+@Primary
 @Component
 public class InternshipExternalServiceRest implements InternshipExternalService {
     private final RestTemplate restTemplate = new RestTemplate();
