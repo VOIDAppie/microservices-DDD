@@ -17,10 +17,10 @@ import java.util.Optional;
 public class InternshipExternalServiceRest implements InternshipExternalService {
     private final RestTemplate restTemplate = new RestTemplate();
 
-    @Value("${progressOverview.internship.service.host}")
+    @Value("${progressOverview.vacancy.service.host}")
     private String host;
 
-    @Value("${progressOverview.internship.service.port}")
+    @Value("${progressOverview.vacancy.service.port}")
     private String port;
 
     @Override
