@@ -1,5 +1,6 @@
 package nl.hu.inno.hulp.schoolactivities.presentation.rabbitmq_consumers;
 
+import jakarta.persistence.EntityNotFoundException;
 import nl.hu.inno.hulp.schoolactivities.application.ActivityService;
 import nl.hu.inno.hulp.schoolactivities.application.DTO.ActivityRequest;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -25,6 +26,10 @@ public class RabbitMQActivityConsumer {
     public void createActivity(ActivityRequest activityRequest)
     {
         System.out.println("ActivityQueue aangeroepen");
-        activityService.createActivity(activityRequest.studentId(), activityRequest.activity());
+        try {
+            activityService.createActivity(activityRequest.studentId(), activityRequest.activity());
+        } catch (EntityNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
