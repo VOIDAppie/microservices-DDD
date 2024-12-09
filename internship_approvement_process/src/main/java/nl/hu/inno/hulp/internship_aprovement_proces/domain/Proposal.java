@@ -22,13 +22,10 @@ public class Proposal {
 
     private Student student;
 
-    @ManyToOne
     private CommitteeMember committeeMember;
 
-    @ManyToOne
     private Client client;
 
-    @Embedded
     private Vacancy vacancy;
 
     private LocalDateTime studentSignedDate;
