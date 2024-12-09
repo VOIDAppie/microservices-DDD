@@ -6,7 +6,6 @@ import nl.hu.inno.hulp.internship_aprovement_proces.application.request.Approval
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.ProposalRequest;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.request.SignatureRequest;
 import nl.hu.inno.hulp.internship_aprovement_proces.application.response.ProposalResponse;
-import nl.hu.inno.hulp.internship_aprovement_proces.domain.Proposal;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.ProposalForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -49,13 +48,13 @@ public class ProposalController {
         return ResponseEntity.ok(proposalResponse);
     }
 
-    @GetMapping("/logs")
-    public ResponseEntity<List<ProposalForm>> getAllProposalLogs() {
+    @GetMapping("/approved")
+    public ResponseEntity<List<ProposalForm>> getAllApprovedProposals() {
         List<ProposalForm> logs = proposalService.getAllProposalLogs();
         return ResponseEntity.ok(logs);
     }
 
-    @GetMapping("/alllogs")
+    @GetMapping("/all")
     public ResponseEntity<List<ProposalResponse>> getAllProposals() {
         List<ProposalResponse> logs = proposalService.getAllProposals();
         return ResponseEntity.ok(logs);

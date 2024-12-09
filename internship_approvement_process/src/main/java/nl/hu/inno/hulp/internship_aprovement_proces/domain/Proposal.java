@@ -5,8 +5,10 @@ import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Stu
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vacancy;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Document
 public class Proposal {
@@ -15,7 +17,7 @@ public class Proposal {
     private String title;
     private String description;
 
-    @Enumerated(EnumType.STRING)
+    @Field
     private ProposalStatus status;
 
     private Student student;
@@ -35,20 +37,29 @@ public class Proposal {
 
     protected Proposal() {}
 
+    @Transient // Prop is proposal
+    private static final String ID_PREFIX = "PROP-";
+
     public Proposal(String id, String title, String description, Student student, Vacancy vacancy) {
         this.id = id;
-        this.title = title;
-        this.description = description;
-        this.student = student;
-        this.vacancy = vacancy;
-    }
-
-    public Proposal(String title, String description, Student student, Vacancy vacancy) {
         this.title = title;
         this.description = description;
         this.status = ProposalStatus.SUBMITTED;
         this.student = student;
         this.vacancy = vacancy;
+    }
+
+    public Proposal(String title, String description, Student student, Vacancy vacancy) {
+        this.id = generateId();
+        this.title = title;
+        this.description = description;
+        this.status = ProposalStatus.SUBMITTED;
+        this.student = student;
+        this.vacancy = vacancy;
+    }
+
+    private String generateId() {
+        return ID_PREFIX + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
     // goedkeuren van de proposal
     public void approve(CommitteeMember committeeMember) {
