@@ -57,7 +57,7 @@ public class Proposal {
         this.student = student;
         this.vacancy = vacancy;
     }
-
+    //eigen Id genereren die 8 characters lang is, begint met PROP-, gevonden dat het mogelijk is op:Baeldung: Spring Data MongoDB Custom ID Generation
     private String generateId() {
         return ID_PREFIX + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
