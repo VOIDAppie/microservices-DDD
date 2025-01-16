@@ -20,7 +20,7 @@ public class ProposalSignedAndApprovedTest {
     //https://www.digitalocean.com/community/tutorials/mockito-tutorial tutorial for using mockito as mockups
     @BeforeEach
     //setup to create new variables for each test
-    void setUp() {
+    public void setUp() {
         student = mock(Student.class); // Mocking Intern object
         committeeMember = mock(CommitteeMember.class); // Mocking CommitteeMember object
         client = mock(Client.class); // Mocking Client object
