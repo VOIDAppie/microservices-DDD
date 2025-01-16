@@ -21,18 +21,16 @@ public class Proposal {
     private ProposalStatus status;
 
     private Student student;
-
     private CommitteeMember committeeMember;
-
     private Client client;
-
     private Vacancy vacancy;
 
     private LocalDateTime studentSignedDate;
     private LocalDateTime clientSignedDate;
     private LocalDateTime committeeSignedDate;
 
-    protected Proposal() {}
+    protected Proposal() {
+    }
 
     @Transient // Prop is proposal
     private static final String ID_PREFIX = "PROP-";
@@ -54,10 +52,12 @@ public class Proposal {
         this.student = student;
         this.vacancy = vacancy;
     }
+
     //eigen Id genereren die 8 characters lang is, begint met PROP-, gevonden dat het mogelijk is op:Baeldung: Spring Data MongoDB Custom ID Generation
     private String generateId() {
-        return ID_PREFIX + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        return ID_PREFIX + UUID.randomUUID();
     }
+
     // goedkeuren van de proposal
     public void approve(CommitteeMember committeeMember) {
         if (this.status != ProposalStatus.SUBMITTED) {
@@ -66,6 +66,7 @@ public class Proposal {
         this.status = ProposalStatus.APPROVED;
         this.committeeMember = committeeMember; //toevoegen welke committee-member het heeft approved
     }
+
     // afkeuren van proposal
     public void reject(CommitteeMember committeeMember) {
         if (this.status != ProposalStatus.SUBMITTED) {
@@ -74,6 +75,7 @@ public class Proposal {
         this.status = ProposalStatus.REJECTED;
         this.committeeMember = committeeMember;
     }
+
     //ondertekenen van proposal INTERN
     public void signedByIntern() {
         if (this.status != ProposalStatus.APPROVED) {
@@ -82,6 +84,7 @@ public class Proposal {
         this.studentSignedDate = LocalDateTime.now();
         this.status = ProposalStatus.SIGNED_BY_INTERN;
     }
+
     //ondertekenen van proposal CLIENT
     public void signedByClient(Client client) {
         if (this.status != ProposalStatus.SIGNED_BY_INTERN) {
@@ -91,6 +94,7 @@ public class Proposal {
         this.client = client;
         this.status = ProposalStatus.SIGNED_BY_CLIENT;
     }
+
     //ondetekenen van proposal Committee
     public void signedByCommittee() {
         if (this.status != ProposalStatus.SIGNED_BY_CLIENT) {
@@ -98,13 +102,6 @@ public class Proposal {
         }
         this.committeeSignedDate = LocalDateTime.now();
         this.status = ProposalStatus.SIGNED_BY_COMMITTEE_MEMBER;
-    }
-
-    public void finalizeProposal() {
-        if (this.status != ProposalStatus.SIGNED_BY_COMMITTEE_MEMBER) {
-            throw new IllegalStateException("Proposal must be signed by the committee member to be finalized!");
-        }
-        this.status = ProposalStatus.FINALIZED;
     }
 
     public String getId() {

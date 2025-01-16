@@ -28,16 +28,16 @@ public class DummyDataRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        Student inter1 = new Student("1","1", "@");
-        Student inter2 = new Student("2", "2", "@");
+        Student inter1 = new Student("1","Alperen Elcik", "alperen.elcik@student.hu.nl");
+        Student inter2 = new Student("2", "Dirk van Dijk", "dirk.vandijk@student.hu.nl");
 
-        CommitteeMember commiteeMember1 = new CommitteeMember("1", "1", "@");
+        CommitteeMember commiteeMember1 = new CommitteeMember("1", "Hans.schaalburg@studentenraad.hu.nl", "Hans Schaalburg");
 
-        Client client1 = new Client("1", "MFF", "@");
-        Client client2 = new Client("2","BAS", "@");
+        Client client1 = new Client("1", "MFF", "MFF@Utrecht.nl");
+        Client client2 = new Client("2","BAS", "BAS@Utrecht.nl");
 
-        Vacancy vacancy1 = new Vacancy("1", "titel");
-        Vacancy vacancy2 = new Vacancy("2", "titel");
+        Vacancy vacancy1 = new Vacancy("1", "Software Development stage");
+        Vacancy vacancy2 = new Vacancy("2", "Business Development stage");
 
         Proposal proposal1 = new Proposal("1", "Proposal for MFFBAS", "Description for MFFBAS", inter1, vacancy1);
         Proposal proposal2 = new Proposal("2","Proposal for Gemeente Utrecht", "Description for Gemeente Utrecht", inter2, vacancy2);
