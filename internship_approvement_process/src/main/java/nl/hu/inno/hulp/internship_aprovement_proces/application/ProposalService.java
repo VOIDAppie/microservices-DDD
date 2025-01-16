@@ -63,6 +63,7 @@ public class ProposalService {
 
         Vacancy vacancy = optionalVacancy.get();
         System.out.println("Vacancy: " + vacancy.getVacancy_id());
+
         Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(),intern, vacancy);
         Proposal savedProposal = proposalRepository.save(proposal);
 //        System.out.println(mapToProposalResponse(savedProposal));
@@ -85,7 +86,9 @@ public class ProposalService {
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
 
                 .orElseThrow(() -> new CommitteeMemberNotFoundException("CommiteeMember not found"));
+
         proposal.approve(committeeMember);
+
         approvementLogger(proposal, "Approved", committeeMember.getName());
         proposalRepository.save(proposal);
         return mapToProposalResponse(proposal);
