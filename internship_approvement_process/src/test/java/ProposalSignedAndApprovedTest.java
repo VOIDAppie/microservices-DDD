@@ -21,9 +21,9 @@ public class ProposalSignedAndApprovedTest {
     @BeforeEach
     //setup to create new variables for each test
     public void setUp() {
-        student = mock(Student.class); // Mocking Intern object
-        committeeMember = mock(CommitteeMember.class); // Mocking CommitteeMember object
-        client = mock(Client.class); // Mocking Client object
+        student = mock(Student.class); // mocking Student object
+        committeeMember = mock(CommitteeMember.class); // mocking CommitteeMember object
+        client = mock(Client.class); // mocking Client object
         vacancy = mock(Vacancy.class);
         proposal = new Proposal("Test Proposal", "Test Description", student, vacancy); // Initializing proposal
     }
