@@ -15,7 +15,7 @@ public class CommitteeMember {
     private String email;
 
     @Transient // Prop is proposal
-    private static final String ID_PREFIX = "PROP-";
+    private static final String ID_PREFIX = "COMM-";
 
     protected CommitteeMember() {
     }

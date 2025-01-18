@@ -16,6 +16,8 @@ import nl.hu.inno.hulp.internship_aprovement_proces.domain.*;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.exception.*;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Student;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vacancy;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_value_object.ProposalDescription;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_value_object.ProposalTitle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -74,7 +76,10 @@ public class ProposalService {
         Vacancy vacancy = optionalVacancy.get();
         logger.info("Vacancy: ID {}", vacancy.getVacancy_id());
 
-        Proposal proposal = new Proposal(proposalRequest.title(), proposalRequest.description(), intern, vacancy);
+        ProposalTitle title = new ProposalTitle(proposalRequest.title());
+        ProposalDescription description = new ProposalDescription(proposalRequest.description());
+        Proposal proposal = new Proposal(title, description, intern, vacancy);
+
         Proposal savedProposal = proposalRepository.save(proposal);
         logger.info("Proposal saved: ID {} for vacancy ID {}", proposal.getId(), proposal.getVacancy().getVacancy_id());
 
@@ -89,8 +94,8 @@ public class ProposalService {
     public ProposalResponse approveProposal(String proposalId, ApprovalRequest approvalRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
-        logger.info("Intern in Proposal: {}", proposal.getStudent());
 
+        logger.info("Student in Proposal: {}", proposal.getStudent());
         logger.info("Student ID before sending to RestActivityRepository: {}", proposal.getStudent().getId());
 
         activityRepository.createActivity(proposal.getStudent().getId(), ACTION_APPROVE_PROPOSAL);
@@ -167,8 +172,8 @@ public class ProposalService {
     private ProposalResponse mapToProposalResponse(Proposal proposal) {
         return new ProposalResponse(
                 proposal.getId(),
-                proposal.getTitle(),
-                proposal.getDescription(),
+                proposal.getTitle().getTitleValue(),
+                proposal.getDescription().getDescriptionValue(),
                 proposal.getStatus().name(),
                 proposal.getStudent().getName(),
                 proposal.getCommitteeMember() != null ? proposal.getCommitteeMember().getName() : null,

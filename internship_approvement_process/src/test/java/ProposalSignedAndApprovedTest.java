@@ -4,6 +4,9 @@ import nl.hu.inno.hulp.internship_aprovement_proces.domain.Proposal;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Student;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vacancy;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_value_object.ProposalDescription;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_value_object.ProposalTitle;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -17,22 +20,26 @@ public class ProposalSignedAndApprovedTest {
     private Client client;
     private Vacancy vacancy;
 
-    //https://www.digitalocean.com/community/tutorials/mockito-tutorial tutorial for using mockito as mockups
     @BeforeEach
-    //setup to create new variables for each test
     public void setUp() {
-        student = mock(Student.class); // mocking Student object
-        committeeMember = mock(CommitteeMember.class); // mocking CommitteeMember object
-        client = mock(Client.class); // mocking Client object
-        vacancy = mock(Vacancy.class);
-        proposal = new Proposal("Test Proposal", "Test Description", student, vacancy); // Initializing proposal
+        student = mock(Student.class); // Mocking Student object
+        committeeMember = mock(CommitteeMember.class); // Mocking CommitteeMember object
+        client = mock(Client.class); // Mocking Client object
+        vacancy = mock(Vacancy.class); // Mocking Vacancy object
+
+        // Create Title and Description objects
+        ProposalTitle title = new ProposalTitle("Test Proposal");
+        ProposalDescription description = new ProposalDescription("Test Description");
+
+        // Initialize Proposal with value objects
+        proposal = new Proposal(title, description, student, vacancy);
     }
 
     @Test
     public void testProposalInitialization() {
         assertEquals(ProposalStatus.SUBMITTED, proposal.getStatus());
-        assertEquals("Test Proposal", proposal.getTitle());
-        assertEquals("Test Description", proposal.getDescription());
+        assertEquals("Test Proposal", proposal.getTitle().getTitleValue());
+        assertEquals("Test Description", proposal.getDescription().getDescriptionValue());
         assertEquals(student, proposal.getStudent());
     }
 
@@ -75,6 +82,7 @@ public class ProposalSignedAndApprovedTest {
         assertEquals(ProposalStatus.SIGNED_BY_INTERN, proposal.getStatus());
         assertNotNull(proposal.getStudentSignedDate());
     }
+
     @Test
     public void testSignedByInternWhenNotApproved() {
         IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
@@ -82,10 +90,11 @@ public class ProposalSignedAndApprovedTest {
         });
         assertEquals("Proposal must be APPROVED to be signed", exception.getMessage());
     }
+
     @Test
     public void testSignedByClient() {
         proposal.approve(committeeMember); // Set status to APPROVED
-        proposal.signedByIntern(); // Set status to SIGNED_BY_STUDENT
+        proposal.signedByIntern(); // Set status to SIGNED_BY_INTERN
         proposal.signedByClient(client); // Pass the client object here
         assertEquals(ProposalStatus.SIGNED_BY_CLIENT, proposal.getStatus());
         assertNotNull(proposal.getClientSignedDate());
@@ -104,7 +113,7 @@ public class ProposalSignedAndApprovedTest {
     @Test
     public void testSignedByCommittee() {
         proposal.approve(committeeMember); // Set status to APPROVED
-        proposal.signedByIntern(); // Set status to SIGNED_BY_STUDENT
+        proposal.signedByIntern(); // Set status to SIGNED_BY_INTERN
         proposal.signedByClient(client); // Set status to SIGNED_BY_CLIENT
         proposal.signedByCommittee();
         assertEquals(ProposalStatus.SIGNED_BY_COMMITTEE_MEMBER, proposal.getStatus());
@@ -114,7 +123,7 @@ public class ProposalSignedAndApprovedTest {
     @Test
     public void testSignedByCommitteeBeforeClient() {
         proposal.approve(committeeMember); // Set status to APPROVED
-        proposal.signedByIntern(); // Set status to SIGNED_BY_STUDENT
+        proposal.signedByIntern(); // Set status to SIGNED_BY_INTERN
         IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
             proposal.signedByCommittee(); // Attempt to sign by committee before client
         });

@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Student;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.external_entities.Vacancy;
 import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_enumeration.ProposalStatus;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_value_object.ProposalDescription;
+import nl.hu.inno.hulp.internship_aprovement_proces.domain.proposal_value_object.ProposalTitle;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -14,8 +16,8 @@ import java.util.UUID;
 public class Proposal {
     @Id
     private String id;
-    private String title;
-    private String description;
+    private ProposalTitle title;
+    private ProposalDescription description;
 
     @Field
     private ProposalStatus status;
@@ -35,7 +37,7 @@ public class Proposal {
     @Transient // Prop is proposal
     private static final String ID_PREFIX = "PROP-";
 
-    public Proposal(String id, String title, String description, Student student, Vacancy vacancy) {
+    public Proposal(String id, ProposalTitle title, ProposalDescription description, Student student, Vacancy vacancy) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -44,7 +46,7 @@ public class Proposal {
         this.vacancy = vacancy;
     }
 
-    public Proposal(String title, String description, Student student, Vacancy vacancy) {
+    public Proposal(ProposalTitle title, ProposalDescription description, Student student, Vacancy vacancy) {
         this.id = generateId();
         this.title = title;
         this.description = description;
@@ -108,11 +110,11 @@ public class Proposal {
         return id;
     }
 
-    public String getTitle() {
+    public ProposalTitle getTitle() {
         return title;
     }
 
-    public String getDescription() {
+    public ProposalDescription getDescription() {
         return description;
     }
 
@@ -151,18 +153,17 @@ public class Proposal {
     @Override
     public String toString() {
         return "Proposal{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", description='" + description + '\'' +
+                "id='" + id + '\'' +
+                ", title=" + title +
+                ", description=" + description +
                 ", status=" + status +
-                ", intern=" + student +
+                ", student=" + student +
                 ", committeeMember=" + committeeMember +
                 ", client=" + client +
+                ", vacancy=" + vacancy +
                 ", studentSignedDate=" + studentSignedDate +
                 ", clientSignedDate=" + clientSignedDate +
                 ", committeeSignedDate=" + committeeSignedDate +
                 '}';
     }
-
-
 }

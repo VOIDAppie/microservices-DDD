@@ -1,4 +1,4 @@
-package nl.hu.inno.hulp.internship_aprovement_proces.rabbit_mq;
+package nl.hu.inno.hulp.internship_aprovement_proces.messaging_configuration;
 
 import org.springframework.amqp.core.*;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
