@@ -118,9 +118,11 @@ public class ProposalService {
 
     public ProposalResponse rejectProposal(String proposalId, ApprovalRequest approvalRequest) {
         // Fetch the proposal from the repository
+        logger.info("Fetching proposal with ID {}", proposalId);
         Proposal proposal = proposalRepository.findById(proposalId)
                 .orElseThrow(() -> new ProposalNotFoundException("Proposal with ID " + proposalId + " not found."));
 
+        logger.info("Fetching Committee Member with ID {}", approvalRequest.committeeMemberId());
         CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
                 .orElseThrow(() -> new CommitteeMemberNotFoundException("CommitteeMember not found"));
 
@@ -128,6 +130,11 @@ public class ProposalService {
         proposal.reject(committeeMember);
 
         proposalRepository.save(proposal);
+        logger.info("Proposal rejected with: ID {}, Status {}", proposal.getId(), proposal.getStatus());
+
+        approvementLogger(proposal, "Rejected", committeeMember.getName());
+
+        logger.info("Rejection logged for proposal ID {}", proposal.getId());
 
         // save the updated proposal
         return mapToProposalResponse(proposal);
