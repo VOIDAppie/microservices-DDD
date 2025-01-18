@@ -128,10 +128,9 @@ public class ProposalService {
         proposal.reject(committeeMember);
 
         proposalRepository.save(proposal);
-        ProposalResponse proposalResponse = mapToProposalResponse(proposal);
 
         // save the updated proposal
-        return proposalResponse;
+        return mapToProposalResponse(proposal);
     }
 
     //signing a proposal, done with all 3 parties
