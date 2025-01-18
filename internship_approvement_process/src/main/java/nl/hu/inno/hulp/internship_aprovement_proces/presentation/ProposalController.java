@@ -37,6 +37,13 @@ public class ProposalController {
         return ResponseEntity.ok(proposalResponse);
     }
 
+    @PutMapping("/{id}/reject")
+    public ResponseEntity<ProposalResponse> rejectProposal(@PathVariable String id,
+                                                           @RequestBody ApprovalRequest approvalRequest) {
+        ProposalResponse proposalResponse = proposalService.rejectProposal(id, approvalRequest);
+        return ResponseEntity.ok(proposalResponse);
+    }
+
     @PutMapping("/{id}/sign")
     public ResponseEntity<ProposalResponse> signProposal(@PathVariable String id,
                                                          @RequestBody SignatureRequest signatureRequest) {

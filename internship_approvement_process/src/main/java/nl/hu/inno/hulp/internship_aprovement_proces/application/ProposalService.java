@@ -116,10 +116,28 @@ public class ProposalService {
         return proposalResponse;
     }
 
+    public ProposalResponse rejectProposal(String proposalId, ApprovalRequest approvalRequest) {
+        // Fetch the proposal from the repository
+        Proposal proposal = proposalRepository.findById(proposalId)
+                .orElseThrow(() -> new ProposalNotFoundException("Proposal with ID " + proposalId + " not found."));
+
+        CommitteeMember committeeMember = committeeMemberRepository.findById(approvalRequest.committeeMemberId())
+                .orElseThrow(() -> new CommitteeMemberNotFoundException("CommitteeMember not found"));
+
+        // reject the proposal
+        proposal.reject(committeeMember);
+
+        proposalRepository.save(proposal);
+        ProposalResponse proposalResponse = mapToProposalResponse(proposal);
+
+        // save the updated proposal
+        return proposalResponse;
+    }
+
     //signing a proposal, done with all 3 parties
     public ProposalResponse signProposal(String proposalId, SignatureRequest signatureRequest) {
         Proposal proposal = proposalRepository.findById(proposalId)
-                .orElseThrow(() -> new ProposalNotFoundException("Proposal not found"));
+                .orElseThrow(() -> new ProposalNotFoundException("Proposal with ID" + proposalId + " not found."));
 
         switch (signatureRequest.signerType()) {
             case "INTERN":
