@@ -23,11 +23,11 @@ public class ProposalPublisher {
         this.rabbitTemplate.convertAndSend("ProposalExchange","ProposalKey", new ProposalEventDTO(proposal.proposalId(), ProposalEvent.SUBMIT));
     }
 
-    public void approveProposal(ProposalResponse proposal) {
+    public void publishApproveProposal(ProposalResponse proposal) {
         this.rabbitTemplate.convertAndSend("ProposalExchange","ProposalKey", new ProposalEventDTO(proposal.proposalId(), ProposalEvent.APPROVE));
     }
 
-    public void signProposal(ProposalResponse proposal) {
+    public void publishSignProposal(ProposalResponse proposal) {
         this.rabbitTemplate.convertAndSend("ProposalExchange","ProposalKey", new ProposalEventDTO(proposal.proposalId(), ProposalEvent.SIGN));
 
     }

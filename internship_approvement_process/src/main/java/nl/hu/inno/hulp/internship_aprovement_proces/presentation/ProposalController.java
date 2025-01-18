@@ -17,27 +17,30 @@ import java.util.List;
 @RestController
 @RequestMapping("/proposals")
 public class ProposalController {
-    @Autowired
-    private ProposalService proposalService;
-    private ProposalPublisher proposalPublisher;
+    private final ProposalService proposalService;
 
-    public ProposalController(ProposalPublisher proposalPublisher) {
-        this.proposalPublisher = proposalPublisher;
+    @Autowired
+    public ProposalController(ProposalService proposalService) {
+        this.proposalService = proposalService;
     }
 
-    //https://www.baeldung.com/spring-response-entity looked up how the ResponseEntity class actually works
     @PostMapping()
     public ResponseEntity<ProposalResponse> submitProposal(@RequestBody ProposalRequest proposalRequest) {
         ProposalResponse proposalResponse = proposalService.submitProposal(proposalRequest);
-        this.proposalPublisher.publishSubmitProposal(proposalResponse);
         return ResponseEntity.status(HttpStatus.CREATED).body(proposalResponse);
     }
 
-    //https://www.baeldung.com/spring-pathvariable tutorial for the pathvariable
     @PutMapping("/{id}/approve")
     public ResponseEntity<ProposalResponse> approveProposal(@PathVariable String id,
                                                             @RequestBody ApprovalRequest approvalRequest) {
         ProposalResponse proposalResponse = proposalService.approveProposal(id, approvalRequest);
+        return ResponseEntity.ok(proposalResponse);
+    }
+
+    @PutMapping("/{id}/reject")
+    public ResponseEntity<ProposalResponse> rejectProposal(@PathVariable String id,
+                                                           @RequestBody ApprovalRequest approvalRequest) {
+        ProposalResponse proposalResponse = proposalService.rejectProposal(id, approvalRequest);
         return ResponseEntity.ok(proposalResponse);
     }
 
@@ -59,5 +62,4 @@ public class ProposalController {
         List<ProposalResponse> logs = proposalService.getAllProposals();
         return ResponseEntity.ok(logs);
     }
-
 }
